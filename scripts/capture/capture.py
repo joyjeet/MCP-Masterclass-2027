@@ -80,7 +80,8 @@ def main() -> int:
         "duration_s": round(time.monotonic() - t0, 2),
         "output_sha256": hashlib.sha256((out + "\0" + err).encode()).hexdigest(),
         # evidence written during a capture run is not a source change, so it is excluded
-        "changed_files": [line[3:] for line in git("status", "--porcelain").splitlines() if "/evidence/" not in line],
+        "changed_files": [line.split(maxsplit=1)[1] for line in git("status", "--porcelain").splitlines()
+                          if line.strip() and "/evidence/" not in line],
         "sanitisation": sanitised,
         "machine": f"{os.uname().sysname} {os.uname().machine}",
     }

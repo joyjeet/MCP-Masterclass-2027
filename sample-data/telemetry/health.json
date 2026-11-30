@@ -1,0 +1,16 @@
+{
+  "observed_at": "2027-01-12T09:40:00Z",
+  "services": {
+    "orders-api": {"status": "unhealthy", "checks": [
+      {"name": "http-availability", "status": "fail", "detail": "38.2% of requests returned 5xx in the last 15 minutes"},
+      {"name": "db-connection-pool", "status": "fail", "detail": "pool exhausted: 100/100 connections in use, 412 waiting"},
+      {"name": "payments-dependency", "status": "warn", "detail": "p95 latency 2,840 ms (threshold 1,000 ms)"},
+      {"name": "disk", "status": "pass", "detail": "41% used"}]},
+    "payments-api": {"status": "degraded", "checks": [
+      {"name": "http-availability", "status": "pass", "detail": "99.2% success"},
+      {"name": "latency", "status": "warn", "detail": "p95 2,790 ms after config change CHG-2207"}]},
+    "inventory-api": {"status": "healthy", "checks": [
+      {"name": "http-availability", "status": "pass", "detail": "99.98% success"},
+      {"name": "latency", "status": "pass", "detail": "p95 120 ms"}]}
+  }
+}

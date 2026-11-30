@@ -1,0 +1,6 @@
+{"note": "Invented offline fixtures for the Episode 3 warm-up. Not real forecasts.",
+ "alerts": {"WA": [{"event": "Wind Advisory", "area": "Fictional Coast Zone", "severity": "Moderate", "headline": "Gusts to 45 mph expected tonight"}],
+            "AZ": []},
+ "forecasts": {"47.61,-122.33": [{"name": "Tonight", "temperature_f": 44, "wind": "S 15 mph", "summary": "Rain likely"},
+                                 {"name": "Tuesday", "temperature_f": 49, "wind": "SW 10 mph", "summary": "Showers"}],
+               "33.45,-112.07": [{"name": "Tonight", "temperature_f": 52, "wind": "N 5 mph", "summary": "Clear"}]}}
