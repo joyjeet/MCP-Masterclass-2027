@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep10-live-table-demo",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "b6f9cc6",
+ "git_describe": "ep08-end-3-gb6f9cc6",
+ "command": "TABLE_ENDPOINT=https://$STORAGE_ACCOUNT.table.core.windows.net uv run python demo.py",
+ "cwd": "src/table-store",
+ "exit_status": 0,
+ "stdout": "{\n \"run\": \"b5669f\",\n \"partition\": \"contoso-orders\",\n \"scenarios\": {\n  \"1_create\": {\n   \"work_item_id\": \"WI-2003\",\n   \"created\": true,\n   \"attempts\": 1\n  },\n  \"2_retry_same_key\": {\n   \"work_item_id\": \"WI-2003\",\n   \"created\": false,\n   \"attempts\": 1\n  },\n  \"3_same_key_other_payload\": {\n   \"error\": {\n    \"code\": \"IDEMPOTENCY_CONFLICT\",\n    \"message\": \"this idempotency key was used for a different request\"\n   }\n  },\n  \"4_two_writers_one_approval\": [\n   {\n    \"work_item_id\": \"WI-2004\",\n    \"created\": true,\n    \"attempts\": 1\n   },\n   {\n    \"error\": {\n     \"code\": \"APPROVAL_INVALID\",\n     \"message\": \"approval is consumed\"\n    }\n   }\n  ],\n  \"5_stale_etag\": {\n   \"result\": \"412 PreconditionFailed\",\n   \"detail\": \"UpdateConditionNotSatisfied\",\n   \"side_row_written\": false,\n   \"v_now\": 2\n  },\n  \"6_cross_partition\": {\n   \"result\": \"refused\",\n   \"detail\": \"SDK: Partition Keys in the batch must all be the same.\",\n   \"first_row_written\": false\n  },\n  \"7_outbox_drained\": [\n   \"idem-b5669f-0000000001\",\n   \"idem-b5669f-concurrent-2\"\n  ]\n }\n}\n",
+ "stderr": "publish work_item.created {'work_item_id': 'WI-2003', 'service': 'orders-api'}\npublish work_item.created {'work_item_id': 'WI-2004', 'service': 'orders-api'}\n",
+ "started_utc": "2026-11-30T10:57:08Z",
+ "duration_s": 4.15,
+ "output_sha256": "6cb3836008f061ae923f077a746985e2c9115571bf3c436fca11e236ca074c3c",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
