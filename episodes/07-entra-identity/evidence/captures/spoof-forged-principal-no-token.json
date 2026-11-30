@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-spoof-forged-principal-no-token",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "59fb4fb",
+ "git_describe": "ep06-end-2-g59fb4fb",
+ "command": "curl -X POST $MCP_URL -H 'X-MS-CLIENT-PRINCIPAL: <forged base64 JSON: another user + DevOps.Approver>'",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "HTTP/1.1 401 Unauthorized\nWWW-Authenticate: Bearer realm=\"func-mcpcourse11301006.azurewebsites.net\", scope=\"api://867ae461-0f64-4960-b336-ae93211681f1/user_impersonation\", resource_metadata=\"https://func-mcpcourse11301006.azurewebsites.net/.well-known/oauth-protected-resource/runtime/webhooks/mcp\"\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:39:10Z",
+ "duration_s": 0.49,
+ "output_sha256": "1381f1a47affc0450cb46b6c030698c32a5be41a6263c540ec32daabe73710cb",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

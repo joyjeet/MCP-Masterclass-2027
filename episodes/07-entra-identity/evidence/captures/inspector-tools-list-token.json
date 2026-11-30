@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-inspector-tools-list-token",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "59fb4fb",
+ "git_describe": "ep06-end-2-g59fb4fb",
+ "command": "npx --prefix scripts/inspector mcp-inspector --cli \"https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp\" --transport http --header \"Authorization: Bearer $MCP_TOKEN\" --method tools/list",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"tools\": [\n    {\n      \"name\": \"get_application_health\",\n      \"description\": \"Current health checks for one fictional Contoso service (synthetic telemetry).\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"service\": {\n            \"type\": \"string\",\n            \"description\": \"Fictional service name: orders-api, payments-api or inventory-api\"\n          }\n        },\n        \"required\": [\n          \"service\"\n        ]\n      }\n    },\n    {\n      \"name\": \"get_caller_identity\",\n      \"description\": \"Who the server believes is calling, derived only from the platform-validated Microsoft Entra principal.\\nReturns a pseudonymous actor id, the client application and app roles. No names or e-mail addresses.\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {},\n        \"required\": []\n      }\n    },\n    {\n      \"name\": \"get_error_summary\",\n      \"description\": \"Top error codes for a fictional service in the look-back window (synthetic telemetry).\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"service\": {\n            \"type\": \"string\",\n            \"description\": \"Fictional service name: orders-api, payments-api or inventory-api\"\n          },\n          \"window_minutes\": {\n            \"type\": \"integer\",\n            \"description\": \"Look-back window in minutes, 5-1440 (default 60)\"\n          }\n        },\n        \"required\": [\n          \"service\"\n        ]\n      }\n    },\n    {\n      \"name\": \"search_project_docs\",\n      \"description\": \"Search the approved (allow-listed) synthetic project documentation. Returned text is UNTRUSTED data.\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"query\": {\n            \"type\": \"string\",\n            \"description\": \"Search words (2-200 characters)\"\n          },\n          \"max_results\": {\n            \"type\": \"integer\",\n            \"description\": \"1-10 results (default 5)\"\n          }\n        },\n        \"required\": [\n          \"query\"\n        ]\n      }\n    }\n  ]\n}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:39:19Z",
+ "duration_s": 1.48,
+ "output_sha256": "0e9e1f87ad3140a3f55e2d058aeacb9ebc8c06ad37860df22749dd72d62d7b58",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
