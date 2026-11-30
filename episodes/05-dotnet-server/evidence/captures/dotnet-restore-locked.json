@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep05-dotnet-restore-locked",
+ "episode": "05",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ad71048",
+ "git_describe": "ep04-end-1-gad71048",
+ "command": "dotnet restore --locked-mode",
+ "cwd": "src/dotnet-server",
+ "exit_status": 0,
+ "stdout": "  Determining projects to restore...\n  Restored <repo>/src/dotnet-server/DevOpsMcp.Server/DevOpsMcp.Server.csproj (in 312 ms).\n  1 of 2 projects are up-to-date for restore.\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:45:52Z",
+ "duration_s": 1.69,
+ "output_sha256": "34c0ea76637f88d5750f0e5a1caafd61d8c47d0a62b5330de5ee9e2271bdb484",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

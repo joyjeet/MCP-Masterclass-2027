@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep05-dotnet-test",
+ "episode": "05",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ad71048",
+ "git_describe": "ep04-end-1-gad71048",
+ "command": "dotnet test --no-build",
+ "cwd": "src/dotnet-server",
+ "exit_status": 0,
+ "stdout": "Running tests from <repo>/src/dotnet-server/DevOpsMcp.Tests/bin/Debug/net10.0/DevOpsMcp.Tests.dll (net10.0|x64)\n<repo>/src/dotnet-server/DevOpsMcp.Tests/bin/Debug/net10.0/DevOpsMcp.Tests.dll (net10.0|x64) passed (835ms)\n\nTest run summary: Passed!\n  total: 20\n  failed: 0\n  succeeded: 20\n  skipped: 0\n  duration: 1s 344ms\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:45:56Z",
+ "duration_s": 2.06,
+ "output_sha256": "d2dc85323a0bd2c861e7386af6cfa1b2fae090b4d82be9fd20057a2a98b62a19",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

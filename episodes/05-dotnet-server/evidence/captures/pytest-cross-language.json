@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep05-pytest-cross-language",
+ "episode": "05",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ad71048",
+ "git_describe": "ep04-end-1-gad71048",
+ "command": "uv run pytest -q tests/test_cross_language.py -v",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0\nrootdir: <repo>/src/python-server\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 9 items\n\ntests/test_cross_language.py .........                                   [100%]\n\n============================== 9 passed in 13.05s ==============================\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:46:06Z",
+ "duration_s": 13.64,
+ "output_sha256": "4699b351bcf56dbc1b318e2f99a4cb3769203fe7e19b68a96cdb303dc67ec8f1",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

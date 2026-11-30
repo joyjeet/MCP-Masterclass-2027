@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep05-inspector-create-without-scope",
+ "episode": "05",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ad71048",
+ "git_describe": "ep04-end-1-gad71048",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json dotnet run --project DevOpsMcp.Server --method tools/call --tool-name create_work_item --tool-arg draft_id=DRAFT-x approval_id=auto-approved idempotency_key=demo-key-0000000001",
+ "cwd": "src/dotnet-server",
+ "exit_status": 5,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":{\\\"code\\\":\\\"FORBIDDEN\\\",\\\"message\\\":\\\"caller lacks the workitems.write permission\\\"}}\"}],\"isError\":true}}\n",
+ "stderr": "info: Program[0]\n      serving stdio as local:<user> with scopes [diagnostics.read workitems.read]\ninfo: ModelContextProtocol.Server.StdioServerTransport[857250842]\n      Server (stream) (contoso-devops-dotnet) transport reading messages.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: <repo>/src/dotnet-server\ninfo: ModelContextProtocol.Server.McpServer[570385771]\n      Server (contoso-devops-dotnet 0.5.0) method 'initialize' request handler called.\ninfo: ModelContextProtocol.Server.McpServer[1867955179]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'initialize' request handler completed in 23.2422ms.\ninfo: ModelContextProtocol.Server.McpServer[570385771]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'logging/setLevel' request handler called.\ninfo: ModelContextProtocol.Server.McpServer[1867955179]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'logging/setLevel' request handler completed in 2.9145ms.\ninfo: ModelContextProtocol.Server.McpServer[570385771]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'tools/list' request handler called.\ninfo: ModelContextProtocol.Server.McpServer[1867955179]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'tools/list' request handler completed in 11.5821ms.\ninfo: ModelContextProtocol.Server.McpServer[570385771]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'tools/call' request handler called.\ninfo: DevOpsMcp.Server.DevOpsTools[0]\n      tool create_work_item rejected: FORBIDDEN\ninfo: ModelContextProtocol.Server.McpServer[2065726448]\n      \"create_work_item\" completed. IsError = True.\ninfo: ModelContextProtocol.Server.McpServer[1867955179]\n      Server (contoso-devops-dotnet 0.5.0), Client (inspector-cli 2.17.0) method 'tools/call' request handler completed in 78.6822ms.\ninfo: ModelContextProtocol.Server.StdioServerTransport[1221292038]\n      Server (stream) (contoso-devops-dotnet) transport completed reading messages.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application is shutting down...\ninfo: ModelContextProtocol.Server.StdioServerTransport[1375634372]\n      Server (stream) (contoso-devops-dotnet) shutting down.\ninfo: ModelContextProtocol.Server.StdioServerTransport[1256455528]\n      Server (stream) (contoso-devops-dotnet) shut down.\n{\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'create_work_item' returned isError:true.\"}}\n",
+ "started_utc": "2026-11-30T09:46:01Z",
+ "duration_s": 1.1,
+ "output_sha256": "87e6375df82a630d1b3a78d0a45805846b4058c36c74472aa4ac6585e4557453",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

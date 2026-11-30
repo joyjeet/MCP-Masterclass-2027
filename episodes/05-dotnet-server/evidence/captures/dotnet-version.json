@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep05-dotnet-version",
+ "episode": "05",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ad71048",
+ "git_describe": "ep04-end-1-gad71048",
+ "command": "dotnet --version",
+ "cwd": "src/dotnet-server",
+ "exit_status": 0,
+ "stdout": "10.0.107\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:45:52Z",
+ "duration_s": 0.22,
+ "output_sha256": "18f2971b11ebb4064201d7b601ad802837fbcab7205c200feb35d3bb0bb1263a",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
