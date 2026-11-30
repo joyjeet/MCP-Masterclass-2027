@@ -3,7 +3,10 @@ name = "mcp-course-client"
 version = "0.1.0"
 description = "MCP Masterclass 2027 - minimal Python MCP client (Episode 1 SDK path, extended in Episode 4)"
 requires-python = ">=3.13,<3.14"
-dependencies = ["mcp==2.3.0"]
+dependencies = ["mcp==2.3.0", "mcp-course-server"]
+
+[tool.uv.sources]
+mcp-course-server = { path = "../python-server", editable = true }
 
 [dependency-groups]
 dev = ["pytest==9.*"]

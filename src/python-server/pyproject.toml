@@ -1,7 +1,7 @@
 [project]
 name = "mcp-course-server"
 version = "0.3.0"
-description = "MCP Masterclass 2027 - Python MCP servers (Ep3 weather warm-up, Ep3 DevOps diagnostics) and the shared devops_core package"
+description = "MCP Masterclass 2027 - Python MCP servers (Ep3 weather warm-up, Ep3-4 DevOps diagnostics) and the shared devops_core package"
 requires-python = ">=3.13,<3.14"
 dependencies = ["mcp==2.3.0", "jsonschema==4.26.0"]
 
