@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-call-structured-content",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json npx @modelcontextprotocol/server-everything --method tools/call --tool-name get-structured-content --tool-arg location=Chicago",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"temperature\\\":36,\\\"conditions\\\":\\\"Light rain / drizzle\\\",\\\"humidity\\\":82}\"}],\"structuredContent\":{\"temperature\":36,\"conditions\":\"Light rain / drizzle\",\"humidity\":82}}}\n",
+ "stderr": "Starting default (STDIO) server...\n",
+ "started_utc": "2026-11-30T09:41:01Z",
+ "duration_s": 0.73,
+ "output_sha256": "7bb138e4803156a6a7dc4f1bbd20b3a404c98ee0c5ebc89db7fd9794d593d19d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

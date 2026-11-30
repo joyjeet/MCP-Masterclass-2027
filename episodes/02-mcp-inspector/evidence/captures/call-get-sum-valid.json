@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-call-get-sum-valid",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json npx @modelcontextprotocol/server-everything --method tools/call --tool-name get-sum --tool-arg a=2 b=3",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"The sum of 2 and 3 is 5.\"}]}}\n",
+ "stderr": "Starting default (STDIO) server...\n",
+ "started_utc": "2026-11-30T09:40:57Z",
+ "duration_s": 0.71,
+ "output_sha256": "be80a7480ca62bd1b923b0d6e02294a105a892f7a7b99348db4c3f709fb0cde0",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

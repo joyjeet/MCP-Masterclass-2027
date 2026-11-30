@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-learn-era-modern",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json --protocol-era modern https://learn.microsoft.com/api/mcp --method tools/list",
+ "cwd": ".",
+ "exit_status": 1,
+ "stdout": "",
+ "stderr": "{\"error\":{\"code\":\"error\",\"message\":\"Version negotiation failed: the server did not offer pinned protocol version 2026-07-28 via server/discover (no fallback in pin mode)\"}}\n",
+ "started_utc": "2026-11-30T09:41:14Z",
+ "duration_s": 0.7,
+ "output_sha256": "b91ee38be6663e6cd99502c5145fbe54d4bfd8a0c3509355eb663f1115939a73",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

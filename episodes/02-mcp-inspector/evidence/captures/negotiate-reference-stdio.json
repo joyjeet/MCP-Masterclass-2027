@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-negotiate-reference-stdio",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "python negotiate.py stdio -- npx @modelcontextprotocol/server-everything",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"mode\": \"auto\", \"negotiated\": \"2026-07-28\", \"tools\": 23}\n{\"mode\": \"legacy\", \"negotiated\": \"2025-11-25\", \"tools\": 16}\n{\"mode\": \"2026-07-28\", \"negotiated\": \"2026-07-28\", \"tools\": 23}\n",
+ "stderr": "Starting default (STDIO) server...\nStarting default (STDIO) server...\nStarting default (STDIO) server...\n",
+ "started_utc": "2026-11-30T09:41:20Z",
+ "duration_s": 1.74,
+ "output_sha256": "44d6e223e8ba4327748056a883f143f23eac16b505437f1c0f35b2d7d5b979ce",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

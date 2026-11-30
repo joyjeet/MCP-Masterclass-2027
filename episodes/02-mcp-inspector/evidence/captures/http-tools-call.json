@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-http-tools-call",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json http://localhost:3001/mcp --method tools/call --tool-name get-sum --tool-arg a=2 b=3",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"The sum of 2 and 3 is 5.\"}]}}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:41:11Z",
+ "duration_s": 0.59,
+ "output_sha256": "617dc3b9da7d0894565f1d848b41ca78a66c34e7f78eca8ca0176c90347b7f62",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-roots-gating",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "uv run --project src/python-client python scripts/capture/roots_gating.py",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"client_declares_roots\": false, \"negotiated\": \"legacy\", \"tools\": 16, \"has_get_roots_list\": false}\n{\"client_declares_roots\": true, \"negotiated\": \"legacy\", \"tools\": 17, \"has_get_roots_list\": true}\n",
+ "stderr": "Starting default (STDIO) server...\nStarting default (STDIO) server...\n",
+ "started_utc": "2026-11-30T09:41:18Z",
+ "duration_s": 1.47,
+ "output_sha256": "ffadee297c4e8e88a24330ea50be343d3fb60668c37760f58696a399fe2858f3",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

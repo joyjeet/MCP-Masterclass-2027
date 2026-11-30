@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep02-call-get-sum-invalid-type",
+ "episode": "02",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "76d85d0",
+ "git_describe": "ep01-end-2-g76d85d0",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json npx @modelcontextprotocol/server-everything --method tools/call --tool-name get-sum --tool-arg a=two b=3",
+ "cwd": ".",
+ "exit_status": 5,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Input validation error: Invalid arguments for tool get-sum: a: Invalid input: expected number, received null\"}],\"isError\":true}}\n",
+ "stderr": "Starting default (STDIO) server...\n{\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'get-sum' returned isError:true.\"}}\n",
+ "started_utc": "2026-11-30T09:40:58Z",
+ "duration_s": 0.71,
+ "output_sha256": "e452cdf6126b7b4c80a78689ce87d7b82bf574fc8d549d4ef22051e9d6585d8d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
