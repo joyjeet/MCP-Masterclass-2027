@@ -1,0 +1,6 @@
+      |   Field required [type=missing, input_value={'tools': [{'name': 'micr...'readOnlyHint': True}}]}, input_type=dict]
+      |     For further information visit https://errors.pydantic.dev/2.14/v/missing
+      | ttlMs
+      |   Field required [type=missing, input_value={'tools': [{'name': 'micr...'readOnlyHint': True}}]}, input_type=dict]
+      |     For further information visit https://errors.pydantic.dev/2.14/v/missing
+      +------------------------------------

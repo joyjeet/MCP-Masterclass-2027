@@ -1,0 +1,24 @@
+{
+  "count": 10,
+  "links": [
+    "https://learn.microsoft.com/azure/ai-services/speech-service/how-to-voice-live-mcp-server?pivots=programming-language-python#run-the-sample",
+    "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?pivots=python#create-an-agent-in-python-with-the-mcp-tool",
+    "https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-agents#human-in-the-loop",
+    "https://learn.microsoft.com/azure/databricks/agents/custom-agents/use-mcp-tools#connect-and-list-tools",
+    "https://learn.microsoft.com/azure/foundry/mcp/build-your-own-mcp-server#build-an-mcp-server-by-using-azure-functions",
+    "https://learn.microsoft.com/azure/developer/azure-mcp-server/how-to/github-copilot-sdk#integration-examples",
+    "https://learn.microsoft.com/azure/developer/azure-mcp-server/get-started/languages/python#create-the-python-app",
+    "https://learn.microsoft.com/azure/foundry/agents/how-to/structured-inputs?pivots=python#use-structured-inputs-with-mcp-servers",
+    "https://learn.microsoft.com/azure/databricks/agents/custom-agents/use-mcp-tools-in-app#connect-your-app",
+    "https://learn.microsoft.com/azure/azure-functions/scenario-host-mcp-server-sdks?pivots=programming-language-csharp%20programming-language-python%20programming-language-typescript#get-started-with-a-sample-project"
+  ],
+  "languages": {
+    "requested": "python",
+    "returned": {
+      "shell": 1,
+      "python": 6,
+      "bash": 3
+    },
+    "all_match": false
+  }
+}

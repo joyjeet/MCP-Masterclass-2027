@@ -1,0 +1,61 @@
+{
+  "kind": "ACTUAL_EXECUTION",
+  "executed_at_utc": "2026-11-30T07:07:50+00:00",
+  "endpoint": "https://learn.microsoft.com/api/mcp",
+  "client": {
+    "sdk": "mcp (Python)",
+    "sdk_version": "2.3.0",
+    "connect_mode": "legacy"
+  },
+  "negotiated_protocol_version": "2025-06-18",
+  "server_info": {
+    "name": "Microsoft Learn MCP Server",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "microsoft_code_sample_search",
+      "description": "Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentation pages providing developers with practical implem",
+      "inputs": {
+        "query": "string",
+        "language": "string"
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "microsoft_docs_fetch",
+      "description": "Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool retrieves the latest complete content of Microsoft documentation webpages including Azure, .NET, Microsoft 365, ",
+      "inputs": {
+        "url": "string"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "name": "microsoft_docs_search",
+      "description": "Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extrac",
+      "inputs": {
+        "query": "string"
+      },
+      "required": []
+    }
+  ],
+  "call": {
+    "tool": "microsoft_docs_search",
+    "arguments": {
+      "query": "MCP server tools resources prompts"
+    }
+  },
+  "result": {
+    "is_error": false,
+    "content_types": [
+      "text"
+    ],
+    "text_chars": 13893,
+    "excerpt": "{\"results\":[{\"title\":\"Azure MCP Server tools for Azure resource groups\",\"content\":\"# Azure MCP Server tools for Azure resource groups\\n## List group resources\\nThe \\u0060group_resource_list\\u0060 tool lists all resources in a resource group. It retrieves each resource\\u0027s name, ID, type, and location from Azure Resource Manager and returns a JSON object with a \\u0060resources\\u0060 array containing those fields.\\n### **Azure MCP CLI**\\n**Example CLI command**\\n\\u0060\\u0060\\u0060console\\nazmcp group resource list \\\\\\n  --resource-group \\u003Cresource-group\\u003E\\n\\u0060\\u0060\\u0060\\n| Parame",
+    "has_structured_content": true
+  }
+}

@@ -1,0 +1,9 @@
+PASSED tests/test_learn_probe.py::test_summarize_tools_extracts_inputs_and_required
+PASSED tests/test_learn_probe.py::test_summarize_result_bounds_excerpt_and_flags_errors
+PASSED tests/test_learn_probe.py::test_workspace_mcp_json_points_at_learn_server
+PASSED tests/test_learn_probe.py::test_no_secrets_in_workspace_config
+PASSED tests/test_learn_probe.py::test_live_learn_server_search
+PASSED test_code_sample_probe.py::test_parse_prefers_structured_then_text
+PASSED test_code_sample_probe.py::test_language_report_detects_mismatch
+PASSED test_code_sample_probe.py::test_live_code_sample_search
+8 passed in 4.48s

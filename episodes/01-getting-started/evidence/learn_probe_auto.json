@@ -1,0 +1,61 @@
+{
+  "kind": "ACTUAL_EXECUTION",
+  "executed_at_utc": "2026-11-30T07:07:36+00:00",
+  "endpoint": "https://learn.microsoft.com/api/mcp",
+  "client": {
+    "sdk": "mcp (Python)",
+    "sdk_version": "2.3.0",
+    "connect_mode": "auto"
+  },
+  "negotiated_protocol_version": "2025-06-18",
+  "server_info": {
+    "name": "Microsoft Learn MCP Server",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "microsoft_code_sample_search",
+      "description": "Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentation pages providing developers with practical implem",
+      "inputs": {
+        "query": "string",
+        "language": "string"
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "microsoft_docs_fetch",
+      "description": "Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool retrieves the latest complete content of Microsoft documentation webpages including Azure, .NET, Microsoft 365, ",
+      "inputs": {
+        "url": "string"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "name": "microsoft_docs_search",
+      "description": "Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extrac",
+      "inputs": {
+        "query": "string"
+      },
+      "required": []
+    }
+  ],
+  "call": {
+    "tool": "microsoft_docs_search",
+    "arguments": {
+      "query": "Azure Functions MCP extension remote server"
+    }
+  },
+  "result": {
+    "is_error": false,
+    "content_types": [
+      "text"
+    ],
+    "text_chars": 22461,
+    "excerpt": "{\"results\":[{\"title\":\"Tutorial: Host an MCP server on Azure Functions (programming-language-typescript)\",\"content\":\"# Tutorial: Host an MCP server on Azure Functions (programming-language-typescript)\\nThis article shows you how to host remote [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) servers on Azure Functions. You also learn how to use built-in authentication to configure server endpoint authorization and better secure your AI tools.\\nThere are two ways to host a remote MCP server in Azure Functions:\\n| MCP server option | Description | Best fo",
+    "has_structured_content": true
+  }
+}
