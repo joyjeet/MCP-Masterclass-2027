@@ -14,7 +14,10 @@ FPY="$R/src/azure-functions/.venv/bin/python"
 I="$R/scripts/inspector/node_modules/.bin/mcp-inspector"
 HOST="https://$FUNC_APP.azurewebsites.net"; U="$HOST/runtime/webhooks/mcp"
 cap() { "$PY" "$R/scripts/capture/capture.py" --episode 07 "$@"; }
-MCP_TOKEN="$(az account get-access-token --scope "api://$API_APP_ID/user_impersonation" --query accessToken -o tsv)"
+# after a role assignment, the CLI's cached token still has the OLD claims: request a token for a different scope string
+# (".default") so Entra issues a new one that includes the role
+SCOPE="api://$API_APP_ID/user_impersonation"; [ "$PHASE" = after-role ] && SCOPE="api://$API_APP_ID/.default"
+MCP_TOKEN="$(az account get-access-token --scope "$SCOPE" --query accessToken -o tsv)"
 [ ${#MCP_TOKEN} -ge 100 ] || { echo "no token"; exit 1; }
 SHOWN='npx --prefix scripts/inspector mcp-inspector --cli "https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp" --transport http --header "Authorization: Bearer $MCP_TOKEN"'
 FORGED="$(python3 -c "import base64,json;print(base64.b64encode(json.dumps({'auth_typ':'aad','claims':[{'typ':'http://schemas.microsoft.com/identity/claims/objectidentifier','val':'00000000-0000-0000-0000-00000000beef'},{'typ':'http://schemas.microsoft.com/identity/claims/tenantid','val':'$AZ_TENANT'},{'typ':'roles','val':'DevOps.Approver'}]}).encode()).decode())")"
@@ -36,7 +39,7 @@ if [ "$PHASE" = before-role ]; then
   cap --id health-with-token --display "$SHOWN --method tools/call --tool-name get_application_health --tool-arg service=inventory-api" -- "$I" --cli "$U" --transport http --connect-timeout 90000 --header "Authorization: Bearer $MCP_TOKEN" --method tools/call --tool-name get_application_health --tool-arg service=inventory-api
   SECRETS=("$MCP_TOKEN" "$MCP_FUNC_KEY" "$ARM_TOKEN")
 else
-  cap --id identity-after-role-assignment --display "$SHOWN --method tools/call --tool-name get_caller_identity" -- "$I" --cli "$U" --transport http --connect-timeout 90000 --header "Authorization: Bearer $MCP_TOKEN" --method tools/call --tool-name get_caller_identity
+  cap --id identity-after-role-assignment --display "MCP_TOKEN=\$(az account get-access-token --scope api://\$API_APP_ID/.default --query accessToken -o tsv); $SHOWN --method tools/call --tool-name get_caller_identity" -- "$I" --cli "$U" --transport http --connect-timeout 90000 --header "Authorization: Bearer $MCP_TOKEN" --method tools/call --tool-name get_caller_identity
   SECRETS=("$MCP_TOKEN")
 fi
 for s in "${SECRETS[@]}"; do
