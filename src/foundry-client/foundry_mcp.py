@@ -74,11 +74,25 @@ def check_scope(api_scope: str) -> str:
     return api_scope
 
 
+def mcp_credential():
+    """Episode 10 capstone: MCP_TOKEN_SOURCE=agent makes the TOOL calls as the course AGENT identity (certificate
+    credential, app role DevOps.Requester), while you stay signed in as yourself for Foundry. Default: your own identity."""
+    if os.environ.get("MCP_TOKEN_SOURCE", "user") == "agent":
+        from azure.identity import CertificateCredential
+        need = ("COURSE_AGENT_TENANT_ID", "COURSE_AGENT_CLIENT_ID", "COURSE_AGENT_CERT_PATH")
+        missing = [k for k in need if not os.environ.get(k)]
+        if missing:
+            raise SystemExit(f"MCP_TOKEN_SOURCE=agent needs {', '.join(missing)}")
+        return CertificateCredential(os.environ["COURSE_AGENT_TENANT_ID"], os.environ["COURSE_AGENT_CLIENT_ID"],
+                                     certificate_path=os.environ["COURSE_AGENT_CERT_PATH"])
+    return AzureCliCredential()
+
+
 def run(question: str, endpoint: str, deployment: str, server_url: str, api_scope: str, allow: set[str], interactive: bool) -> dict:
     check_scope(api_scope)
     cred = AzureCliCredential()
     foundry = cred.get_token(FOUNDRY_SCOPE).token
-    mcp_token = cred.get_token(api_scope).token
+    mcp_token = mcp_credential().get_token(api_scope).token
     http = httpx.Client(base_url=endpoint, timeout=120, headers={"Authorization": f"Bearer {foundry}"})
     ask = None
     if interactive:

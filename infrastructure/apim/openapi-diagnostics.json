@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Contoso diagnostics (course lab)", "version": "1.0.0",
+           "description": "Synthetic, read-only diagnostics for three fictional services. Episode 9 imports this REST API into Azure API Management and exposes two operations as MCP tools."},
+  "paths": {
+    "/health/{service}": {
+      "get": {"operationId": "get-health", "summary": "Current health checks for one fictional service",
+              "parameters": [{"name": "service", "in": "path", "required": true, "description": "orders-api, payments-api or inventory-api",
+                              "schema": {"type": "string", "enum": ["orders-api", "payments-api", "inventory-api"]}}],
+              "responses": {"200": {"description": "Health checks"}, "400": {"description": "Invalid service"}}}
+    },
+    "/errors/{service}": {
+      "get": {"operationId": "get-errors", "summary": "Top error codes for one fictional service in a look-back window",
+              "parameters": [{"name": "service", "in": "path", "required": true, "description": "orders-api, payments-api or inventory-api",
+                              "schema": {"type": "string", "enum": ["orders-api", "payments-api", "inventory-api"]}},
+                             {"name": "window_minutes", "in": "query", "required": false, "description": "5-1440, default 60",
+                              "schema": {"type": "integer", "minimum": 5, "maximum": 1440}}],
+              "responses": {"200": {"description": "Error summary"}, "400": {"description": "Invalid arguments"}}}
+    }
+  }
+}

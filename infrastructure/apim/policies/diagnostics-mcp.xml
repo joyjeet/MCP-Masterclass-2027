@@ -1,0 +1,17 @@
+<!-- Episode 9: the MCP server API Management GENERATES from the REST API (tools only; no resources or prompts).
+     Rate limit: 5 MCP requests per 60 s per subscription, small on purpose so the limit is easy to see. -->
+<policies>
+  <inbound>
+    <base />
+    <rate-limit-by-key calls="5" renewal-period="60" counter-key="@(context.Subscription.Id)" remaining-calls-header-name="x-ratelimit-remaining" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

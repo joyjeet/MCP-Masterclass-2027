@@ -1,0 +1,41 @@
+<!-- Episode 10: the HUMAN approval endpoint. Only tokens from the Azure CLI client that carry the DevOps.Approver app role
+     pass. The backend re-checks the role and refuses self-approval. An MCP client cannot reach this API. -->
+<policies>
+  <inbound>
+    <base />
+    <validate-azure-ad-token tenant-id="{{course-tenant-id}}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized: an approver token is required." output-token-variable-name="jwt">
+      <client-application-ids>
+        <application-id>04b07795-8ddb-461a-bbee-02f9e1bf7b46</application-id>
+      </client-application-ids>
+      <audiences>
+        <audience>api://{{course-api-app-id}}</audience>
+      </audiences>
+      <required-claims>
+        <claim name="roles" match="any">
+          <value>DevOps.Approver</value>
+        </claim>
+      </required-claims>
+    </validate-azure-ad-token>
+    <set-header name="X-Course-User" exists-action="override">
+      <value>@{
+        var jwt = (Jwt)context.Variables["jwt"];
+        var user = new JObject(
+          new JProperty("oid", jwt.Claims.GetValueOrDefault("oid", "")),
+          new JProperty("tid", jwt.Claims.GetValueOrDefault("tid", "")),
+          new JProperty("azp", jwt.Claims.GetValueOrDefault("azp", jwt.Claims.GetValueOrDefault("appid", ""))),
+          new JProperty("roles", jwt.Claims.GetValueOrDefault("roles", "")));
+        return Convert.ToBase64String(Encoding.UTF8.GetBytes(user.ToString(Newtonsoft.Json.Formatting.None)));
+      }</value>
+    </set-header>
+    <authentication-managed-identity resource="api://{{course-api-app-id}}" client-id="{{course-gateway-client-id}}" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

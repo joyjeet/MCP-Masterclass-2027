@@ -3,7 +3,7 @@ name = "mcp-course-foundry-client"
 version = "0.8.0"
 description = "MCP Masterclass 2027 - Episode 8: GPT-5-nano in Microsoft Foundry calling the course's remote MCP server (Responses API)"
 requires-python = ">=3.13,<3.14"
-dependencies = ["httpx==0.28.1", "azure-identity==1.25.1"]
+dependencies = ["httpx==0.28.1", "azure-identity==1.25.1", "azure-data-tables==12.7.0"]
 
 [dependency-groups]
 dev = ["pytest==9.*"]

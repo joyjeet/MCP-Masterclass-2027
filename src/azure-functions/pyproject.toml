@@ -1,12 +1,12 @@
 [project]
 name = "mcp-course-functions"
-version = "0.6.0"
+version = "0.10.0"
 description = "MCP Masterclass 2027 - Episode 6: DevOps MCP tools on Azure Functions (local test environment; Azure installs requirements.txt)"
 requires-python = ">=3.13,<3.14"
-dependencies = ["azure-functions==2.4.0", "mcp==2.3.0", "jsonschema==4.26.0"]
+dependencies = ["azure-functions==2.4.0", "mcp==2.3.0", "jsonschema==4.26.0", "azure-data-tables==12.7.0", "azure-identity==1.25.1"]
 
 [dependency-groups]
 dev = ["pytest==9.*"]
 
 [tool.pytest.ini_options]
-pythonpath = [".", "../python-server"]
+pythonpath = [".", "../python-server", "../table-store"]

@@ -32,6 +32,9 @@ param allowedClientApps array = [
 @description('Episode 7: delegated scope advertised in protected resource metadata (preview feature)')
 param authScope string = 'user_impersonation'
 
+@description('Episode 10 capstone: client id of the API Management gateway identity. When set, App Service Authentication admits ONLY that client (direct calls are refused) and the app reads the end user from the gateway assertion.')
+param gatewayClientId string = ''
+
 var name = 'mcpcourse${suffix}'
 var deploymentContainer = 'app-package'
 // Built-in role definition ids (https://learn.microsoft.com/azure/role-based-access-control/built-in-roles)
@@ -39,6 +42,7 @@ var storageBlobDataOwner = 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
 var storageTableDataContributor = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
 var monitoringMetricsPublisher = '3913510d-42f4-4e42-8a64-420c390055eb'
 var entraAuth = !empty(authClientId)
+var gatewayMode = entraAuth && !empty(gatewayClientId)
 var tenantId = subscription().tenantId
 var authAppSettings = entraAuth ? {
   // identity now comes from Entra tokens validated by the platform, so the system key is no longer the gate.
@@ -48,6 +52,7 @@ var authAppSettings = entraAuth ? {
   WEBSITE_AUTH_AAD_ALLOWED_TENANTS: tenantId
   COURSE_ALLOWED_TENANT: tenantId          // second, in-app tenant check (defence in depth)
 } : {}
+var gatewaySettings = gatewayMode ? { COURSE_GATEWAY_CLIENT_ID: gatewayClientId } : {}
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: 'id-${name}'
@@ -182,7 +187,10 @@ resource settings 'Microsoft.Web/sites/config@2024-04-01' = {
     APPLICATIONINSIGHTS_AUTHENTICATION_STRING: 'ClientId=${identity.properties.clientId};Authorization=AAD'
     DEVOPS_SAMPLE_DATA: '/home/site/wwwroot/sample-data'
     DEVOPS_CONTRACTS_DIR: '/home/site/wwwroot/contracts'
-  }, authAppSettings)
+    COURSE_TABLE_ENDPOINT: storage.properties.primaryEndpoints.table   // Episode 10: sandbox work items (managed identity)
+    COURSE_TABLE_NAME: 'workitems'
+    AZURE_CLIENT_ID: identity.properties.clientId
+  }, authAppSettings, gatewaySettings)
 }
 
 resource auth 'Microsoft.Web/sites/config@2024-04-01' = if (entraAuth) {
@@ -204,7 +212,7 @@ resource auth 'Microsoft.Web/sites/config@2024-04-01' = if (entraAuth) {
         }
         validation: {
           allowedAudiences: [ 'api://${authClientId}', authClientId ]
-          defaultAuthorizationPolicy: { allowedApplications: allowedClientApps }
+          defaultAuthorizationPolicy: { allowedApplications: gatewayMode ? [ gatewayClientId ] : allowedClientApps }
         }
       }
     }
@@ -219,3 +227,6 @@ output mcpEndpoint string = 'https://${app.properties.defaultHostName}/runtime/w
 output storageAccountName string = storage.name
 output identityClientId string = identity.properties.clientId
 output entraAuthEnabled bool = entraAuth
+output gatewayMode bool = gatewayMode
+output appInsightsName string = insights.name
+output logAnalyticsName string = logs.name

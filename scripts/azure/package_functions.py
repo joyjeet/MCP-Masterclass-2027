@@ -20,7 +20,9 @@ FIXED_TIME = (2027, 1, 1, 0, 0, 0)  # reproducible archive
 
 def files() -> list[tuple[Path, str]]:
     fx = REPO / "src" / "azure-functions"
-    out = [(fx / n, n) for n in ("function_app.py", "identity.py", "host.json", "requirements.txt")]
+    out = [(fx / n, n) for n in ("function_app.py", "identity.py", "capstone.py", "host.json", "requirements.txt")]
+    ws = REPO / "src" / "table-store" / "workitem_store"
+    out += [(p, f"workitem_store/{p.name}") for p in sorted(ws.glob("*.py"))]
     core = REPO / "src" / "python-server" / "devops_core"
     out += [(p, f"devops_core/{p.name}") for p in sorted(core.glob("*.py")) if p.name != "approval_cli.py"]  # human CLI: never deployed
     for top in ("sample-data", "contracts"):

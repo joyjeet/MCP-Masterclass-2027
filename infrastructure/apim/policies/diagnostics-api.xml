@@ -1,0 +1,27 @@
+<!-- Episode 9: the imported REST API. Callers authenticate with an API Management SUBSCRIPTION KEY (product mcp-lab).
+     The backend sees the gateway identity plus an assertion naming the subscription (no user token exists here). -->
+<policies>
+  <inbound>
+    <base />
+    <set-header name="X-Course-User" exists-action="override">
+      <value>@{
+        var user = new JObject(
+          new JProperty("oid", "apim-subscription:" + context.Subscription.Id),
+          new JProperty("tid", "{{course-tenant-id}}"),
+          new JProperty("azp", "apim-subscription-key"),
+          new JProperty("roles", ""));
+        return Convert.ToBase64String(Encoding.UTF8.GetBytes(user.ToString(Newtonsoft.Json.Formatting.None)));
+      }</value>
+    </set-header>
+    <authentication-managed-identity resource="api://{{course-api-app-id}}" client-id="{{course-gateway-client-id}}" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
