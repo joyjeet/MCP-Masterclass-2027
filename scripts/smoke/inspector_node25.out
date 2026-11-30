@@ -1,0 +1,39 @@
+{
+  "tools": [
+    {
+      "name": "add",
+      "description": "Add two integers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "integer"
+          },
+          "b": {
+            "title": "B",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "addArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "addOutput"
+      }
+    }
+  ]
+}

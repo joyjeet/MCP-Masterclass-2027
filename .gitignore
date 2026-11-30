@@ -1,0 +1,15 @@
+.tools/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/
+obj/
+node_modules/
+local.settings.json
+.env
+*.env
+.azure/
+*.sqlite
+*.db
+evidence/raw/

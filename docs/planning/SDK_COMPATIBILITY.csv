@@ -1,0 +1,17 @@
+pair,component_a,component_b,transport,connect_mode,negotiated_protocol,result,test_type,evidence,date_utc,notes
+1,Python mcp 2.3.0 client,Microsoft Learn MCP Server 1.0.0,Streamable HTTP (remote),auto,2025-06-18,PASS (tools/list + microsoft_docs_search),live integration,episodes/01-getting-started/evidence/learn_probe_auto.json,2026-11-30,server issued Mcp-Session-Id; GET/DELETE return 405
+2,Python mcp 2.3.0 client,Microsoft Learn MCP Server 1.0.0,Streamable HTTP (remote),legacy,2025-06-18,PASS,live integration,episodes/01-getting-started/evidence/learn_probe_legacy.json,2026-11-30,
+3,Python mcp 2.3.0 client,Microsoft Learn MCP Server 1.0.0,Streamable HTTP (remote),forced 2026-07-28,-,FAIL (expected: ListToolsResult missing resultType/ttlMs/cacheScope),live integration,episodes/01-getting-started/evidence/learn_probe_modern_only.summary.md,2026-11-30,demonstrates targeted vs supported revision
+4,Python mcp 2.3.0 client,Python mcp 2.3.0 MCPServer,stdio,auto,2026-07-28,PASS (structuredContent {result:5}),local integration,scripts/smoke/py_stdio_smoke_result.json,2026-11-30,
+5,Python mcp 2.3.0 client,Python mcp 2.3.0 MCPServer,stdio,legacy,2025-11-25,PASS,local integration,scripts/smoke/py_stdio_smoke_result.json,2026-11-30,
+6,Python mcp 2.3.0 client,Python mcp 2.3.0 MCPServer,stdio,forced 2026-07-28,2026-07-28,PASS,local integration,scripts/smoke/py_stdio_smoke_result.json,2026-11-30,server_info is None without server/discover
+7,Python mcp 2.3.0 client,C# ModelContextProtocol 2.4.0 (.NET 10.0.107),stdio,auto,2026-07-28,PASS (text '5'; no structuredContent),local integration,scripts/smoke/py_to_dotnet_smoke_result.json,2026-11-30,contract must normalise text vs structured output (Ep5)
+8,Python mcp 2.3.0 client,C# ModelContextProtocol 2.4.0,stdio,legacy,2025-11-25,PASS,local integration,scripts/smoke/py_to_dotnet_smoke_result.json,2026-11-30,
+9,Python mcp 2.3.0 client,C# ModelContextProtocol 2.4.0,stdio,forced 2026-07-28,2026-07-28,PASS,local integration,scripts/smoke/py_to_dotnet_smoke_result.json,2026-11-30,first run failed due to a bug in the smoke script (server_info None); fixed and re-run
+10,MCP Inspector 2.17.0 CLI,Python mcp 2.3.0 MCPServer,stdio,Inspector default,not reported by CLI,PASS with EBADENGINE warning (Node 25.9.0 unsupported),local integration,scripts/smoke/inspector_node25.out,2026-11-30,re-test on Node 24 LTS before Ep2 recording
+11,C# ModelContextProtocol 2.4.0,.NET SDK 10.0.107 + Microsoft.Extensions.Hosting 10.0.15,-,-,-,PASS (build 0 warnings 0 errors),build,scripts/smoke/dotnet/SmokeServer/packages.lock.json,2026-11-30,
+12,VS Code 1.146.0 + GitHub Copilot,Microsoft Learn MCP Server,Streamable HTTP,VS Code,unknown,NOT RUN (owner Copilot sign-in required),manual product verification,-,-,Episode 1 recording item
+13,Azure Functions MCP extension (Preview bundle),Python mcp 2.3.0 client,Streamable HTTP,auto,unknown,NOT RUN (Azure not authorized; Core Tools not installed),-,-,-,Episode 6 gate
+14,APIM (Developer tier) REST->MCP,Python mcp 2.3.0 client,Streamable HTTP,auto,unknown,NOT RUN,-,-,-,Episode 9 gate
+15,Foundry Agent Service,Functions MCP endpoint (project managed identity),Streamable HTTP,Foundry,unknown,NOT RUN,-,-,-,Episode 8 gate
+16,Third-party samples (WebDevSimplified TS SDK 1.x; MonkeyMCP C# 0.4.0-preview.1; techwithtim mcp>=1.6; FCC fastmcp),course SDK 2.x,-,-,-,INCOMPATIBLE generation (not run),static inspection,docs/planning/SOURCE_PROVENANCE.csv,2026-11-29,format references only

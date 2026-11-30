@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "auto",
+    "negotiated": "2026-07-28",
+    "server": "smoke",
+    "tools": [
+      "add"
+    ],
+    "structured": {
+      "result": 5
+    }
+  },
+  {
+    "mode": "legacy",
+    "negotiated": "2025-11-25",
+    "server": "smoke",
+    "tools": [
+      "add"
+    ],
+    "structured": {
+      "result": 5
+    }
+  },
+  {
+    "mode": "2026-07-28",
+    "negotiated": "2026-07-28",
+    "server": null,
+    "tools": [
+      "add"
+    ],
+    "structured": {
+      "result": 5
+    }
+  }
+]

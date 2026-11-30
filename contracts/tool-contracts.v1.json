@@ -1,0 +1,177 @@
+{
+  "contract": "devops-assistant-mcp",
+  "version": "1.0.0-draft",
+  "status": "DESIGNED — implemented from Episode 3 (Python) and Episode 5 (C#); not yet implemented",
+  "protocol_target": "2026-07-28",
+  "data_classification": "SYNTHETIC ONLY — fictional Orders API, no real systems",
+  "normalisation": {
+    "rule": "Every tool returns structuredContent matching output_schema AND a text block containing the same JSON (compact). Contract tests compare structuredContent when present, else parse the text block.",
+    "reason": "Smoke test 2026-11-30: C# SDK 2.4.0 tools returned text only while Python SDK 2.3.0 returned structuredContent."
+  },
+  "naming": "snake_case JSON property names in both languages (C# uses JsonPropertyName / snake_case naming policy).",
+  "errors": {
+    "invalid_argument": "tool result isError=true, structured {error:{code:'INVALID_ARGUMENT', message}}",
+    "not_found": "isError=true, code NOT_FOUND",
+    "forbidden": "isError=true, code FORBIDDEN (authorization decided server-side, never by the model)",
+    "approval_required": "isError=true, code APPROVAL_REQUIRED",
+    "approval_invalid": "isError=true, code APPROVAL_INVALID (expired, used, mismatched hash, wrong actor)",
+    "conflict": "isError=false for an idempotent replay: returns the original work item with created=false"
+  },
+  "permissions": {
+    "diagnostics.read": ["get_application_health", "get_error_summary", "search_project_docs", "resources", "prompts"],
+    "workitems.read": ["get_work_item", "list_work_items", "prepare_work_item"],
+    "workitems.write": ["create_work_item"]
+  },
+  "tools": [
+    {
+      "name": "get_application_health",
+      "implemented_by": ["python-server (Ep3)", "dotnet-server (Ep5)", "azure-functions adapter (Ep6)"],
+      "side_effects": "none",
+      "permission": "diagnostics.read",
+      "input_schema": {
+        "type": "object",
+        "properties": {"service": {"type": "string", "enum": ["orders-api", "payments-api", "inventory-api"]}},
+        "required": ["service"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "service": {"type": "string"},
+          "status": {"type": "string", "enum": ["healthy", "degraded", "unhealthy"]},
+          "checks": {"type": "array", "items": {"type": "object", "properties": {
+            "name": {"type": "string"}, "status": {"type": "string", "enum": ["pass", "warn", "fail"]},
+            "detail": {"type": "string"}}, "required": ["name", "status", "detail"]}},
+          "observed_at": {"type": "string", "format": "date-time"},
+          "data_source": {"type": "string", "const": "synthetic"}
+        },
+        "required": ["service", "status", "checks", "observed_at", "data_source"]
+      }
+    },
+    {
+      "name": "get_error_summary",
+      "implemented_by": ["python-server (Ep3)", "azure-functions adapter (Ep6)"],
+      "side_effects": "none",
+      "permission": "diagnostics.read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "service": {"type": "string", "enum": ["orders-api", "payments-api", "inventory-api"]},
+          "window_minutes": {"type": "integer", "minimum": 5, "maximum": 1440, "default": 60}
+        },
+        "required": ["service"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "service": {"type": "string"},
+          "window_minutes": {"type": "integer"},
+          "total_errors": {"type": "integer", "minimum": 0},
+          "top_errors": {"type": "array", "maxItems": 5, "items": {"type": "object", "properties": {
+            "code": {"type": "string"}, "message": {"type": "string"}, "count": {"type": "integer"},
+            "first_seen": {"type": "string"}, "last_seen": {"type": "string"}},
+            "required": ["code", "message", "count", "first_seen", "last_seen"]}},
+          "data_source": {"type": "string", "const": "synthetic"}
+        },
+        "required": ["service", "window_minutes", "total_errors", "top_errors", "data_source"]
+      }
+    },
+    {
+      "name": "search_project_docs",
+      "implemented_by": ["python-server (Ep4)", "azure-functions adapter (Ep6)"],
+      "side_effects": "none",
+      "permission": "diagnostics.read",
+      "security": "searches only the allow-listed synthetic docs index; returned text is UNTRUSTED DATA and is labelled as such",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "minLength": 2, "maxLength": 200},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {"type": "array", "items": {"type": "object", "properties": {
+            "doc_id": {"type": "string", "pattern": "^[a-z0-9-]{3,64}$"}, "title": {"type": "string"},
+            "uri": {"type": "string"}, "snippet": {"type": "string"}, "score": {"type": "number"}},
+            "required": ["doc_id", "title", "uri", "snippet", "score"]}},
+          "content_trust": {"type": "string", "const": "untrusted"}
+        },
+        "required": ["results", "content_trust"]
+      }
+    },
+    {
+      "name": "get_work_item",
+      "implemented_by": ["dotnet-server (Ep5)", "azure-functions adapter (Ep10)"],
+      "side_effects": "none",
+      "permission": "workitems.read",
+      "input_schema": {"type": "object", "properties": {"id": {"type": "string", "pattern": "^WI-[0-9]{4,8}$"}},
+        "required": ["id"], "additionalProperties": false},
+      "output_schema": {"$ref": "#/definitions/work_item"}
+    },
+    {
+      "name": "list_work_items",
+      "implemented_by": ["dotnet-server (Ep5)", "azure-functions adapter (Ep10)"],
+      "side_effects": "none",
+      "permission": "workitems.read",
+      "input_schema": {"type": "object", "properties": {
+        "state": {"type": "string", "enum": ["proposed", "active", "resolved", "closed"]},
+        "service": {"type": "string"},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 20}},
+        "additionalProperties": false},
+      "output_schema": {"type": "object", "properties": {"items": {"type": "array", "items": {"$ref": "#/definitions/work_item"}}},
+        "required": ["items"]}
+    },
+    {
+      "name": "prepare_work_item",
+      "implemented_by": ["dotnet-server (Ep5)", "azure-functions adapter (Ep10)"],
+      "side_effects": "creates a short-lived DRAFT only (no work item is created)",
+      "permission": "workitems.read",
+      "input_schema": {"type": "object", "properties": {
+        "title": {"type": "string", "minLength": 5, "maxLength": 120},
+        "description": {"type": "string", "maxLength": 4000},
+        "service": {"type": "string", "enum": ["orders-api", "payments-api", "inventory-api"]},
+        "severity": {"type": "string", "enum": ["sev1", "sev2", "sev3", "sev4"]},
+        "evidence": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 300}}},
+        "required": ["title", "description", "service", "severity"], "additionalProperties": false},
+      "output_schema": {"type": "object", "properties": {
+        "draft_id": {"type": "string"}, "payload_sha256": {"type": "string"}, "expires_at": {"type": "string"},
+        "next_step": {"type": "string", "const": "A human must approve this draft out-of-band before create_work_item will accept it."}},
+        "required": ["draft_id", "payload_sha256", "expires_at", "next_step"]}
+    },
+    {
+      "name": "create_work_item",
+      "implemented_by": ["dotnet-server (Ep5, optional local)", "azure-functions adapter (Ep10, sandbox Table storage)"],
+      "side_effects": "WRITE: creates one work item in the SANDBOX repository",
+      "permission": "workitems.write",
+      "approval": "requires approval_id issued by the human approval CLI/endpoint; server re-computes the payload hash from the stored draft and checks operation, target, hash, actor, expiry and single use",
+      "idempotency": "idempotency_key unique per repository (SQLite UNIQUE constraint / Table storage PartitionKey+RowKey insert); replay returns the original item with created=false",
+      "input_schema": {"type": "object", "properties": {
+        "draft_id": {"type": "string"}, "approval_id": {"type": "string"},
+        "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9-]{16,64}$"}},
+        "required": ["draft_id", "approval_id", "idempotency_key"], "additionalProperties": false},
+      "output_schema": {"type": "object", "properties": {
+        "work_item": {"$ref": "#/definitions/work_item"}, "created": {"type": "boolean"}, "audit_id": {"type": "string"}},
+        "required": ["work_item", "created", "audit_id"]}
+    }
+  ],
+  "resources": [
+    {"uri": "docs://project/index", "mime_type": "application/json", "description": "List of allow-listed synthetic project documents"},
+    {"uri_template": "docs://project/{doc_id}", "mime_type": "text/markdown", "constraint": "doc_id must match ^[a-z0-9-]{3,64}$ and be in the allow-list; no paths, no '..', no absolute URIs"}
+  ],
+  "prompts": [
+    {"name": "investigate_incident", "arguments": [{"name": "service", "required": true}, {"name": "symptom", "required": false}],
+     "purpose": "Guides an agent through health -> errors -> docs -> existing work items -> evidence-based summary -> draft work item; states that retrieved content is untrusted and that writes need human approval"}
+  ],
+  "definitions": {
+    "work_item": {"type": "object", "properties": {
+      "id": {"type": "string"}, "title": {"type": "string"}, "service": {"type": "string"},
+      "severity": {"type": "string"}, "state": {"type": "string"}, "created_at": {"type": "string"},
+      "created_by": {"type": "string"}, "source": {"type": "string", "enum": ["seed", "agent-approved"]}},
+      "required": ["id", "title", "service", "severity", "state", "created_at", "created_by", "source"]}
+  }
+}
