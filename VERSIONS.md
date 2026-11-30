@@ -33,8 +33,8 @@ Teaching consequence: the course explains 2026-07-28 and shows, with real eviden
 | .NET SDK | 10.0.107 (LTS line) | TESTED (build + stdio interop) | `global.json` (rollForward latestPatch) |
 | `ModelContextProtocol` (C# SDK) | **2.4.0** | TESTED (stdio server, tool call from Python) | `scripts/smoke/dotnet/SmokeServer/packages.lock.json` |
 | `Microsoft.Extensions.Hosting` | 10.0.15 (kept on the .NET 10 line; `dotnet add` defaulted to 11.0.0) | TESTED | same |
-| MCP Inspector | **2.17.0** | WORKS on Node 25.9 with `EBADENGINE` warning — **unsupported combination** | `scripts/inspector/package-lock.json` |
-| Node.js for recordings | 24.x LTS ≥ 24.22.1 (Inspector engine `^22.23.4 || ^24.22.1 || >=26.12.1`) | **NOT INSTALLED / NOT TESTED** — owner action before Episode 2 | — |
+| MCP Inspector | **2.17.0** | **TESTED** on Node 24.22.3 (no engine warning; `--cli tools/list` exit 0, 2026-11-30). Node 25.9 also worked but with `EBADENGINE` (unsupported) | `scripts/inspector/package-lock.json`, `scripts/smoke/inspector_node24.out` |
+| Node.js for Inspector | **24.22.3 LTS** (engine `^22.23.4 || ^24.22.1 || >=26.12.1`) | **TESTED** — official tarball, SHA-256 verified against SHASUMS256.txt, extracted to `.tools/node24` (git-ignored; system Node untouched) | `scripts/setup/install_node24.sh` |
 | VS Code | 1.146.0 | installed; MCP config written; Copilot NOT verified | `.vscode/mcp.json` |
 
 ## 3. Cloud tooling (Episodes 6–10) — not installed, not tested

@@ -1,6 +1,6 @@
 # Episode 1 — test results (actual)
 
-Machine: macOS 26 (Darwin 25.6, x86_64), Python 3.13.13, mcp 2.3.0, pytest 9.2.0. Run 2026-11-30 07:23 UTC.
+Machine: macOS 26 (Darwin 25.6, x86_64), Python 3.13.13, mcp 2.3.0, pytest 9.2.0. Run 2026-11-30 07:23 UTC; re-run with redaction 2026-11-30 08:53 UTC (11 passed: 3 redaction tests added).
 
 | # | Test | Type | Result | Evidence |
 |---|---|---|---|---|
@@ -25,5 +25,4 @@ Actual observations worth teaching:
 - the server's GET and DELETE return 405, so it offers no standalone SSE stream and no session deletion;
 - the code-sample `language` filter is a hint: asking for `python` returned 6 python, 3 bash and 1 shell.
 
-Sanitisation: the SDK logs `Received session ID: …` at INFO on stderr. That stream is not saved. Evidence files were
-checked for session ids and none were found.
+Sanitisation: the SDK logs `Received session ID: …` at INFO on stderr. Since 2026-11-30 08:53 every log record passes `mcp_course_client.redact.RedactingFilter` (session ids, Authorization, function/APIM keys, JWTs, SAS/code params, storage keys), and evidence JSON passes `redact()` before it is written. evidence/learn_probe_auto.stderr.txt shows `Received session ID: [REDACTED]`. Evidence files were checked for session ids and none were found.

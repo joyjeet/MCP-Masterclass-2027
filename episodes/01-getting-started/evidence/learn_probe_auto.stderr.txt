@@ -1,0 +1,13 @@
+INFO learn_probe: connecting to https://learn.microsoft.com/api/mcp (mode=auto)
+INFO httpx2: HTTP Request: POST https://learn.microsoft.com/api/mcp "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: POST https://learn.microsoft.com/api/mcp "HTTP/1.1 200 OK"
+INFO mcp.client.streamable_http: Received session ID: [REDACTED]
+INFO httpx2: HTTP Request: GET https://learn.microsoft.com/api/mcp "HTTP/1.1 405 Method Not Allowed"
+INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+INFO httpx2: HTTP Request: POST https://learn.microsoft.com/api/mcp "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: POST https://learn.microsoft.com/api/mcp "HTTP/1.1 200 OK"
+INFO learn_probe: discovered 3 tools
+INFO httpx2: HTTP Request: POST https://learn.microsoft.com/api/mcp "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://learn.microsoft.com/api/mcp "HTTP/1.1 405 Method Not Allowed"
+INFO httpx2: HTTP Request: DELETE https://learn.microsoft.com/api/mcp "HTTP/1.1 405 Method Not Allowed"
+INFO learn_probe: evidence written to ../../episodes/01-getting-started/evidence/learn_probe_auto.json

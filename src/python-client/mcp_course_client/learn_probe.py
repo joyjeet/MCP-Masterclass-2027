@@ -20,6 +20,8 @@ from typing import Any
 
 from mcp import Client
 
+from .redact import install as install_logging, redact
+
 LEARN_MCP_URL = "https://learn.microsoft.com/api/mcp"
 SEARCH_TOOL = "microsoft_docs_search"
 log = logging.getLogger("learn_probe")
@@ -88,9 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", default="auto", help='"auto" (discover, fall back to initialize) or "legacy"')
     ap.add_argument("--out", help="write the evidence JSON here instead of stdout")
     a = ap.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(levelname)s %(name)s: %(message)s")
+    install_logging()
     evidence = asyncio.run(probe(a.url, a.query, a.mode))
-    text = json.dumps(evidence, indent=2, ensure_ascii=False)
+    text = redact(json.dumps(evidence, indent=2, ensure_ascii=False))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(text + "\n")
