@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-negotiate-local",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "python negotiate.py stdio -- uv run python -m devops_server.server",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"mode\": \"auto\", \"negotiated\": \"2026-07-28\", \"tools\": 3}\n{\"mode\": \"legacy\", \"negotiated\": \"2025-11-25\", \"tools\": 3}\n{\"mode\": \"2026-07-28\", \"negotiated\": \"2026-07-28\", \"tools\": 3}\n",
+ "stderr": "INFO devops_server: serving stdio\nINFO devops_server: serving stdio\nINFO devops_server: serving stdio\n",
+ "started_utc": "2026-11-30T09:44:28Z",
+ "duration_s": 3.68,
+ "output_sha256": "17586c91e36c17d7fe4c6533550c78801f3a2799e26a4ff045cfea5170bd2a6d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-tool-call-unknown-tool",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m devops_server.server --method tools/call --tool-name delete_database",
+ "cwd": "src/python-server",
+ "exit_status": 5,
+ "stdout": "",
+ "stderr": "INFO devops_server: serving stdio\n{\"error\":{\"code\":\"tool_not_found\",\"message\":\"Tool 'delete_database' not found on server.\"}}\n",
+ "started_utc": "2026-11-30T09:44:18Z",
+ "duration_s": 1.36,
+ "output_sha256": "d42ce6952543c1b7187cddd133611aa5621b005a89372f839394664c9a8dbaf4",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

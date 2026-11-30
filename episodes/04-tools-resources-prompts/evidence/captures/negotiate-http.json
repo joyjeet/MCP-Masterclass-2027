@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-negotiate-http",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "python negotiate.py url http://127.0.0.1:8765/mcp",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"mode\": \"auto\", \"negotiated\": \"2026-07-28\", \"tools\": 3}\n{\"mode\": \"legacy\", \"negotiated\": \"2025-11-25\", \"tools\": 3}\n{\"mode\": \"2026-07-28\", \"negotiated\": \"2026-07-28\", \"tools\": 3}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:44:35Z",
+ "duration_s": 0.98,
+ "output_sha256": "9c703683b2da6759e025ec2c8a07ee440ebe5a235e34f342e33eb9e4a0b25e51",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

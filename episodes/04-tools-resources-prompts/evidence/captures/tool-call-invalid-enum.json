@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-tool-call-invalid-enum",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m devops_server.server --method tools/call --tool-name get_application_health --tool-arg service=prod-database",
+ "cwd": "src/python-server",
+ "exit_status": 5,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Error executing tool get_application_health: 1 validation error for get_application_healthArguments\\nservice\\n  Input should be 'orders-api', 'payments-api' or 'inventory-api' [type=literal_error, input_value='prod-database', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\"}],\"isError\":true}}\n",
+ "stderr": "INFO devops_server: serving stdio\nINFO mcp.server.mcpserver.server: Tool 'get_application_health' rejected arguments: ['service']\n{\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'get_application_health' returned isError:true.\"}}\n",
+ "started_utc": "2026-11-30T09:44:16Z",
+ "duration_s": 1.36,
+ "output_sha256": "ac7f255cb6f377c96cdb42a4502d7f56e1811afe206783edfc412e43949683d6",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

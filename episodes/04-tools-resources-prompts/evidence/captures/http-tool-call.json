@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-http-tool-call",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json http://127.0.0.1:8765/mcp --method tools/call --tool-name get_application_health --tool-arg service=payments-api",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"service\\\":\\\"payments-api\\\",\\\"status\\\":\\\"degraded\\\",\\\"checks\\\":[{\\\"name\\\":\\\"http-availability\\\",\\\"status\\\":\\\"pass\\\",\\\"detail\\\":\\\"99.2% success\\\"},{\\\"name\\\":\\\"latency\\\",\\\"status\\\":\\\"warn\\\",\\\"detail\\\":\\\"p95 2,790 ms after config change CHG-2207\\\"}],\\\"observed_at\\\":\\\"2027-01-12T09:40:00Z\\\",\\\"data_source\\\":\\\"synthetic\\\"}\"}],\"structuredContent\":{\"service\":\"payments-api\",\"status\":\"degraded\",\"checks\":[{\"name\":\"http-availability\",\"status\":\"pass\",\"detail\":\"99.2% success\"},{\"name\":\"latency\",\"status\":\"warn\",\"detail\":\"p95 2,790 ms after config change CHG-2207\"}],\"observed_at\":\"2027-01-12T09:40:00Z\",\"data_source\":\"synthetic\"},\"isError\":false}}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:44:35Z",
+ "duration_s": 0.56,
+ "output_sha256": "57998732f833526fbb20c0ea965f67ae899f38023af34e897978ee0fbcb3b1a6",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

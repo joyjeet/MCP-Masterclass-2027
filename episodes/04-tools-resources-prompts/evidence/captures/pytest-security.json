@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-pytest-security",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "uv run pytest -q tests/test_docs_security.py tests/test_contracts.py tests/test_capabilities_integration.py",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0\nrootdir: <repo>/src/python-server\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 29 items\n\ntests/test_docs_security.py .............                                [ 44%]\ntests/test_contracts.py ............                                     [ 86%]\ntests/test_capabilities_integration.py ....                              [100%]\n\n============================== 29 passed in 4.47s ==============================\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:44:46Z",
+ "duration_s": 5.06,
+ "output_sha256": "409a4747f7469b6553a4403b2001d1a5542976a7c150c9422a8ec1ffc73f67b7",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

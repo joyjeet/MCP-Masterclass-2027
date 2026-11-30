@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep04-resource-read-runbook",
+ "episode": "04",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8c6c1dc",
+ "git_describe": "ep03-end-1-g8c6c1dc",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m devops_server.server --method resources/read --uri docs://project/orders-api-runbook",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"contents\":[{\"uri\":\"docs://project/orders-api-runbook\",\"mimeType\":\"text/markdown\",\"text\":\"# Orders API runbook (fictional — Contoso Orders)\\n\\n## Symptoms that page on-call\\n- HTTP 5xx above 5% for 5 minutes.\\n- `DB_POOL_TIMEOUT` errors: requests wait for a database connection and time out.\\n\\n## First checks\\n1. Check `db-connection-pool` health. If the pool is exhausted, look for slow downstream calls that hold connections.\\n2. Check the `payments-dependency` latency. Orders holds a DB connection while it waits for payments (known design debt, see WI-1002).\\n3. Check recent changes in the change calendar.\\n\\n## Mitigations\\n- Temporary: raise pool size from 100 to 150 only if the database CPU is below 60%.\\n- Preferred: release the DB connection before calling payments (tracked in WI-1002).\\n- Escalate to sev2 when availability is below 95% for 15 minutes.\\n\"}]}}\n",
+ "stderr": "INFO devops_server: serving stdio\n",
+ "started_utc": "2026-11-30T09:44:39Z",
+ "duration_s": 1.39,
+ "output_sha256": "559db42f75e57881ef2be1c73f1a533b69d69da7109210033e1afcba7af9ed68",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
