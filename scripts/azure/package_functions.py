@@ -34,6 +34,7 @@ def main() -> int:
         for src, arc in files():
             info = zipfile.ZipInfo(arc, FIXED_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = (0o100644 << 16)  # regular file, rw-r--r--: without this Linux extracts mode 000 and the host cannot read host.json
             z.writestr(info, src.read_bytes())
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
     print(f"{OUT.relative_to(REPO)} {len(files())} files sha256={digest}")

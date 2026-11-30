@@ -5,8 +5,6 @@ Endpoint: https://<app>.azurewebsites.net/runtime/webhooks/mcp (Streamable HTTP)
 `mcp_extension` system key (header x-functions-key); Episode 7 replaces keys with Microsoft Entra ID.
 All data is SYNTHETIC (fictional Contoso Orders). Read-only tools only; the write path stays local in Part 1.
 """
-from __future__ import annotations
-
 import json
 import logging
 
@@ -32,7 +30,7 @@ def _result(tool: str, fn, *args) -> CallToolResult:
                               is_error=True)
 
 
-@app.mcp_tool()
+@app.mcp_tool(use_result_schema=True)  # explicit: auto-detection reads the return annotation
 @app.mcp_tool_property(arg_name="service", description="Fictional service name: orders-api, payments-api or inventory-api",
                        is_required=True)
 def get_application_health(service: str) -> CallToolResult:
@@ -40,7 +38,7 @@ def get_application_health(service: str) -> CallToolResult:
     return _result("get_application_health", diagnostics.get_application_health, service)
 
 
-@app.mcp_tool()
+@app.mcp_tool(use_result_schema=True)  # explicit: auto-detection reads the return annotation
 @app.mcp_tool_property(arg_name="service", description="Fictional service name: orders-api, payments-api or inventory-api",
                        is_required=True)
 @app.mcp_tool_property(arg_name="window_minutes", description="Look-back window in minutes, 5-1440 (default 60)",
@@ -50,7 +48,7 @@ def get_error_summary(service: str, window_minutes: int = 60) -> CallToolResult:
     return _result("get_error_summary", diagnostics.get_error_summary, service, window_minutes)
 
 
-@app.mcp_tool()
+@app.mcp_tool(use_result_schema=True)  # explicit: auto-detection reads the return annotation
 @app.mcp_tool_property(arg_name="query", description="Search words (2-200 characters)", is_required=True)
 @app.mcp_tool_property(arg_name="max_results", description="1-10 results (default 5)",
                        property_type=func.McpPropertyType.INTEGER, is_required=False)
