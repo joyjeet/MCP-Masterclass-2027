@@ -52,6 +52,11 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest -q -p no:cacheprovider tests ../../scripts/azure/tests ../../solutions/06 ../../solutions/07
+      - name: Foundry client tests (offline; no Azure)
+        working-directory: src/foundry-client
+        run: |
+          uv sync --locked
+          uv run pytest -q -p no:cacheprovider tests ../../solutions/08
       - name: Python client tests (live Learn tests skipped offline)
         working-directory: src/python-client
         run: |
