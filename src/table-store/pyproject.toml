@@ -1,0 +1,15 @@
+[project]
+name = "mcp-course-table-store"
+version = "0.10.0"
+description = "MCP Masterclass 2027 - Episode 10: approvals, idempotency and an outbox on Azure Table Storage"
+requires-python = ">=3.13,<3.14"
+dependencies = ["azure-data-tables==12.7.0", "azure-identity==1.25.1", "mcp-course-server"]
+
+[tool.uv.sources]
+mcp-course-server = { path = "../python-server", editable = true }
+
+[dependency-groups]
+dev = ["pytest==9.*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
