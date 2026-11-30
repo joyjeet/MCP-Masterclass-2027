@@ -1,0 +1,54 @@
+# Offline CI for the local learning track (Part 1). It never deploys anything and needs no secrets.
+# Chargeable Azure integration tests are NOT run here (they run only by the maintainer, by hand, inside the course
+# resource group). Actions are pinned by full commit SHA.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      MCP_COURSE_OFFLINE: "1"        # skips tests that call the public Microsoft Learn server
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+      - name: Inspector + reference server (locked)
+        working-directory: scripts/inspector
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: .NET build + xUnit (locked restore)
+        working-directory: src/dotnet-server
+        run: |
+          dotnet restore --locked-mode
+          dotnet build --no-restore -v q
+          dotnet test --no-build
+      - name: Python server tests (incl. cross-language contract tests)
+        working-directory: src/python-server
+        run: |
+          uv sync --locked
+          uv run pytest -q -p no:cacheprovider tests ../../solutions/02 ../../solutions/03 ../../solutions/04 ../../solutions/05
+      - name: Python client tests (live Learn tests skipped offline)
+        working-directory: src/python-client
+        run: |
+          uv sync --locked
+          uv run pytest -q -p no:cacheprovider tests ../../solutions/01

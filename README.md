@@ -1,29 +1,93 @@
-# MCP — Model Context Protocol: From Fundamentals to Production with Microsoft AI
+# MCP Masterclass 2027: Model Context Protocol from Fundamentals to Production with Microsoft AI
 
-Independent educational course by the @joyjeetdm YouTube channel. Not sponsored, endorsed or
-certified by Microsoft or by the MCP project.
+Hands-on course code for the YouTube course on [@joyjeetdm](https://www.youtube.com/@joyjeetdm). You build one coherent
+project, a **DevOps assistant for a fictional company (Contoso Orders)**, in **Python and C#**, test it with real protocol
+tools, then take it to **Azure**.
 
-**Status (2026-11-30): Phase A architecture + Episode 1 complete and locally verified; awaiting owner review.**
-Episodes 2–10 are designed (docs/planning) but not implemented.
+> Independent educational content. Not sponsored, endorsed or certified by Microsoft or the MCP project.
+> All incident data is **synthetic**. Nothing here connects to a real production, employer or customer system.
 
-| # | Episode | Runs on | State |
+## Two standalone masterclasses
+| Part | Title | Episodes | Needs Azure? |
 |---|---|---|---|
-| 1 | MCP Explained: Connect AI Agents to Real Tools | local + public Microsoft Learn MCP server | implemented, tested |
-| 2 | MCP Architecture Explained with MCP Inspector | local | designed |
-| 3 | Build Your First MCP Server with Python | local | designed |
-| 4 | Tools, Resources, Prompts and Python Clients | local | designed |
-| 5 | Build MCP Servers with C# and .NET | local | designed |
-| 6 | Deploy an MCP Server to Azure Functions | Azure (paid, owner-authorized) | designed |
-| 7 | Secure MCP Servers with Microsoft Entra ID | Azure | designed |
-| 8 | Connect MCP to Microsoft Foundry AI Agents | Azure | designed |
-| 9 | MCP with Azure API Management and API Center | Azure | designed |
-| 10 | Production capstone: DevOps AI Assistant | Azure + local | designed |
+| 1 | **MCP Full Course for Developers — Python and C#** | 1–5 | **No** |
+| 2 | **MCP on Azure — Deploy, Secure and Govern AI Agent Tools** | 6–10 | Yes (see [cost warning](#cloud-costs)) |
 
-Start here: `episodes/01-getting-started/LAB.md`. Exact versions: `VERSIONS.md`.
-Third-party material and licences: `THIRD_PARTY_NOTICES.md`.
+| # | Episode | Folder | Start / solution |
+|---|---|---|---|
+| 1 | MCP Explained: Connect AI Agents to Real Tools | [episodes/01-getting-started](episodes/01-getting-started/) | `ep01-start` / `ep01-end` |
+| 2 | MCP Architecture Explained with MCP Inspector | [episodes/02-mcp-inspector](episodes/02-mcp-inspector/) | `ep02-start` / `ep02-end` |
+| 3 | Build Your First MCP Server with Python | [episodes/03-python-server](episodes/03-python-server/) | `ep03-start` / `ep03-end` |
+| 4 | MCP Tools, Resources, Prompts and Python Clients | [episodes/04-tools-resources-prompts](episodes/04-tools-resources-prompts/) | `ep04-start` / `ep04-end` |
+| 5 | Build MCP Servers with C# and .NET | [episodes/05-dotnet-server](episodes/05-dotnet-server/) | `ep05-start` / `ep05-end` |
+| 6 | Deploy an MCP Server to Azure Functions | episodes/06-azure-functions | in development |
+| 7 | Secure MCP Servers with Microsoft Entra ID | episodes/07-entra-security | in development |
+| 8 | Connect MCP to Microsoft Foundry AI Agents | episodes/08-foundry-agents | in development |
+| 9 | MCP with Azure API Management and API Center | episodes/09-apim-governance | in development |
+| 10 | MCP Production Masterclass: Build the DevOps Assistant | episodes/10-capstone | in development |
 
-## Layout
-`src/` canonical code (one copy; episode states are git tags `epNN-start` / `epNN-end`) ·
-`contracts/` shared tool contracts · `episodes/` per-episode lab, script, evidence ·
-`docs/planning/` course architecture · `scripts/smoke/` compatibility smoke tests ·
-`exercises/`, `solutions/` · `workbook/`.
+Video links are added here once each video is public.
+
+## What you will learn
+Connect an existing MCP server (Microsoft Learn) · inspect the protocol with MCP Inspector · build a Python MCP server
+with tools, resources and prompts · write a capability-aware client · build the same contract in C# · prove Python ↔ C#
+interoperability with contract tests · enforce security boundaries (allow-lists, traversal, size limits, prompt-injection
+containment) · human approval + idempotency for the only write · then (Part 2) Azure Functions, Microsoft Entra ID,
+Microsoft Foundry agents, Azure API Management and API Center.
+
+## Quick start (Part 1, local)
+Prerequisites: Git, Python 3.13 + [uv](https://docs.astral.sh/uv/), .NET SDK 10.0.107+, Node.js 24 LTS (or run
+`scripts/setup/install_node24.sh`). No account or key is needed.
+```bash
+git clone https://github.com/joyjeet/MCP-Masterclass-2027.git
+cd MCP-Masterclass-2027
+(cd scripts/inspector && npm ci)
+(cd src/python-server && uv sync --locked && uv run pytest -q)
+(cd src/dotnet-server && dotnet test)
+```
+Then open [Episode 1](episodes/01-getting-started/). Each episode README lists the starting tag, exact commands for
+macOS / Linux / Windows (with which ones were actually tested), expected vs actual output, troubleshooting, an exercise and
+a tested solution.
+
+## Architecture
+```
+ Host (VS Code + Copilot, Inspector, your client) ──MCP──► Python server (devops_server)  ─┐
+                                                   └─MCP──► C# server (DevOpsMcp.Server)  ─┤─► devops_core / shared contract
+                                                                                            └─► SQLite sandbox work items
+ Part 2:  Foundry agent ──► API Management ──► Azure Functions (native MCP extension) ──► devops_core ──► Table Storage
+```
+Details: [docs/architecture](docs/architecture/), contract: [contracts/tool-contracts.v1.json](contracts/tool-contracts.v1.json).
+
+## Repository map
+| Path | Content |
+|---|---|
+| `src/python-server` | `devops_core` (business logic), DevOps + offline weather MCP servers, tests |
+| `src/python-client` | Episode 1 probe + Episode 4 client |
+| `src/dotnet-server` | C# server + xUnit tests |
+| `contracts/` | tool contract, SQLite schema, canonical-hash vectors (shared by both languages) |
+| `sample-data/` | synthetic telemetry and documents (one contains a **planted prompt injection** for Episode 4) |
+| `episodes/NN-*/` | lab README, script, storyboard, recording plan, metadata, test results, evidence |
+| `exercises/`, `solutions/` | exercises and separately tested solutions |
+| `scripts/` | setup, Inspector pin, smoke tests, evidence capture |
+| `docs/` | getting started, architecture, security, Azure setup and cleanup, troubleshooting |
+| `workbook/` | printable course workbook |
+
+## Security
+Read [SECURITY.md](SECURITY.md) and [docs/security](docs/security/). In short: read-only by default; the only write
+needs a human-issued approval the model cannot create; retrieved text is data, never instructions; no secrets in the repo.
+
+## Cloud costs
+Part 2 creates billable Azure resources. **Budget alerts do not stop billing.** Follow
+[docs/azure-setup](docs/azure-setup/) and always finish with the cleanup steps (delete the one resource group you created).
+
+## Troubleshooting
+Each episode has its own table. Cross-cutting issues: [docs/troubleshooting](docs/troubleshooting/).
+
+## License and attribution
+Original course code: MIT. Original course text and diagrams: CC BY 4.0. See [LICENSE](LICENSE) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Built with the official MCP SDKs, MCP Inspector and the MCP reference
+servers. Microsoft, Azure, GitHub Copilot and other names are trademarks of their owners.
+
+## AI transparency
+The course videos use AI-assisted scripting, synthetic narration (the channel owner's consented AI voice) and digitally
+created visuals. Terminal output shown in the course comes from real runs saved under `episodes/*/evidence/`.
