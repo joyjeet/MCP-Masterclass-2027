@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DevOpsMcp.Server/DevOpsMcp.Server.csproj" />
+  <Project Path="DevOpsMcp.Tests/DevOpsMcp.Tests.csproj" />
+</Solution>

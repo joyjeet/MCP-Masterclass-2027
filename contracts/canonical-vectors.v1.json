@@ -1,0 +1,68 @@
+{
+ "description": "Canonical JSON + binding hash vectors. Python (devops_core.canonical) and C# (Canonical.cs) must both reproduce them.",
+ "vectors": [
+  {
+   "name": "simple payload",
+   "value": {
+    "title": "Orders API pool exhaustion",
+    "description": "DB pool exhausted",
+    "service": "orders-api",
+    "severity": "sev2",
+    "evidence": [
+     "DB_POOL_TIMEOUT x120"
+    ]
+   },
+   "canonical": "{\"description\":\"DB pool exhausted\",\"evidence\":[\"DB_POOL_TIMEOUT x120\"],\"service\":\"orders-api\",\"severity\":\"sev2\",\"title\":\"Orders API pool exhaustion\"}",
+   "binding_sha256": "643dae92fa7180baab376997a442d9eda4ed21c2693540bd077065071167202f"
+  },
+  {
+   "name": "key order",
+   "value": {
+    "z": "1",
+    "a": "2",
+    "m": {
+     "y": "3",
+     "b": "4"
+    }
+   },
+   "canonical": "{\"a\":\"2\",\"m\":{\"b\":\"4\",\"y\":\"3\"},\"z\":\"1\"}"
+  },
+  {
+   "name": "escapes",
+   "value": {
+    "s": "quote \" backslash \\ slash / tab \t nl \n cr \r bs \b ff \f ctl \u0001"
+   },
+   "canonical": "{\"s\":\"quote \\\" backslash \\\\ slash / tab \\t nl \\n cr \\r bs \\b ff \\f ctl \\u0001\"}"
+  },
+  {
+   "name": "non-ascii",
+   "value": {
+    "s": "café – naïve ✓"
+   },
+   "canonical": "{\"s\":\"caf\\u00e9 \\u2013 na\\u00efve \\u2713\"}"
+  },
+  {
+   "name": "astral",
+   "value": {
+    "s": "rocket 🚀"
+   },
+   "canonical": "{\"s\":\"rocket \\ud83d\\ude80\"}"
+  },
+  {
+   "name": "empty",
+   "value": {
+    "evidence": [],
+    "description": ""
+   },
+   "canonical": "{\"description\":\"\",\"evidence\":[]}",
+   "binding_sha256": "65602a2679111f43db10a7c655071e868c09f4f9763ee8a120738aeb4538b1c1"
+  },
+  {
+   "name": "del and slash",
+   "value": {
+    "s": "del  slash / tilde ~"
+   },
+   "canonical": "{\"s\":\"del \\u007f slash / tilde ~\"}"
+  }
+ ]
+}
