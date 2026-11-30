@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep08-foundry-caller-identity",
+ "episode": "08",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "e3eac1e",
+ "git_describe": "ep07-end-2-ge3eac1e",
+ "command": "uv run python foundry_mcp.py \"Call get_caller_identity and tell me which identity source the server used.\" --allow get_caller_identity",
+ "cwd": "src/foundry-client",
+ "exit_status": 0,
+ "stdout": "{\n \"question\": \"Call get_caller_identity and tell me which identity source the server used.\",\n \"rounds\": [\n  {\n   \"response_id_suffix\": \"f6fad4\",\n   \"mcp_calls\": [],\n   \"approval_decisions\": [\n    {\n     \"tool\": \"get_caller_identity\",\n     \"arguments\": \"{}\",\n     \"approved\": true\n    }\n   ]\n  },\n  {\n   \"response_id_suffix\": \"ef6263\",\n   \"mcp_calls\": [\n    {\n     \"tool\": \"get_caller_identity\",\n     \"error\": null,\n     \"output\": \"{\\\"actor\\\": \\\"entra:0ca69241ff322cdc\\\", \\\"tenant\\\": \\\"cc83b4c4660c\\\", \\\"client_app\\\": \\\"04b07795-8ddb-461a-bbee-02f9e1bf7b46\\\", \\\"roles\\\": [\\\"DevOps.Approver\\\"], \\\"identity_source\\\": \\\"app-service-authentication\\\"}\"\n    }\n   ],\n   \"approval_decisions\": []\n  }\n ],\n \"answer\": \"Identity source used: app-service-authentication\\n\\nDetails:\\n- Actor: entra:0ca69241ff322cdc\\n- Tenant: cc83b4c4660c\\n- Client app: 04b07795-8ddb-461a-bbee-02f9e1bf7b46\\n- Roles: DevOps.Approver\",\n \"usage\": {\n  \"input_tokens\": 483,\n  \"input_tokens_details\": {\n   \"cache_write_tokens\": 0,\n   \"cached_tokens\": 0\n  },\n  \"output_tokens\": 127,\n  \"output_tokens_details\": {\n   \"reasoning_tokens\": 0\n  },\n  \"total_tokens\": 610\n },\n \"model\": \"gpt-5-nano\"\n}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:49:39Z",
+ "duration_s": 7.03,
+ "output_sha256": "5fa78e2669202765c840f0effcd04244450518534a4eed05de6764dc0019001e",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep08-pytest-foundry-client",
+ "episode": "08",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "e3eac1e",
+ "git_describe": "ep07-end-2-ge3eac1e",
+ "command": "uv run pytest -q tests -v",
+ "cwd": "src/foundry-client",
+ "exit_status": 0,
+ "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0\nrootdir: <repo>/src/foundry-client\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 6 items\n\ntests/test_foundry_mcp.py ......                                         [100%]\n\n============================== 6 passed in 0.20s ===============================\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:48:52Z",
+ "duration_s": 0.64,
+ "output_sha256": "32010a3968c01fdbf33f24c005393ea3e1f6631f409454349c5ca4f03f3f36b6",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}
