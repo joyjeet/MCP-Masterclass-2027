@@ -27,12 +27,12 @@ def test_summarize_result_bounds_excerpt_and_flags_errors():
 
 
 def test_workspace_mcp_json_points_at_learn_server():
-    cfg = json.loads((ROOT / ".vscode" / "mcp.json").read_text())
+    cfg = json.loads((ROOT / ".vscode" / "mcp.json").read_text(encoding="utf-8"))
     assert cfg["servers"]["microsoft-learn"] == {"type": "http", "url": LEARN_MCP_URL}
 
 
 def test_no_secrets_in_workspace_config():
-    text = (ROOT / ".vscode" / "mcp.json").read_text().lower()
+    text = (ROOT / ".vscode" / "mcp.json").read_text(encoding="utf-8").lower()
     for word in ("key", "token", "secret", "password"):
         assert word not in text
 
@@ -42,7 +42,7 @@ def test_no_secrets_in_workspace_config():
 def test_live_learn_server_search(tmp_path):
     out = tmp_path / "evidence.json"
     assert main(["Azure Functions MCP", "--out", str(out)]) == 0
-    ev = json.loads(out.read_text())
+    ev = json.loads(out.read_text(encoding="utf-8"))
     assert ev["kind"] == "ACTUAL_EXECUTION"
     assert SEARCH_TOOL in {t["name"] for t in ev["tools"]}
     assert ev["result"]["is_error"] is False and ev["result"]["text_chars"] > 0

@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sep = sys.argv.index("--")
-reqs = [json.loads(line) for line in open(sys.argv[1]) if line.strip()]
+reqs = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8") if line.strip()]
 p = subprocess.Popen(sys.argv[sep + 1:], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 for r in reqs:
     line = json.dumps(r, separators=(",", ":"))

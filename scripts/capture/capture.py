@@ -48,7 +48,7 @@ def main() -> int:
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
     t0, start = time.monotonic(), datetime.now(UTC)
-    stdin = Path(a.stdin).read_text() if a.stdin else None
+    stdin = Path(a.stdin).read_text(encoding="utf-8") if a.stdin else None
     p = subprocess.run(cmd, cwd=a.cwd, capture_output=True, text=True, timeout=a.timeout, input=stdin,
                        env={**os.environ, "NO_COLOR": "1", "FORCE_COLOR": "0"})
     out, err = redact(p.stdout), redact(p.stderr)

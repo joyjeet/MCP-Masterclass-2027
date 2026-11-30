@@ -12,4 +12,6 @@ mcp-course-server = { path = "../python-server", editable = true }
 dev = ["pytest==9.*"]
 
 [tool.pytest.ini_options]
+# the client is not an installable package: make `uv run pytest` find mcp_course_client (python -m pytest adds cwd itself)
+pythonpath = ["."]
 markers = ["live: needs network access to a public MCP server"]

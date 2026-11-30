@@ -79,6 +79,7 @@ Real deployments mix revisions. Always check which one you got.
 ## Troubleshooting
 | Symptom | Likely cause | Diagnose | Fix | Verify |
 |---|---|---|---|---|
+| `ModuleNotFoundError: No module named 'mcp_course_client'` from `uv run pytest` | at tags `ep01-end`…`ep05-end` the client is not on the test path (fixed on `main`) | run from `src/python-client` | `uv run python -m pytest -q`, or use `main` | tests collect and pass |
 | No MCP tools in the Copilot tools picker | Copilot not signed in, or MCP disabled by plan or organisation policy | Accounts menu; Copilot status; ask your admin about the MCP policy | sign in or use the SDK path | the tools picker lists 3 tools |
 | Server shows as stopped or untrusted | trust request declined | Chat → Customizations → MCP Servers | start the server and accept trust after checking the URL | server status "running" |
 | `405 Method Not Allowed` in a browser | the endpoint is for MCP clients (Streamable HTTP POST), not browsers | — | use VS Code or the SDK | probe exit 0 |

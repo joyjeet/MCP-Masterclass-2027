@@ -18,7 +18,7 @@ def test_canonical_json_rules():
 
 def test_canonical_vectors_file():
     from pathlib import Path
-    v = json.loads((Path(contracts.CONTRACT_PATH).parent / "canonical-vectors.v1.json").read_text())
+    v = json.loads((Path(contracts.CONTRACT_PATH).parent / "canonical-vectors.v1.json").read_text(encoding="utf-8"))
     for case in v["vectors"]:
         assert canonical_json(case["value"]) == case["canonical"], case["name"]
         if "binding_sha256" in case:
