@@ -40,4 +40,5 @@ kill $HP 2>/dev/null
 cap --id learn-era-auto --display "$SHOWN --format json --protocol-era auto https://learn.microsoft.com/api/mcp --method tools/list" -- "$I" --cli --format json --protocol-era auto https://learn.microsoft.com/api/mcp --method tools/list
 cap --id learn-era-modern --display "$SHOWN --format json --protocol-era modern https://learn.microsoft.com/api/mcp --method tools/list" -- "$I" --cli --format json --protocol-era modern https://learn.microsoft.com/api/mcp --method tools/list
 cap --id negotiate-learn --display "python negotiate.py url https://learn.microsoft.com/api/mcp" -- "$PY" "$R/scripts/capture/negotiate.py" url https://learn.microsoft.com/api/mcp
+cap --id roots-gating --display "uv run --project src/python-client python scripts/capture/roots_gating.py" -- "$PY" "$R/scripts/capture/roots_gating.py"
 cap --id negotiate-reference-stdio --display "python negotiate.py stdio -- $EV" -- "$PY" "$R/scripts/capture/negotiate.py" stdio "$R/scripts/inspector/node_modules/@modelcontextprotocol/server-everything/dist/index.js" stdio

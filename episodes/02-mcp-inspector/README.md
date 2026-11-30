@@ -167,6 +167,10 @@ uv run --project src/python-client python scripts/capture/negotiate.py url https
 What to take away:
 1. **Automatic selection works**: `auto` picked the newest revision each server supports.
 2. **A server can expose different tools in different eras** (23 vs 16 here). Test the era your host actually uses.
+   The list can also depend on **what the client declares**. Inspector's legacy list ([era-legacy.json](evidence/captures/era-legacy.json))
+   has **17** tools: the extra one is `get-roots-list`, which this server offers only to clients that declare the `roots`
+   capability. Inspector declares it, and the plain SDK client in `negotiate.py` does not. Verified by connecting the same SDK client twice,
+   without and with `roots` ([roots-gating.json](evidence/captures/roots-gating.json)): 16 tools, then 17.
 3. **Forcing a revision the server lacks fails loudly**, which is better than silently mis-parsing.
 4. **Restore the supported configuration** by going back to `auto`.
 5. The Learn server's revision is an observation from 2026-11-30, **not a permanent property**. Re-check before relying on it.
