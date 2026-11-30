@@ -39,3 +39,10 @@ def test_output_text_and_calls():
     r = {"output": [{"type": "mcp_call", "name": "get_error_summary", "output": "{}", "error": None},
                     {"type": "message", "content": [{"type": "output_text", "text": "ok"}]}]}
     assert fm.output_text(r) == "ok" and fm.tool_calls(r)[0]["tool"] == "get_error_summary"
+
+
+def test_scope_must_be_dot_default():
+    import pytest
+    assert fm.check_scope("api://x/.default") == "api://x/.default"
+    with pytest.raises(SystemExit):
+        fm.check_scope("api://x/user_impersonation")

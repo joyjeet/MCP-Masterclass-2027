@@ -66,7 +66,16 @@ def tool_calls(response: dict) -> list[dict]:
             for o in response.get("output", []) if o.get("type") == "mcp_call"]
 
 
+def check_scope(api_scope: str) -> str:
+    # AzureCliCredential only accepts "<resource>/.default": it strips "/.default" and calls `az account get-access-token
+    # --resource <rest>`. A delegated scope such as ".../user_impersonation" fails with AADSTS500011 (resource not found).
+    if not api_scope.endswith("/.default"):
+        raise SystemExit(f"MCP_API_SCOPE must end with /.default (for example api://<app id>/.default), got {api_scope!r}")
+    return api_scope
+
+
 def run(question: str, endpoint: str, deployment: str, server_url: str, api_scope: str, allow: set[str], interactive: bool) -> dict:
+    check_scope(api_scope)
     cred = AzureCliCredential()
     foundry = cred.get_token(FOUNDRY_SCOPE).token
     mcp_token = cred.get_token(api_scope).token
