@@ -127,7 +127,14 @@ with `name`/`transportType`) behaved the same; the service silently drops `trans
 **What the course uses instead (works, verified):** `devops-mcp-http`, an ordinary HTTP API in front of the Functions
 Streamable HTTP endpoint (`POST/GET/DELETE /mcp`) with **the same policy**. Streamable HTTP is ordinary HTTP on one URL,
 so a regular API can carry it. Through it, the Function App's own server answers (`serverInfo: "Azure Functions MCP server"`),
-all 7 tools are listed and called ([`governed-proxy-client.json`](evidence/captures/governed-proxy-client.json)).
+all 7 tools are listed and 3 read-only tools are called (`get_application_health`, `get_error_summary`,
+`search_project_docs`; [`governed-proxy-client.json`](evidence/captures/governed-proxy-client.json)). The write tools are
+exercised through the gateway in the capstone (S9–S15).
+
+**Provenance of the run-2 captures:** they record `git_describe` `ep08-end-7-g5fcb4e8-dirty`: commit `5fcb4e8` plus
+uncommitted edits to the capture harness (`scripts/capture/ep09.sh`, `ep10_capstone.sh`, `src/foundry-client/capstone_e2e.py`:
+output parsing and capture names) made during the run. Those edits are committed in `ep10-end`; the server, policies
+and templates that produced the results are the ones at `5fcb4e8`.
 
 Security checks through the governed proxy ([`governance-security-checks.json`](evidence/captures/governance-security-checks.json)),
 **8/8 PASS**: no token → `401`; Azure Resource Manager token → `401`; agent identity reaches the tool as validated by the

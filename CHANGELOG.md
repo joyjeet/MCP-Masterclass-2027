@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — corrections after `ep10-end` (on `main`; tags not moved)
+- Episode 9 README: the governed-proxy capture lists 7 tools and **calls 3** read-only tools; the README at `ep10-end`
+  said all 7 were called. Corrected.
+- Episode 9 README: states that the run-2 captures were taken from `5fcb4e8` with uncommitted capture-harness edits
+  (`-dirty`), committed in `ep10-end`.
+
 ## 2026-11-30 — Episodes 9 and 10 (tags `ep09-start` … `ep10-end`)
 - Episode 9: API Management Basic v2 template (REST → MCP generated tools, governed access to the existing Functions MCP
   server, approval API, policies), API Center registry template, PowerShell guide, cleanup scripts (bash + PowerShell),
