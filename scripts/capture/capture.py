@@ -62,7 +62,16 @@ def main() -> int:
         s = s.replace(os.environ.get("TMPDIR", "/nonexistent").rstrip("/"), "<tmp>")
         return s.replace(f"local:{user}", "local:<user>")
     out_n, err_n = norm(out), norm(err)
-    parts = (["SECRETS_REDACTED"] if secrets_redacted else []) + (["PATHS_NORMALISED"] if (out_n, err_n) != (out, err) else [])
+    # CAPTURE_MASK="<value>=<label>,...": identifiers that are not secrets but not the learner's business (e.g. the course
+    # tenant id in protected resource metadata) are replaced by a visible label, and the capture says so.
+    masks = [m.split("=", 1) for m in os.environ.get("CAPTURE_MASK", "").split(",") if "=" in m]
+    out_m, err_m = out_n, err_n
+    for value, label in masks:
+        if value:
+            out_m, err_m = out_m.replace(value, f"<{label}>"), err_m.replace(value, f"<{label}>")
+    parts = (["SECRETS_REDACTED"] if secrets_redacted else []) + (["PATHS_NORMALISED"] if (out_n, err_n) != (out, err) else []) \
+        + (["IDS_MASKED"] if (out_m, err_m) != (out_n, err_n) else [])
+    out_n, err_n = out_m, err_m
     out, err = out_n, err_n
     sanitised = "+".join(parts) or "CLEAN_NO_CHANGES"
     rec = {
