@@ -47,6 +47,11 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest -q -p no:cacheprovider tests ../../solutions/02 ../../solutions/03 ../../solutions/04 ../../solutions/05
+      - name: Azure Functions app tests (offline; no Azure)
+        working-directory: src/azure-functions
+        run: |
+          uv sync --locked
+          uv run pytest -q -p no:cacheprovider tests ../../scripts/azure/tests ../../solutions/06
       - name: Python client tests (live Learn tests skipped offline)
         working-directory: src/python-client
         run: |
