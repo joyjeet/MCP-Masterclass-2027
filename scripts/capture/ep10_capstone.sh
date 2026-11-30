@@ -10,14 +10,14 @@ export CAPTURE_MASK="$AZ_TENANT=tenant-id,$SUB=subscription-id,$OWNER_OID=owner-
 PY="$R/src/python-server/.venv/bin/python"
 CPY="$R/src/foundry-client/.venv/bin/python"
 cap() { "$PY" "$R/scripts/capture/capture.py" --episode 10 "$@"; }
-cap --cwd "$R/src/foundry-client" --timeout 900 --id capstone-e2e-flow --display "uv run python capstone_e2e.py flow" \
+cap --cwd "$R/src/foundry-client" --timeout 900 --id capstone-e2e-flow-2 --display "uv run python capstone_e2e.py flow" \
   -- "$CPY" capstone_e2e.py flow
 sleep 120   # Application Insights ingestion delay
 AI="appi-mcpcourse$SUFFIX"
-cap --timeout 120 --id monitor-apim-mcp-requests \
+cap --timeout 120 --id monitor-apim-mcp-requests-3 \
   --display "az monitor app-insights query -a $AI -g \$RG --analytics-query \"requests | where customDimensions['api.type'] == 'Mcp' ...\"" \
   -- az monitor app-insights query -a "$AI" -g "$RG" --offset 3h -o json --query "tables[0].rows" --analytics-query \
-  "requests | where timestamp > ago(3h) and tostring(customDimensions['api.type']) == 'Mcp' | summarize calls=count() by api=tostring(customDimensions['API Name']), tool=tostring(customDimensions['gen_ai.tool.name']), op=tostring(customDimensions['gen_ai.operation.name']), resultCode | order by api asc, calls desc"
+  "requests | where timestamp > ago(3h) and tostring(customDimensions['api.type']) startswith 'mcp' | summarize calls=count() by api=tostring(customDimensions['API Name']), tool=tostring(customDimensions['gen_ai.tool.name']), op=tostring(customDimensions['gen_ai.operation.name']), resultCode | order by api asc, calls desc"
 cap --timeout 120 --id monitor-course-audit \
   --display "az monitor app-insights query -a $AI -g \$RG --analytics-query \"traces | where message has 'course.audit' ...\"" \
   -- az monitor app-insights query -a "$AI" -g "$RG" --offset 3h -o json --query "tables[0].rows" --analytics-query \

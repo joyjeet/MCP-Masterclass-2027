@@ -1,0 +1,21 @@
+{
+ "capture_id": "ep09-apic-deployment-2",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "5fcb4e8",
+ "git_describe": "ep08-end-7-g5fcb4e8-dirty",
+ "command": "az rest --method get --url \"$APIC_ID/workspaces/default/apis/contoso-devops-mcp/deployments?api-version=2024-03-01\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"environment\": \"/workspaces/default/environments/apim-lab\",\n    \"name\": \"apim-lab\",\n    \"runtimeUri\": [\n      \"https://apim-mcpcourse11301745.azure-api.net/devops-mcp-http/mcp\"\n    ]\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T18:56:56Z",
+ "duration_s": 0.99,
+ "output_sha256": "af571720ec7c61c037086d8bdd65cc41ed0ca23a72c5e10d3539fa19c2a76c52",
+ "changed_files": [
+  "scripts/capture/ep09.sh",
+  "src/foundry-client/capstone_e2e.py"
+ ],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

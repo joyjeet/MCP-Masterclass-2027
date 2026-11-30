@@ -28,5 +28,13 @@ Biggest risks, and the control for each:
 - **Soft-deleted resources.** Foundry/Cognitive Services and Key Vault can be soft-deleted after their group is deleted. List
   and purge only what you created.
 
-The actual spend of the course's own run will be added here after cleanup, from Cost Management data (which can lag by
-8–24 hours).
+## The course's own runs (2026-11-30)
+| Run | Episodes | Lifetime | Hourly-billed service | Recorded cost |
+|---|---|---|---|---|
+| 1 | 6, 7, 8, 10 | about 4 h | none (no API Management) | conservative estimate **≤ $2.00**; Cost Management had no rows yet at cleanup |
+| 2 | 9, 10 capstone | 17:45–19:10 UTC (about 1.4 h) | API Management **Basic v2** (about $0.21/h; activation alone took 42 min) | conservative estimate **≤ $1.00** (≈ $0.28 API Management + cents) |
+
+Basic v2 was used instead of Developer because v2 tiers usually provision faster; in this run activation still took 42
+minutes, so budget for that wait. Actual amounts from Cost Management will replace the estimates once they appear
+(data lags 8–24 hours). Both runs were deleted and verified: group gone, soft-deleted API Management and Foundry
+resources purged, course app registrations deleted and purged.

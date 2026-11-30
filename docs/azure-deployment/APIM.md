@@ -8,21 +8,28 @@
 | `Microsoft.ApiCenter/services/...` | `2024-03-01` | generally available API version |
 
 ## The two MCP shapes, side by side
-| | REST → MCP (`diagnostics-mcp`) | Existing server, passthrough (`devops-mcp`) |
+| | REST → MCP (`diagnostics-mcp`) | Existing server (`devops-mcp-http`, governed HTTP proxy; see note) |
 |---|---|---|
 | Where the MCP server runs | inside API Management (generated) | your Function App |
+| API type | `mcp` (2025-09-01-preview) | ordinary HTTP API, operations `POST/GET/DELETE /mcp` |
 | Exposes | **tools only** | what the backend exposes (tools and resources; not prompts) |
 | Tools defined by | `apis/tools` → `operationId: /apis/diagnostics-api/operations/<op>` | the backend's own `tools/list` |
 | Inbound auth in this lab | subscription key (`Ocp-Apim-Subscription-Key`) | Microsoft Entra token (`validate-azure-ad-token`) |
 | Rate limit | 5 calls / 60 s per subscription | 60 calls / 60 s per caller (`oid`) |
 | Backend auth | managed identity token (the REST routes also require Easy Auth) | managed identity token |
 
+**Native passthrough note (course run 2026-11-30):** the template also creates `devops-mcp`, the native MCP passthrough
+(`type: 'mcp'` with `serviceUrl` + `mcpProperties`). The service required `endpoints` as a dictionary keyed by name
+(`{ message: { uriTemplate: '/runtime/webhooks/mcp' } }`, contrary to the documented array), silently dropped
+`transportType`, and then answered MCP itself with an empty tool list instead of forwarding. It is kept so you can
+re-test it as the preview evolves; the course's governed path is `devops-mcp-http`.
+
 ## Policy files
 | File | Applied to | Key elements |
 |---|---|---|
 | `policies/diagnostics-mcp.xml` | generated MCP server | `rate-limit-by-key` per subscription |
 | `policies/diagnostics-api.xml` | REST API behind it | identity assertion `apim-subscription:<id>` (no user), `authentication-managed-identity` |
-| `policies/devops-mcp.xml` | passthrough MCP server | `validate-azure-ad-token` (audience, allowed client apps), `rate-limit-by-key` by `oid`, `X-Course-User` **overwritten** from the validated token, `authentication-managed-identity` |
+| `policies/devops-mcp.xml` | `devops-mcp-http` (and the native `devops-mcp`) | `validate-azure-ad-token` (audience, allowed client apps), `rate-limit-by-key` by `oid`, `X-Course-User` **overwritten** from the validated token, `authentication-managed-identity` |
 | `policies/approvals-api.xml` | human approval HTTP API | `validate-azure-ad-token` for the Azure CLI client only, `required-claims` role `DevOps.Approver` |
 
 ## Why the backend trusts `X-Course-User` (and only from the gateway)

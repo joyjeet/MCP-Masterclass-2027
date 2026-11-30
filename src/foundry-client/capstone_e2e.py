@@ -14,6 +14,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -134,7 +135,13 @@ def _tool_output(fr: dict, tool: str) -> dict | None:
                 try:
                     return json.loads(call["output"])
                 except ValueError:
-                    return {"raw": call["output"][:300]}
+                    # foundry_mcp.tool_calls() truncates outputs to 300 characters for display; read the fields we need
+                    raw = call["output"]
+                    found = {k: m.group(1) for k in ("request_id", "status", "work_item_id")
+                             if (m := re.search(rf'"{k}":\s*"([^"]+)"', raw))}
+                    if (m := re.search(r'"created":\s*(true|false)', raw)):
+                        found["created"] = m.group(1) == "true"
+                    return found or {"raw": raw[:300]}
     return None
 
 
@@ -207,17 +214,27 @@ def flow():
 
 
 def ratelimit():
+    """Bounded: exactly 9 HTTP requests (initialize, notifications/initialized, 7 x tools/list) in well under 60 s, against
+    a limit of 5 per 60 s per subscription. Every request counts, including the notification."""
     gw, key = env("APIM_GATEWAY", "APIM_KEY")
     url = gw.rstrip("/") + "/diagnostics-mcp/mcp"
     c = McpHttp(url, {"Ocp-Apim-Subscription-Key": key})
-    statuses = [c.open()[0]]
-    for _ in range(7):                    # bounded: 8 requests in total, limit is 5 per 60 s
-        statuses.append(c.rpc("tools/list")[0])
-    check("R1", "8 MCP requests within 60 s against a 5-per-60-s limit", "first 5 succeed, the rest 429",
-          statuses, statuses[:5] == [200] * 5 and all(s == 429 for s in statuses[5:]))
+    sent = []
+    c._id += 1
+    r = c.http.post(url, json={"jsonrpc": "2.0", "id": c._id, "method": "initialize",
+                               "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                                          "clientInfo": {"name": "mcp-course-e2e", "version": "1.0"}}})
+    sent.append(("initialize", r.status_code))
+    c.session = r.headers.get("mcp-session-id")
+    sent.append(("notifications/initialized", c._post({"jsonrpc": "2.0", "method": "notifications/initialized"}).status_code))
+    for _ in range(7):
+        sent.append(("tools/list", c.rpc("tools/list")[0]))
+    codes = [s for _, s in sent]
+    ok = [s for s in codes if s < 400]
+    check("R1", "9 MCP HTTP requests within 60 s against a 5-per-60-s limit", "exactly 5 accepted (2xx), the other 4 return 429",
+          [f"{m}:{s}" for m, s in sent], len(ok) == 5 and codes[:5] == ok and all(s == 429 for s in codes[5:]))
     time.sleep(65)
-    c2 = McpHttp(url, {"Ocp-Apim-Subscription-Key": key})
-    s = c2.open()[0]
+    s = McpHttp(url, {"Ocp-Apim-Subscription-Key": key}).open()[0]
     check("R2", "after the 60 s window", "200 again", s, s == 200)
 
 

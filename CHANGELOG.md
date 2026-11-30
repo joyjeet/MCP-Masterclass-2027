@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-30 — Episodes 9 and 10 (tags `ep09-start` … `ep10-end`)
+- Episode 9: API Management Basic v2 template (REST → MCP generated tools, governed access to the existing Functions MCP
+  server, approval API, policies), API Center registry template, PowerShell guide, cleanup scripts (bash + PowerShell),
+  Exercise/Solution 09 (gateway lint, in CI). Live run 2026-11-30: generated tools, bounded rate limit, governance checks
+  S1–S8 8/8, API Center `kind: mcp` read back.
+- **Known limitation found live:** the native MCP passthrough (`apis` type `mcp`, API version `2025-09-01-preview`) was
+  accepted but did not forward to the backend; the course uses a governed HTTP API in front of the Functions MCP endpoint
+  instead. The service also required `mcpProperties.endpoints` as a dictionary, not the documented array.
+- Episode 10 capstone (`CAPSTONE.md`, `capstone_e2e.py`): Foundry → API Management → Functions → Table Storage with an
+  agent identity (certificate), a human approver, gateway-only backend access. Live S9–S15 7/7.
+- Episodes 6–8 READMEs link the PowerShell guide; root README episode table updated.
+
 ## 2026-11-30 — public repository
 - Published at https://github.com/joyjeet/MCP-Masterclass-2027 with tags `ep01-start` … `ep05-end` (Part 1 complete).
 - **Known issue in published tags `ep01-end` … `ep05-end`** (found by the first CI run):

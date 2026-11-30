@@ -53,7 +53,7 @@ export APIM_GATEWAY=https://apim-mcpcourse$SUFFIX.azure-api.net FUNC_HOST=func-m
        API_APP_ID=$APP_ID TABLE_ENDPOINT=https://stmcpcourse$SUFFIX.table.core.windows.net \
        FOUNDRY_ENDPOINT=https://ais-mcpcourse$SUFFIX.openai.azure.com/openai/v1/ FOUNDRY_DEPLOYMENT=gpt-5-nano \
        COURSE_AGENT_TENANT_ID=<tenant> COURSE_AGENT_CLIENT_ID=<agent app id> COURSE_AGENT_CERT_PATH=~/agent-cert.pem
-uv run python capstone_e2e.py security     # S1-S8
+uv run python capstone_e2e.py security     # S1-S8, via $APIM_GATEWAY/devops-mcp-http/mcp
 uv run python capstone_e2e.py flow         # S9-S15
 ```
 
@@ -78,4 +78,35 @@ uv run python capstone_e2e.py flow         # S9-S15
 Self-approval (the same identity proposing and approving) is covered by the offline tests: in the lab, the human has no
 Requester role and the agent has no Approver role, so it cannot be set up live without granting both roles to one identity.
 
-ACTUAL_RESULTS_PLACEHOLDER
+## Actual results (course run 2026-11-30, East US, run 202611301745)
+Live, end to end, recorded as they came out. The tool calls went through the governed HTTP proxy
+`devops-mcp-http`: the native MCP passthrough did not forward in this run (see Episode 9).
+
+**Security, S1–S8: 8/8 PASS**, from [`../09-api-management/evidence/captures/governance-security-checks.json`](../09-api-management/evidence/captures/governance-security-checks.json).
+Direct calls to the Function App: no token `401`; your token, the agent's token, a forged `X-Course-User`, the approval
+route and the REST route with your token all `403` (the Easy Auth layer admits only the gateway identity).
+
+**Flow, S9–S15: 7/7 PASS**, from [`evidence/captures/capstone-e2e-flow-2.json`](evidence/captures/capstone-e2e-flow-2.json), executed 2026-11-30T19:02:43Z:
+
+| Id | Result | Actual |
+|---|---|---|
+| S9 | PASS | `{"request_id": "req-d6ac16c9a0f9", "status": "approval_required", "tokens": 838}` |
+| S10 | PASS | `"APPROVAL_INVALID"` |
+| S11 | PASS | `{"http": 200, "approved": true}` |
+| S12 | PASS | `{"work_item_id": "WI-2001", "created": true, "tokens": 762}` |
+| S13 | PASS | `{"work_item_id": "WI-2001", "created": false}` |
+| S14 | PASS | `"APPROVAL_INVALID"` |
+| S15 | PASS | `{"work_item_row": true, "title": "Payments latency spike", "created_by_is_agent": true, "approved_by_is_signed_in_user": true, "approval_state": "cons` |
+
+The first flow run ([`capstone-e2e-flow.json`](evidence/captures/capstone-e2e-flow.json)) is kept: it reported S9 FAIL
+although Foundry's tool call had succeeded. The harness parsed the Foundry client's display output, which is truncated
+to 300 characters, so the JSON did not parse. The fix (read the fields from the truncated text) is in `capstone_e2e.py`.
+Model output varies between runs: these are single real runs, not a guarantee of future model behaviour.
+
+**Audit and monitoring:** [`monitor-course-audit.json`](evidence/captures/monitor-course-audit.json) shows one structured
+line per decision (`propose_work_item` OK / FORBIDDEN, `create_work_item` APPROVAL_INVALID / OK, `approve` OK) with
+pseudonymous actors (`entra:<hash>`) and identity source `api-management-validated-token`: no names, e-mails, tokens or
+payload text. Gateway status codes: [`monitor-gateway-status-codes.json`](evidence/captures/monitor-gateway-status-codes.json).
+
+**Not shown live:** self-approval (offline tests only, explained above). Atomicity across partitions is not claimed.
+

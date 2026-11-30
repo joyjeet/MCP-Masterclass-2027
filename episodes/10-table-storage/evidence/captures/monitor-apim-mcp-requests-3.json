@@ -1,0 +1,22 @@
+{
+ "capture_id": "ep10-monitor-apim-mcp-requests-3",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "5fcb4e8",
+ "git_describe": "ep08-end-7-g5fcb4e8-dirty",
+ "command": "az monitor app-insights query -a appi-mcpcourse$SUFFIX -g $RG --analytics-query \"requests | where customDimensions['api.type'] startswith 'mcp' ...\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"initialize\",\n    \"200\",\n    7\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"notifications/initialized\",\n    \"202\",\n    6\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"tools/list\",\n    \"200\",\n    5\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"initialize\",\n    \"401\",\n    3\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"tools/call\",\n    \"404\",\n    1\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /devops-mcp/mcp\",\n    \"server/discover\",\n    \"400\",\n    1\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"tools/list\",\n    \"200\",\n    8\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"tools/list\",\n    \"429\",\n    7\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"initialize\",\n    \"200\",\n    5\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"notifications/initialized\",\n    \"202\",\n    5\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"tools/call\",\n    \"200\",\n    2\n  ],\n  [\n    \"mcp-backend\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"server/discover\",\n    \"400\",\n    1\n  ]\n]\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T19:05:27Z",
+ "duration_s": 3.72,
+ "output_sha256": "356a16ea541733136aaaf20313375ac06219245cd91f999bfb46b9714212cc9e",
+ "changed_files": [
+  "scripts/capture/ep09.sh",
+  "scripts/capture/ep10_capstone.sh",
+  "src/foundry-client/capstone_e2e.py"
+ ],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

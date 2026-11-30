@@ -1,0 +1,20 @@
+{
+ "capture_id": "ep09-rate-limit-bounded",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "5fcb4e8",
+ "git_describe": "ep08-end-7-g5fcb4e8-dirty",
+ "command": "uv run python capstone_e2e.py ratelimit",
+ "cwd": "src/foundry-client",
+ "exit_status": 1,
+ "stdout": "{\n \"phase\": \"ratelimit\",\n \"executed_at_utc\": \"2026-11-30T18:53:07Z\",\n \"passed\": 1,\n \"total\": 2,\n \"results\": [\n  {\n   \"id\": \"R1\",\n   \"check\": \"8 MCP requests within 60 s against a 5-per-60-s limit\",\n   \"expected\": \"first 5 succeed, the rest 429\",\n   \"actual\": [\n    200,\n    200,\n    200,\n    200,\n    429,\n    429,\n    429,\n    429\n   ],\n   \"pass\": false\n  },\n  {\n   \"id\": \"R2\",\n   \"check\": \"after the 60 s window\",\n   \"expected\": \"200 again\",\n   \"actual\": 200,\n   \"pass\": true\n  }\n ]\n}\n",
+ "stderr": "R1 FAIL 8 MCP requests within 60 s against a 5-per-60-s limit: [200, 200, 200, 200, 429, 429, 429, 429]\nR2 PASS after the 60 s window: 200\n",
+ "started_utc": "2026-11-30T18:52:00Z",
+ "duration_s": 66.91,
+ "output_sha256": "c7a69e0640c64e73d416b0053dc783e5b008151a5d9d3544fea553df742dca1f",
+ "changed_files": [
+  "scripts/capture/ep09.sh"
+ ],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

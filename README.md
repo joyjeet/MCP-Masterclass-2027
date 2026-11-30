@@ -20,11 +20,11 @@ tools, then take it to **Azure**.
 | 3 | Build Your First MCP Server with Python | [episodes/03-python-server](episodes/03-python-server/) | `ep03-start` / `ep03-end` |
 | 4 | MCP Tools, Resources, Prompts and Python Clients | [episodes/04-tools-resources-prompts](episodes/04-tools-resources-prompts/) | `ep04-start` / `ep04-end` |
 | 5 | Build MCP Servers with C# and .NET | [episodes/05-dotnet-server](episodes/05-dotnet-server/) | `ep05-start` / `ep05-end` |
-| 6 | Deploy an MCP Server to Azure Functions | episodes/06-azure-functions | in development |
-| 7 | Secure MCP Servers with Microsoft Entra ID | episodes/07-entra-security | in development |
-| 8 | Connect MCP to Microsoft Foundry AI Agents | episodes/08-foundry-agents | in development |
-| 9 | MCP with Azure API Management and API Center | episodes/09-apim-governance | in development |
-| 10 | MCP Production Masterclass: Build the DevOps Assistant | episodes/10-capstone | in development |
+| 6 | Deploy an MCP Server to Azure Functions | [episodes/06-azure-functions](episodes/06-azure-functions/) | `ep06-start` / `ep06-end` |
+| 7 | Secure MCP Servers with Microsoft Entra ID | [episodes/07-entra-identity](episodes/07-entra-identity/) | `ep07-start` / `ep07-end` |
+| 8 | Connect MCP to Microsoft Foundry (human approval) | [episodes/08-foundry-agent](episodes/08-foundry-agent/) | `ep08-start` / `ep08-end` |
+| 9 | Govern MCP Tools with Azure API Management and API Center | [episodes/09-api-management](episodes/09-api-management/) | `ep09-start` / `ep09-end` |
+| 10 | Capstone: approval-gated DevOps assistant (Foundry → API Management → Functions → Table Storage) | [episodes/10-table-storage](episodes/10-table-storage/) ([CAPSTONE.md](episodes/10-table-storage/CAPSTONE.md)) | `ep10-start` / `ep10-end` |
 
 Video links are added here once each video is public.
 

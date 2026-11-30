@@ -24,9 +24,19 @@ cap --cwd "$R/src/python-client" --timeout 120 --id rest-to-mcp-client \
   --display "uv run python -m mcp_course_client.devops_client url \"\$APIM_GATEWAY/diagnostics-mcp/mcp\" --header-env Ocp-Apim-Subscription-Key=APIM_KEY" \
   -- "$KPY" -m mcp_course_client.devops_client url "$APIM_GATEWAY/diagnostics-mcp/mcp" --header-env Ocp-Apim-Subscription-Key=APIM_KEY
 sleep 65   # let the 60-second rate-limit window from the previous capture expire before the bounded test
-cap --cwd "$R/src/foundry-client" --timeout 200 --id rate-limit-bounded --display "uv run python capstone_e2e.py ratelimit" \
+cap --cwd "$R/src/foundry-client" --timeout 200 --id rate-limit-bounded-2 --display "uv run python capstone_e2e.py ratelimit" \
   -- "$CPY" capstone_e2e.py ratelimit
 KEYCHECK="$APIM_KEY"; unset APIM_KEY
+export AGENT_AUTH="Bearer $(cd "$R/src/foundry-client" && "$CPY" -c 'import capstone_e2e as C; print(C.agent_token())')"
+cap --id passthrough-native-preview --display "az rest --method get --url \"\$APIM_ID/apis/devops-mcp?api-version=$V\"   # native passthrough as stored" \
+  -- az rest --method get --url "$ARM$APIM_ID/apis/devops-mcp?api-version=$V" --query "{type:properties.type,serviceUrl:properties.serviceUrl,mcpProperties:properties.mcpProperties}" -o json
+cap --cwd "$R/src/python-client" --timeout 120 --id passthrough-native-client \
+  --display "uv run python -m mcp_course_client.devops_client url \"\$APIM_GATEWAY/devops-mcp/mcp\" --header-env Authorization=AGENT_AUTH" \
+  -- "$KPY" -m mcp_course_client.devops_client url "$APIM_GATEWAY/devops-mcp/mcp" --header-env Authorization=AGENT_AUTH
+cap --cwd "$R/src/python-client" --timeout 120 --id governed-proxy-client \
+  --display "uv run python -m mcp_course_client.devops_client url \"\$APIM_GATEWAY/devops-mcp-http/mcp\" --header-env Authorization=AGENT_AUTH" \
+  -- "$KPY" -m mcp_course_client.devops_client url "$APIM_GATEWAY/devops-mcp-http/mcp" --header-env Authorization=AGENT_AUTH
+unset AGENT_AUTH
 cap --cwd "$R/src/foundry-client" --timeout 400 --id governance-security-checks --display "uv run python capstone_e2e.py security" \
   -- "$CPY" capstone_e2e.py security
 APIC_ID="/subscriptions/$SUB/resourceGroups/$RG/providers/Microsoft.ApiCenter/services/apic-mcpcourse$SUFFIX"

@@ -1,0 +1,22 @@
+{
+ "capture_id": "ep10-capstone-e2e-flow-2",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "5fcb4e8",
+ "git_describe": "ep08-end-7-g5fcb4e8-dirty",
+ "command": "uv run python capstone_e2e.py flow",
+ "cwd": "src/foundry-client",
+ "exit_status": 0,
+ "stdout": "{\n \"phase\": \"flow\",\n \"executed_at_utc\": \"2026-11-30T19:02:43Z\",\n \"passed\": 7,\n \"total\": 7,\n \"results\": [\n  {\n   \"id\": \"S9\",\n   \"check\": \"Foundry -> API Management -> Functions: propose (agent identity)\",\n   \"expected\": \"request_id, status approval_required\",\n   \"actual\": {\n    \"request_id\": \"req-d6ac16c9a0f9\",\n    \"status\": \"approval_required\",\n    \"tokens\": 838\n   },\n   \"pass\": true\n  },\n  {\n   \"id\": \"S10\",\n   \"check\": \"create before any approval\",\n   \"expected\": \"APPROVAL_INVALID, nothing written\",\n   \"actual\": \"APPROVAL_INVALID\",\n   \"pass\": true\n  },\n  {\n   \"id\": \"S11\",\n   \"check\": \"HUMAN approval through API Management (signed-in Azure CLI user with DevOps.Approver)\",\n   \"expected\": \"200 approved\",\n   \"actual\": {\n    \"http\": 200,\n    \"approved\": true\n   },\n   \"pass\": true\n  },\n  {\n   \"id\": \"S12\",\n   \"check\": \"Foundry -> API Management -> Functions -> Table Storage: create the approved work item\",\n   \"expected\": \"created: true\",\n   \"actual\": {\n    \"work_item_id\": \"WI-2001\",\n    \"created\": true,\n    \"tokens\": 762\n   },\n   \"pass\": true\n  },\n  {\n   \"id\": \"S13\",\n   \"check\": \"idempotent retry (same key, e.g. after a lost response)\",\n   \"expected\": \"same work item, created: false\",\n   \"actual\": {\n    \"work_item_id\": \"WI-2001\",\n    \"created\": false\n   },\n   \"pass\": true\n  },\n  {\n   \"id\": \"S14\",\n   \"check\": \"duplicate write with a NEW key for the same approval\",\n   \"expected\": \"APPROVAL_INVALID (approval consumed)\",\n   \"actual\": \"APPROVAL_INVALID\",\n   \"pass\": true\n  },\n  {\n   \"id\": \"S15\",\n   \"check\": \"persisted state read DIRECTLY from Table Storage (not through the app)\",\n   \"expected\": \"work item row exists; created_by = agent actor; approved_by = human actor; approval consumed; one idempotency row\",\n   \"actual\": {\n    \"work_item_row\": true,\n    \"title\": \"Payments latency spike\",\n    \"created_by_is_agent\": true,\n    \"approved_by_is_signed_in_user\": true,\n    \"approval_state\": \"consumed\",\n    \"idempotency_row\": true,\n    \"created_by\": \"entra:d2c977b95f4d9ce6\",\n    \"approved_by\": \"entra:0ca69241ff322cdc\"\n   },\n   \"pass\": true\n  }\n ]\n}\n",
+ "stderr": "S9 PASS Foundry -> API Management -> Functions: propose (agent identity): {\"request_id\": \"req-d6ac16c9a0f9\", \"status\": \"approval_required\", \"tokens\": 838}\nS10 PASS create before any approval: \"APPROVAL_INVALID\"\nS11 PASS HUMAN approval through API Management (signed-in Azure CLI user with DevOps.Approver): {\"http\": 200, \"approved\": true}\nS12 PASS Foundry -> API Management -> Functions -> Table Storage: create the approved work item: {\"work_item_id\": \"WI-2001\", \"created\": true, \"tokens\": 762}\nS13 PASS idempotent retry (same key, e.g. after a lost response): {\"work_item_id\": \"WI-2001\", \"created\": false}\nS14 PASS duplicate write with a NEW key for the same approval: \"APPROVAL_INVALID\"\nS15 PASS persisted state read DIRECTLY from Table Storage (not through the app): {\"work_item_row\": true, \"title\": \"Payments latency spike\", \"created_by_is_agent\": true, \"approved_by_is_signed_in_user\": true, \"approval_state\": \"consumed\", \"idempotency_row\": true, \"created_by\": \"entra:d2c977b95f4d9ce6\"\n",
+ "started_utc": "2026-11-30T19:02:09Z",
+ "duration_s": 34.15,
+ "output_sha256": "2935e394fadb94a3c562f61c5b8b519e5626bd20929777b911736e7e93874a42",
+ "changed_files": [
+  "scripts/capture/ep09.sh",
+  "scripts/capture/ep10_capstone.sh",
+  "src/foundry-client/capstone_e2e.py"
+ ],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

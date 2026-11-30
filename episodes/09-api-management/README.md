@@ -67,7 +67,14 @@ az deployment group create -g "$RG" --mode Incremental -f infrastructure/functio
 Windows PowerShell: [`docs/azure-deployment/POWERSHELL.md`](../../docs/azure-deployment/POWERSHELL.md#episode-9-api-management-and-api-center).
 Basic v2 usually provisions in minutes, but allow up to about 30.
 
-ACTUAL_DEPLOY_PLACEHOLDER
+**Actual (course run 2026-11-30, East US):** the API Management service took about **42 minutes** to activate (Basic v2,
+`Activating` the whole time; the local `az` wait timed out at 30 min while ARM carried on). The first deployment then
+failed on one resource only, the passthrough server, with a `ValidationError`:
+`Cannot deserialize the current JSON array ... into type 'Dictionary<String, McpEndpointContract>' ... Path 'mcpProperties.endpoints'`.
+The Learn examples and the Bicep type definitions show `endpoints` as an **array**; the service accepted only a
+**dictionary keyed by endpoint name** (`{ message: { uriTemplate: '/runtime/webhooks/mcp' } }`), which the template now uses
+(Bicep warns BCP036; the warning is expected). A second fix: the Entra v2.0 access tokens carried the bare application id
+as `aud`, so the policies accept both `api://<id>` and `<id>`.
 
 ## Step 3: REST → MCP with a subscription key
 ```bash
@@ -78,7 +85,10 @@ uv run python -m mcp_course_client.devops_client url "$GW/diagnostics-mcp/mcp" -
 ```
 `--header-env` reads the key from the environment variable, so it never appears in your shell history or the output.
 
-ACTUAL_REST_PLACEHOLDER
+**Actual:** [`evidence/captures/rest-to-mcp-client.json`](evidence/captures/rest-to-mcp-client.json): capabilities
+`tools: true, resources: false, prompts: false`, tools `get-errors`, `get-health` (generated from the two OpenAPI
+operations), and `get-health` for `orders-api` returned the synthetic health body through the gateway. The generated tools
+are also listed by ARM in [`apim-generated-tools.json`](evidence/captures/apim-generated-tools.json).
 
 ## Step 4: the rate limit (bounded)
 `diagnostics-mcp.xml` allows **5 calls per 60 seconds per subscription**. The harness sends exactly 8 requests, then
@@ -88,17 +98,41 @@ cd src/foundry-client
 APIM_GATEWAY=$GW uv run python capstone_e2e.py ratelimit
 ```
 
-ACTUAL_RATELIMIT_PLACEHOLDER
+**Actual, two runs, recorded as they came out:**
+- Run 1 ([`rate-limit-bounded.json`](evidence/captures/rate-limit-bounded.json)): the harness did not count the
+  `notifications/initialized` request, so its strict check reported FAIL; counting it, the gateway accepted exactly 5
+  requests, then returned `429` four times; after 65 s the next request got `200`.
+- Run 2 with the corrected harness ([`rate-limit-bounded-2.json`](evidence/captures/rate-limit-bounded-2.json)): the gateway
+  accepted **6** of 9 requests (initialize, notification, 4 × tools/list), then `429` three times, then `200` after the window.
+  The strict "exactly 5" check is FAIL. Throttling engaged both times, but the exact count is not guaranteed. The
+  [rate-limit-by-key policy documentation](https://learn.microsoft.com/azure/api-management/rate-limit-by-key-policy) says:
+  *"Because of the distributed nature of throttling architecture, rate limiting is never completely accurate."* Design for "roughly N", not "exactly N".
 
 ## Step 5: govern the existing MCP server
 Without a token, through the gateway, and directly against the Function App:
 ```bash
 cd src/foundry-client
-APIM_GATEWAY=$GW FUNC_HOST=func-mcpcourse$SUFFIX.azurewebsites.net API_APP_ID=$APP_ID ... uv run python capstone_e2e.py security
+APIM_GATEWAY=$GW FUNC_HOST=func-mcpcourse$SUFFIX.azurewebsites.net API_APP_ID=$APP_ID ... uv run python capstone_e2e.py security      # uses $APIM_GATEWAY/devops-mcp-http/mcp (APIM_MCP_PATH to change)
 ```
 The checks S1–S8 are explained in [`episodes/10-table-storage/CAPSTONE.md`](../10-table-storage/CAPSTONE.md).
 
-ACTUAL_GOVERN_PLACEHOLDER
+**Native passthrough: what actually happened.** The `devops-mcp` MCP server (type `mcp`, passthrough) was accepted by ARM
+([`passthrough-native-preview.json`](evidence/captures/passthrough-native-preview.json)), and the gateway validated tokens
+for it, but it **never forwarded to the Function App**: it answered `initialize` itself (`serverInfo: "Azure API
+Management"`) and returned an **empty** tool list ([`passthrough-native-client.json`](evidence/captures/passthrough-native-client.json)).
+Application Insights showed no dependency call to the backend. Two other request shapes (host-only `serviceUrl`, endpoint
+with `name`/`transportType`) behaved the same; the service silently drops `transportType`. This is a preview API
+(2025-09-01-preview) and may change; check it again before relying on it.
+
+**What the course uses instead (works, verified):** `devops-mcp-http`, an ordinary HTTP API in front of the Functions
+Streamable HTTP endpoint (`POST/GET/DELETE /mcp`) with **the same policy**. Streamable HTTP is ordinary HTTP on one URL,
+so a regular API can carry it. Through it, the Function App's own server answers (`serverInfo: "Azure Functions MCP server"`),
+all 7 tools are listed and called ([`governed-proxy-client.json`](evidence/captures/governed-proxy-client.json)).
+
+Security checks through the governed proxy ([`governance-security-checks.json`](evidence/captures/governance-security-checks.json)),
+**8/8 PASS**: no token → `401`; Azure Resource Manager token → `401`; agent identity reaches the tool as validated by the
+gateway; forged `X-Course-User` / `X-MS-CLIENT-PRINCIPAL` ignored; authorized call works; approver without the requester
+role → `FORBIDDEN`; agent on the approval API → `401`; six direct calls to the Function App → `401`/`403`.
 
 ## Step 6: register in Azure API Center
 ```bash
@@ -109,20 +143,30 @@ az rest --method get --url "https://management.azure.com$(az resource show -g "$
   --resource-type Microsoft.ApiCenter/services --query id -o tsv)/workspaces/default/apis?api-version=2024-03-01"
 ```
 
-ACTUAL_APIC_PLACEHOLDER
+**Actual:** [`apic-apis.json`](evidence/captures/apic-apis.json) lists `contoso-devops-mcp` with **`kind: mcp`**
+(accepted by the service, although `mcp` is not in the documented `kind` list) and lifecycle `development`.
+[`apic-deployment-2.json`](evidence/captures/apic-deployment-2.json) shows the deployment's runtime URL, the governed
+`devops-mcp-http/mcp` endpoint. Two template fixes were needed live: a deployment needs exactly one of `versionId` /
+`definitionId`, and an update needs `sku: { name: 'Free' }` even though the first create succeeded without it.
+The new API Center also contained a **"Swagger Petstore"** API that the course did not register (it appeared in the
+course's own, newly created service; it is shown in the capture as-is).
 
 **What the registry does and does not do.** The API Center entry tells people *that* the MCP server exists, who owns it,
 which environment it runs in and its runtime URL. Calls never pass through API Center; it does not check tokens or apply
 limits. Those are API Management's job (Step 5).
 
 ## Step 7: monitoring
+**Actual:** the gateway wrote `api.type = "mcp-backend"` (not `Mcp`) and `gen_ai.operation.name` (`initialize`,
+`tools/list`, `tools/call`, ...) on requests to the **native** MCP APIs only
+([`../10-table-storage/evidence/captures/monitor-apim-mcp-requests-3.json`](../10-table-storage/evidence/captures/monitor-apim-mcp-requests-3.json));
+the earlier queries with the wrong value returned nothing and are kept as `-1`/`-2`. Requests through the governed HTTP
+proxy appear as ordinary requests ([`monitor-gateway-status-codes.json`](../10-table-storage/evidence/captures/monitor-gateway-status-codes.json)),
+so use the backend's audit log for tool-level detail. Query used:
 ```kusto
 requests
-| where timestamp > ago(1h) and customDimensions["api.type"] == "Mcp"
-| summarize calls = count() by tostring(customDimensions["gen_ai.tool.name"]), resultCode
+| where timestamp > ago(3h) and tostring(customDimensions['api.type']) startswith 'mcp'
+| summarize calls = count() by path = name, op = tostring(customDimensions['gen_ai.operation.name']), resultCode
 ```
-
-ACTUAL_MONITOR_PLACEHOLDER
 
 ## Troubleshooting
 | Symptom | Likely cause |

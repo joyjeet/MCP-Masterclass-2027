@@ -1,0 +1,22 @@
+{
+ "capture_id": "ep10-monitor-gateway-status-codes",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "5fcb4e8",
+ "git_describe": "ep08-end-7-g5fcb4e8-dirty",
+ "command": "az monitor app-insights query -a appi-mcpcourse11301745 -g $RG --analytics-query \"requests | where cloud_RoleName has 'apim' | summarize by resultCode\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"200\",\n    43\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"200\",\n    15\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"202\",\n    15\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"200\",\n    12\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"GET /devops-mcp-http/mcp\",\n    \"405\",\n    8\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"200 [not sent in full (see exception telemetries)]\",\n    8\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"429\",\n    7\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"202\",\n    6\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"202\",\n    5\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"401\",\n    3\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"401\",\n    2\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"404\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"400\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"DELETE /devops-mcp-http/mcp\",\n    \"405\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /approvals/req-000000000000\",\n    \"401\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /approvals/req-d6ac16c9a0f9\",\n    \"200\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"400\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"GET /diag/health/orders-api\",\n    \"200\",\n    1\n  ],\n  [\n    \"apim-mcpcourse11301745 East US\",\n    \"GET /diag/errors/orders-api\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"get_caller_identity\",\n    \"200\",\n    5\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"propose_work_item\",\n    \"200\",\n    4\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"create_work_item\",\n    \"200\",\n    4\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"get_application_health\",\n    \"200\",\n    2\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"rest_health\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"rest_errors\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"approve_request\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"get_error_summary\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse11301745\",\n    \"search_project_docs\",\n    \"200\",\n    1\n  ]\n]\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T19:04:47Z",
+ "duration_s": 1.79,
+ "output_sha256": "21a69beebdcbd6b5c26793739f33308b2726f5cc8700d7b54d8ba895effccf58",
+ "changed_files": [
+  "scripts/capture/ep09.sh",
+  "scripts/capture/ep10_capstone.sh",
+  "src/foundry-client/capstone_e2e.py"
+ ],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
