@@ -106,3 +106,12 @@ def test_outbox_drain_at_least_once(table):
     seen = []
     assert drain_outbox(table, lambda i, ev, body: seen.append((i, ev, body["work_item_id"]))) == ["idem-key-0000000001"]
     assert seen == [("idem-key-0000000001", "work_item.created", "WI-2001")] and rows(table, "OUTBOX|") == []
+
+
+def test_entity_once_per_transaction_and_size_limits():
+    t = FakeTables()
+    e = {"PartitionKey": "p", "RowKey": "x"}
+    with pytest.raises(NotSupported):
+        t.transact([Op("create", e), Op("replace", e, None)])
+    with pytest.raises(NotSupported):
+        t.transact([Op("create", {"PartitionKey": "p", "RowKey": str(i)}) for i in range(101)])

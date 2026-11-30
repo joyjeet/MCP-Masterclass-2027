@@ -57,6 +57,11 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest -q -p no:cacheprovider tests ../../solutions/08
+      - name: Table Storage store tests (offline FakeTables model; no Azure)
+        working-directory: src/table-store
+        run: |
+          uv sync --locked
+          uv run pytest -q -p no:cacheprovider tests ../../solutions/10
       - name: Python client tests (live Learn tests skipped offline)
         working-directory: src/python-client
         run: |

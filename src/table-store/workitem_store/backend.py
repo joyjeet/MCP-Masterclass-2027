@@ -5,7 +5,8 @@ FakeTables is an in-memory model of the documented rules, used ONLY by offline t
 Live behaviour is shown by the Episode 10 captures, which run against the real service.
 
 Documented rules modelled (https://learn.microsoft.com/rest/api/storageservices/performing-entity-group-transactions):
-- an entity group transaction: every entity has the SAME PartitionKey, at most 100 operations, at most 4 MiB payload;
+- an entity group transaction: every entity has the SAME PartitionKey, at most 100 operations, at most 4 MiB payload,
+  and each entity appears at most once;
 - it succeeds or fails as a whole;
 - an update/delete with an ETag (If-Match) fails with 412 when the entity changed since it was read;
 - inserting an entity that already exists fails with 409.
@@ -62,6 +63,8 @@ class FakeTables:
             raise NotSupported("entity group transactions require one PartitionKey")
         if len(ops) > self.MAX_OPS or len(json.dumps([o.entity for o in ops])) > self.MAX_BYTES:
             raise NotSupported("transaction too large")
+        if len({o.entity["RowKey"] for o in ops}) != len(ops):
+            raise NotSupported("an entity can appear only once in a transaction")
         staged = dict(self.rows)
         for o in ops:
             key = (o.entity["PartitionKey"], o.entity["RowKey"])
