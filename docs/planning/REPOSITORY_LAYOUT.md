@@ -1,6 +1,6 @@
 # Repository layout — MCP-Masterclass-2027
 
-Location: `MCP-Masterclass-2027` (local git, branch `main`, **no remote**). It is separate from the private
+Location: `MCP-Masterclass-2027` (public GitHub repository, branch `main`). It is separate from the private
 production app of the maintainer. No pre-existing course workspace was found on 2026-11-30.
 
 ```
@@ -9,7 +9,7 @@ MCP-Masterclass-2027/
   .vscode/mcp.json                 Episode 1 workspace config (Microsoft Learn MCP server, no secrets)
   contracts/tool-contracts.v1.json shared tool/resource/prompt contract (both languages)
   docs/planning/                   architecture, ADRs, security, labs, tests, costs, release (sources of the result/ reports)
-  episodes/NN-*/                   lab README (LAB.md in Ep1), TEST_RESULTS.md, evidence/ (sanitised actual outputs)
+  episodes/NN-*/                   README.md (lab), TEST_RESULTS.md, evidence/ (sanitised actual outputs)
   src/python-client/               mcp_course_client (Ep1 probe; Ep4 full client) + uv.lock
   src/python-server/               Ep3-4 diagnostics server + devops_core            (planned)
   src/dotnet-server/               Ep5 C# server + SQLite + packages.lock.json       (planned)
@@ -26,7 +26,7 @@ MCP-Masterclass-2027/
 
 ## Episode states
 There is one canonical `src/`. Each episode is a pair of git tags: `epNN-start` (the state the viewer begins from) and
-`epNN-end` (the solution). `episodes/NN-*/LAB.md` lists the exact changed files between the two tags. Tags are created
+`epNN-end` (the solution). `episodes/NN-*/README.md` lists the exact changed files between the two tags. Tags are created
 locally when an episode is accepted. Nothing is pushed until the owner approves publication.
 
 ## Never in the repo

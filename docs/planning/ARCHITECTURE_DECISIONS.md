@@ -18,7 +18,7 @@ re-checked at the named episode before recording).
 | ADR-11 | Approval = human-issued record bound to SHA-256 of canonical (operation, target, params), actor, expiry, single use; idempotency enforced by the store | ACCEPTED | prompt §10; uses hashlib + DB constraints, no custom crypto or token validation | Ep5/Ep10 |
 | ADR-12 | Local work items: C# + SQLite (Microsoft.Data.Sqlite). Cloud work items: Python Function + Table storage in the template's storage account | PROPOSED | avoids a separate .NET cloud backend | Ep5/Ep10 |
 | ADR-13 | Inspector 2.17.0 on **Node 24 LTS** for recordings | PENDING-VERIFY | engine `^22.23.4 || ^24.22.1 || >=26.12.1`; local Node 25.9 only warns | Ep2 |
-| ADR-14 | Separate local repo `MCP-Masterclass-2027`, no remote; MIT code + CC BY 4.0 text proposed | PROPOSED (owner) | prompt §15; licence is the owner's choice | before publication |
+| ADR-14 | Separate repo `MCP-Masterclass-2027`, public on GitHub under the owner's personal account; MIT code + CC BY 4.0 text | ACCEPTED (owner decisions: public repo + licence, after provenance check) | prompt §15; licence is the owner's choice | before publication |
 | ADR-15 | Episode states as git tags `epNN-start` / `epNN-end` over one canonical `src/` | ACCEPTED | avoids ten diverging copies | every episode |
 | ADR-16 | Episode 1 SDK path (`learn_probe.py`) for viewers without Copilot | ACCEPTED | real tool call PASS | — |
 | ADR-17 | Third-party sample repos are format references only; no code reuse (all use 1.x/preview SDKs; techwithtim is unlicensed) | ACCEPTED | static inspection | — |

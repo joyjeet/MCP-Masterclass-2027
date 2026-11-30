@@ -1,8 +1,8 @@
 # Course blueprint — MCP: From Fundamentals to Production with Microsoft AI
 
-**Status 2026-11-30:** Phase A complete (research, architecture, ten-episode dependency design). Episode 1 is
-implemented and locally verified through the SDK path. Review gate: waiting for the owner's "continue". No rendering, no
-uploads, no Azure resources, no remote repository.
+**Status 2026-11-30:** Part 1 (Episodes 1–5, local, Python + C#) implemented and tested; each episode has tested
+`epNN-start` / `epNN-end` tags and evidence captured from clean commits. Part 2 (Episodes 6–10, Azure) is in development.
+Copilot interaction and Windows/Linux commands are not yet verified (see each episode's README).
 
 Independent course by @joyjeetdm. Not sponsored, endorsed or certified by Microsoft or the MCP project.
 

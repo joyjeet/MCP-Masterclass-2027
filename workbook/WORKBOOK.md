@@ -12,7 +12,7 @@ Free companion to the video course. Mobile-friendly: one column, short sections,
       Functions Core Tools, azd, Azurite — **paid services; see the cost chapter**
 
 ## Episode 1 — lab summary
-Objectives, steps, commands for macOS / Linux / Windows, verification and troubleshooting: `episodes/01-getting-started/LAB.md`.
+Objectives, steps, commands for macOS / Linux / Windows, verification and troubleshooting: `episodes/01-getting-started/README.md`.
 Key idea: model ≠ host ≠ client ≠ server. Check that answers are grounded in what tools returned. Check the negotiated
 protocol revision.
 
