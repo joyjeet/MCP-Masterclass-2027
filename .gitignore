@@ -13,3 +13,4 @@ local.settings.json
 *.sqlite
 *.db
 evidence/raw/
+dist/

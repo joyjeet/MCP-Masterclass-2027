@@ -1,0 +1,4 @@
+# The Python worker is managed by the platform: do not add azure-functions-worker.
+azure-functions==2.4.0
+mcp==2.3.0
+jsonschema==4.26.0

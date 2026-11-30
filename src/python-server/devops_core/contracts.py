@@ -11,6 +11,7 @@ parse_tool_result is the canonical-response rule for both servers (prompt §19):
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import cache
 from pathlib import Path
@@ -19,7 +20,7 @@ import jsonschema
 
 from .errors import ToolFailure
 
-CONTRACT_PATH = Path(__file__).resolve().parents[3] / "contracts" / "tool-contracts.v1.json"
+CONTRACT_PATH = Path(os.environ.get("DEVOPS_CONTRACTS_DIR") or Path(__file__).resolve().parents[3] / "contracts") / "tool-contracts.v1.json"  # env: packaged hosts (Azure Functions)
 ERROR_SCHEMA = {"type": "object", "required": ["error"], "additionalProperties": False, "properties": {
     "error": {"type": "object", "required": ["code", "message"], "additionalProperties": False, "properties": {
         "code": {"type": "string", "enum": sorted(ToolFailure.CODES)}, "message": {"type": "string"}}}}}

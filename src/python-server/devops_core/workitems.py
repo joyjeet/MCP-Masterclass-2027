@@ -16,6 +16,7 @@ and a model-supplied field such as approved=true is never read.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import uuid
@@ -26,7 +27,7 @@ from .canonical import OPERATION, TARGET, binding_hash, canonical_json
 from .data import SERVICES
 from .errors import ToolFailure
 
-SCHEMA = (Path(__file__).resolve().parents[3] / "contracts" / "workitems-schema.v1.sql")
+SCHEMA = Path(os.environ.get("DEVOPS_CONTRACTS_DIR") or Path(__file__).resolve().parents[3] / "contracts") / "workitems-schema.v1.sql"  # env: packaged hosts (Azure Functions)
 SEVERITIES = ("sev1", "sev2", "sev3", "sev4")
 STATES = ("proposed", "active", "resolved", "closed")
 WI_ID = re.compile(r"^WI-[0-9]{4,8}$")
