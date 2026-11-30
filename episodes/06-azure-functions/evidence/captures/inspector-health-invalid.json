@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep06-inspector-health-invalid",
+ "episode": "06",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11157f3",
+ "git_describe": "ep05-end-10-g11157f3",
+ "command": "npx --prefix scripts/inspector mcp-inspector --cli \"https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp\" --transport http --header \"x-functions-key: $MCP_FUNC_KEY\" --method tools/call --tool-name get_application_health --tool-arg service=billing-api",
+ "cwd": ".",
+ "exit_status": 5,
+ "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"INVALID_ARGUMENT\\\",\\\"message\\\":\\\"service must be one of orders-api, payments-api, inventory-api\\\"}}\"\n    }\n  ],\n  \"isError\": true\n}\n",
+ "stderr": "{\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'get_application_health' returned isError:true.\"}}\n",
+ "started_utc": "2026-11-30T10:23:56Z",
+ "duration_s": 2.07,
+ "output_sha256": "d2569770fe885f7715f06b9dc8f1e06f780157eea22c9d05897151886a3a685d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

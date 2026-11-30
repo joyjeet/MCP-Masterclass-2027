@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep06-functions-list",
+ "episode": "06",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11157f3",
+ "git_describe": "ep05-end-10-g11157f3",
+ "command": "az functionapp function list -g \"$AZ_RESOURCE_GROUP\" -n \"$FUNC_APP\" --subscription \"$AZ_SUBSCRIPTION\" --query \"[].{name:name,trigger:config.bindings[0].type}\" -o table",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "Name                                           Trigger\n---------------------------------------------  --------------\nfunc-mcpcourse11301006/get_application_health  mcpToolTrigger\nfunc-mcpcourse11301006/get_error_summary       mcpToolTrigger\nfunc-mcpcourse11301006/search_project_docs     mcpToolTrigger\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:23:47Z",
+ "duration_s": 2.21,
+ "output_sha256": "a7973066be2ccf454356078113ead2d975048bc338b57444c027a18c7bcbcdb2",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

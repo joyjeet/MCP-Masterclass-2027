@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep06-http-wrong-key",
+ "episode": "06",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11157f3",
+ "git_describe": "ep05-end-10-g11157f3",
+ "command": "curl ... -H 'x-functions-key: not-a-real-key' (same request)",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "401\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:23:50Z",
+ "duration_s": 0.59,
+ "output_sha256": "900b105d4dce00994fb5757bb10582b7b8af691f2b08aa479a224c6f15d1f522",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

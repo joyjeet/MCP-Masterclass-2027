@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep06-inspector-health-orders",
+ "episode": "06",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11157f3",
+ "git_describe": "ep05-end-10-g11157f3",
+ "command": "npx --prefix scripts/inspector mcp-inspector --cli \"https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp\" --transport http --header \"x-functions-key: $MCP_FUNC_KEY\" --method tools/call --tool-name get_application_health --tool-arg service=orders-api",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"service\\\":\\\"orders-api\\\",\\\"status\\\":\\\"unhealthy\\\",\\\"checks\\\":[{\\\"name\\\":\\\"http-availability\\\",\\\"status\\\":\\\"fail\\\",\\\"detail\\\":\\\"38.2% of requests returned 5xx in the last 15 minutes\\\"},{\\\"name\\\":\\\"db-connection-pool\\\",\\\"status\\\":\\\"fail\\\",\\\"detail\\\":\\\"pool exhausted: 100/100 connections in use, 412 waiting\\\"},{\\\"name\\\":\\\"payments-dependency\\\",\\\"status\\\":\\\"warn\\\",\\\"detail\\\":\\\"p95 latency 2,840 ms (threshold 1,000 ms)\\\"},{\\\"name\\\":\\\"disk\\\",\\\"status\\\":\\\"pass\\\",\\\"detail\\\":\\\"41% used\\\"}],\\\"observed_at\\\":\\\"2027-01-12T09:40:00Z\\\",\\\"data_source\\\":\\\"synthetic\\\"}\"\n    }\n  ],\n  \"structuredContent\": {\n    \"service\": \"orders-api\",\n    \"status\": \"unhealthy\",\n    \"checks\": [\n      {\n        \"name\": \"http-availability\",\n        \"status\": \"fail\",\n        \"detail\": \"38.2% of requests returned 5xx in the last 15 minutes\"\n      },\n      {\n        \"name\": \"db-connection-pool\",\n        \"status\": \"fail\",\n        \"detail\": \"pool exhausted: 100/100 connections in use, 412 waiting\"\n      },\n      {\n        \"name\": \"payments-dependency\",\n        \"status\": \"warn\",\n        \"detail\": \"p95 latency 2,840 ms (threshold 1,000 ms)\"\n      },\n      {\n        \"name\": \"disk\",\n        \"status\": \"pass\",\n        \"detail\": \"41% used\"\n      }\n    ],\n    \"observed_at\": \"2027-01-12T09:40:00Z\",\n    \"data_source\": \"synthetic\"\n  },\n  \"isError\": false\n}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:23:54Z",
+ "duration_s": 1.61,
+ "output_sha256": "c1c940bafd45c842533ee4e0e87f1cb91d0a038d2ec4ab69cbd1800de0b376af",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

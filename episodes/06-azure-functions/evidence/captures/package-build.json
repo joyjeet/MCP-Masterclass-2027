@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep06-package-build",
+ "episode": "06",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11157f3",
+ "git_describe": "ep05-end-10-g11157f3",
+ "command": "python ../../scripts/azure/package_functions.py",
+ "cwd": "src/azure-functions",
+ "exit_status": 0,
+ "stdout": "dist/functions.zip 24 files sha256=40ea42510c5074cc45a15e081b9dc22baa3543da12aae77c54bd2d1e78086ead\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:23:40Z",
+ "duration_s": 0.13,
+ "output_sha256": "6b7022df07cba295ebab91808a38c83e9980148ac0dbfda130b99002f12c5cc0",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
