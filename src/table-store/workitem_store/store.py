@@ -2,7 +2,7 @@
 
 One partition per project ("contoso-orders"). Row keys:
   APPROVAL|<id>   issued by a human outside MCP; bound to the payload hash (devops_core.canonical.binding_hash)
-  IDEM|<key>      idempotency record: which work item a key produced, and for which payload hash
+  IDEM|<key>      idempotency record: which work item a key produced, for which actor and payload hash
   COUNTER|wi      next work-item number (ETag-guarded)
   WI|<id>         the work item
   OUTBOX|<n>      an event to publish after commit (at-least-once; consumers dedupe by event id)
@@ -60,8 +60,9 @@ def create_work_item(table, actor: str, payload: dict, approval_id: str, idempot
     for attempt in range(1, MAX_ATTEMPTS + 1):
         idem = table.get(PK, f"IDEM|{idempotency_key}")
         if idem:
-            if idem[0]["payload_sha256"] != h:
-                raise StoreError("IDEMPOTENCY_CONFLICT", "this idempotency key was used for a different payload")
+            # bound to actor + operation + target + payload (OD-043): another caller reusing the key learns nothing
+            if idem[0]["payload_sha256"] != h or idem[0].get("actor") != actor:
+                raise StoreError("IDEMPOTENCY_CONFLICT", "this idempotency key was used for a different request")
             return {"work_item_id": idem[0]["work_item_id"], "created": False, "attempts": attempt}
         appr = table.get(PK, f"APPROVAL|{approval_id}")
         if not appr:
@@ -86,7 +87,8 @@ def create_work_item(table, actor: str, payload: dict, approval_id: str, idempot
             Op("replace", {**c, "next": c["next"] + 1}, c_etag),
             Op("create", {"PartitionKey": PK, "RowKey": f"WI|{wi_id}", "title": payload["title"], "service": payload["service"],
                           "severity": payload["severity"], "created_by": actor, "approved_by": a["approver"]}),
-            Op("create", {"PartitionKey": PK, "RowKey": f"IDEM|{idempotency_key}", "work_item_id": wi_id, "payload_sha256": h}),
+            Op("create", {"PartitionKey": PK, "RowKey": f"IDEM|{idempotency_key}", "work_item_id": wi_id, "payload_sha256": h,
+                          "actor": actor}),
             Op("create", {"PartitionKey": PK, "RowKey": f"OUTBOX|{event_id}", "event": "work_item.created",
                           "body": json.dumps({"work_item_id": wi_id, "service": payload["service"]}, separators=(",", ":"))}),
         ]

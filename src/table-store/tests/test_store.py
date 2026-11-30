@@ -35,6 +35,13 @@ def test_retry_same_key_returns_original(table):
     assert b["work_item_id"] == a["work_item_id"] and b["created"] is False and len(rows(table, "WI|")) == 1
 
 
+def test_same_key_other_actor_conflicts_and_leaks_nothing(table):
+    create_work_item(table, "entra:requester0001", PAYLOAD, "APR-1", "idem-key-0000000001")
+    with pytest.raises(StoreError) as e:
+        create_work_item(table, "entra:someoneelse01", PAYLOAD, "APR-1", "idem-key-0000000001")
+    assert e.value.code == "IDEMPOTENCY_CONFLICT" and "WI-" not in str(e.value)
+
+
 def test_same_key_different_payload_conflicts(table):
     create_work_item(table, "entra:requester0001", PAYLOAD, "APR-1", "idem-key-0000000001")
     with pytest.raises(StoreError) as e:
