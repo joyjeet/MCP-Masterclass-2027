@@ -1,6 +1,7 @@
 // Episode 6: Azure Functions (Flex Consumption) hosting the DevOps MCP tools with the Functions MCP extension.
 // Deploys INTO an existing, dedicated course resource group (targetScope = resourceGroup). It creates no resource group,
-// no subscription-level object and no Microsoft Entra object (Episode 7 adds authentication separately).
+// no subscription-level object and no Microsoft Entra object. Episode 7: pass authClientId (an app registration created
+// separately, never from this template) to put App Service Authentication in front of the MCP endpoint.
 // Property names follow Azure-Samples/remote-mcp-functions-python @ d6d67a38ac9d (MIT), simplified: no VNet, no AVM modules.
 targetScope = 'resourceGroup'
 
@@ -21,12 +22,32 @@ param maximumInstanceCount int = 10
 @description('Daily Log Analytics ingestion cap in GB: a hard cost control for the lab')
 param logDailyQuotaGb string = '0.1'
 
+@description('Episode 7: application (client) id of the course API app registration. Empty = Episode 6 (function key only).')
+param authClientId string = ''
+@description('Episode 7: client applications allowed to call the API (azp/appid). Defaults: Azure CLI, Visual Studio Code.')
+param allowedClientApps array = [
+  '04b07795-8ddb-461a-bbee-02f9e1bf7b46'
+  'aebc6443-996d-45c2-90f0-388ff96faa56'
+]
+@description('Episode 7: delegated scope advertised in protected resource metadata (preview feature)')
+param authScope string = 'user_impersonation'
+
 var name = 'mcpcourse${suffix}'
 var deploymentContainer = 'app-package'
 // Built-in role definition ids (https://learn.microsoft.com/azure/role-based-access-control/built-in-roles)
 var storageBlobDataOwner = 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
 var storageTableDataContributor = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
 var monitoringMetricsPublisher = '3913510d-42f4-4e42-8a64-420c390055eb'
+var entraAuth = !empty(authClientId)
+var tenantId = subscription().tenantId
+var authAppSettings = entraAuth ? {
+  // identity now comes from Entra tokens validated by the platform, so the system key is no longer the gate.
+  // This override exists ONLY together with authsettingsV2 below (never an anonymous endpoint without authentication).
+  AzureFunctionsJobHost__extensions__mcp__system__webhookAuthorizationLevel: 'Anonymous'
+  WEBSITE_AUTH_PRM_DEFAULT_WITH_SCOPES: 'api://${authClientId}/${authScope}'
+  WEBSITE_AUTH_AAD_ALLOWED_TENANTS: tenantId
+  COURSE_ALLOWED_TENANT: tenantId          // second, in-app tenant check (defence in depth)
+} : {}
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: 'id-${name}'
@@ -152,7 +173,7 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
 resource settings 'Microsoft.Web/sites/config@2024-04-01' = {
   parent: app
   name: 'appsettings'
-  properties: {
+  properties: union({
     AzureWebJobsStorage__credential: 'managedidentity'
     AzureWebJobsStorage__clientId: identity.properties.clientId
     AzureWebJobsStorage__blobServiceUri: storage.properties.primaryEndpoints.blob
@@ -161,7 +182,35 @@ resource settings 'Microsoft.Web/sites/config@2024-04-01' = {
     APPLICATIONINSIGHTS_AUTHENTICATION_STRING: 'ClientId=${identity.properties.clientId};Authorization=AAD'
     DEVOPS_SAMPLE_DATA: '/home/site/wwwroot/sample-data'
     DEVOPS_CONTRACTS_DIR: '/home/site/wwwroot/contracts'
+  }, authAppSettings)
+}
+
+resource auth 'Microsoft.Web/sites/config@2024-04-01' = if (entraAuth) {
+  parent: app
+  name: 'authsettingsV2'
+  properties: {
+    platform: { enabled: true, runtimeVersion: '~1' }
+    globalValidation: {
+      requireAuthentication: true
+      unauthenticatedClientAction: 'Return401'
+    }
+    httpSettings: { requireHttps: true, forwardProxy: { convention: 'NoProxy' } }
+    identityProviders: {
+      azureActiveDirectory: {
+        enabled: true
+        registration: {
+          openIdIssuer: '${environment().authentication.loginEndpoint}${tenantId}/v2.0'
+          clientId: authClientId
+        }
+        validation: {
+          allowedAudiences: [ 'api://${authClientId}', authClientId ]
+          defaultAuthorizationPolicy: { allowedApplications: allowedClientApps }
+        }
+      }
+    }
+    login: { tokenStore: { enabled: false } }
   }
+  dependsOn: [ settings ]
 }
 
 output functionAppName string = app.name
@@ -169,3 +218,4 @@ output functionAppHost string = app.properties.defaultHostName
 output mcpEndpoint string = 'https://${app.properties.defaultHostName}/runtime/webhooks/mcp'
 output storageAccountName string = storage.name
 output identityClientId string = identity.properties.clientId
+output entraAuthEnabled bool = entraAuth

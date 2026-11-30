@@ -20,9 +20,9 @@ def bindings():
     return _BINDINGS
 
 
-def test_three_read_only_tools_with_result_schema():
+def test_read_only_tools_with_result_schema():
     b = bindings()
-    assert set(b) == {"get_application_health", "get_error_summary", "search_project_docs"}
+    assert set(b) == {"get_application_health", "get_error_summary", "search_project_docs", "get_caller_identity"}
     for name, binding in b.items():
         assert binding["type"] == "mcpToolTrigger"
         # Regression: without useResultSchema the extension returns str(CallToolResult) as plain text
@@ -44,3 +44,8 @@ def test_error_is_json_text_only():
     r = fa._result("get_application_health", fa.diagnostics.get_application_health, "billing-api")
     assert r.is_error and r.structured_content is None
     assert json.loads(r.content[0].text)["error"]["code"] == "INVALID_ARGUMENT"
+
+
+def test_identity_tool_takes_no_caller_arguments():
+    # identity must never be an argument the model or client can fill in
+    assert json.loads(bindings()["get_caller_identity"]["toolProperties"]) == []
