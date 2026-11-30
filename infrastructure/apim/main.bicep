@@ -223,11 +223,11 @@ resource devopsMcp 'Microsoft.ApiManagement/service/apis@2025-09-01-preview' = {
     description: 'Passthrough to the Azure Functions MCP server; Entra token validation, rate limit, gateway identity'
     path: 'devops-mcp'
     protocols: [ 'https' ]
-    serviceUrl: 'https://${functionHost}/runtime/webhooks'
+    serviceUrl: 'https://${functionHost}'
     subscriptionRequired: false
     mcpProperties: {
-      transportType: 'streamable'
-      endpoints: [ { name: 'message', uriTemplate: '/mcp' } ]
+      transportType: 'streamable'   // dropped by the service in the course run (not echoed back)
+      endpoints: { message: { uriTemplate: '/runtime/webhooks/mcp' } }   // the service requires a dictionary; the docs show an array
     }
   }
   dependsOn: [ nvTenant, nvApi, nvAgent, nvGateway ]
@@ -235,6 +235,41 @@ resource devopsMcp 'Microsoft.ApiManagement/service/apis@2025-09-01-preview' = {
 
 resource devopsMcpPolicy 'Microsoft.ApiManagement/service/apis/policies@2025-09-01-preview' = {
   parent: devopsMcp
+  name: 'policy'
+  properties: { format: 'rawxml', value: loadTextContent('policies/devops-mcp.xml') }
+}
+
+// ---------- Episode 9b / 10 (what the course run used): the SAME governance on a plain HTTP API ----------
+// In the course run (2026-11-30, API version 2025-09-01-preview) the native passthrough above was accepted but the gateway
+// answered MCP itself (serverInfo "Azure API Management", empty tools/list) and never called the backend. Streamable HTTP
+// is ordinary HTTP POST/GET/DELETE on one URL, so an HTTP API in front of the Functions MCP endpoint, with the same policy,
+// governs the existing server: Entra token validation, per-user rate limit, identity header overwrite, managed identity.
+resource devopsMcpHttp 'Microsoft.ApiManagement/service/apis@2024-05-01' = {
+  parent: apim
+  name: 'devops-mcp-http'
+  properties: {
+    displayName: 'Contoso DevOps MCP (governed, HTTP proxy)'
+    description: 'Streamable HTTP proxy to the Azure Functions MCP endpoint; same policy as devops-mcp'
+    path: 'devops-mcp-http'
+    protocols: [ 'https' ]
+    serviceUrl: 'https://${functionHost}/runtime/webhooks'
+    subscriptionRequired: false
+  }
+  dependsOn: [ nvTenant, nvApi, nvAgent, nvGateway ]
+}
+
+resource devopsMcpHttpOps 'Microsoft.ApiManagement/service/apis/operations@2024-05-01' = [for verb in [ 'POST', 'GET', 'DELETE' ]: {
+  parent: devopsMcpHttp
+  name: 'mcp-${toLower(verb)}'
+  properties: {
+    displayName: '${verb} /mcp'
+    method: verb
+    urlTemplate: '/mcp'
+  }
+}]
+
+resource devopsMcpHttpPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-05-01' = {
+  parent: devopsMcpHttp
   name: 'policy'
   properties: { format: 'rawxml', value: loadTextContent('policies/devops-mcp.xml') }
 }
@@ -275,5 +310,6 @@ output gatewayUrl string = apim.properties.gatewayUrl
 output gatewayClientId string = gatewayIdentity.properties.clientId
 output diagnosticsMcpUrl string = '${apim.properties.gatewayUrl}/diagnostics-mcp/mcp'
 output devopsMcpUrl string = '${apim.properties.gatewayUrl}/devops-mcp/mcp'
+output devopsMcpHttpUrl string = '${apim.properties.gatewayUrl}/devops-mcp-http/mcp'
 output approvalsUrl string = '${apim.properties.gatewayUrl}/approvals'
 output restDiagnosticsUrl string = '${apim.properties.gatewayUrl}/diag'

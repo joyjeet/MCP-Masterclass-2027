@@ -23,6 +23,8 @@ resource apic 'Microsoft.ApiCenter/services@2024-06-01-preview' = {
   name: 'apic-${name}'
   location: location
   tags: tags
+  #disable-next-line BCP187   // not in the Bicep type definitions, but the service requires it on update
+  sku: { name: 'Free' }
   properties: {}
 }
 
@@ -73,6 +75,7 @@ resource deployment 'Microsoft.ApiCenter/services/workspaces/apis/deployments@20
     title: 'API Management lab endpoint'
     description: 'Governed MCP endpoint (Entra token required)'
     environmentId: '/workspaces/${ws.name}/environments/${env.name}'
+    versionId: '/workspaces/${ws.name}/apis/${api.name}/versions/${version.name}'   // exactly one of versionId / definitionId is required
     server: { runtimeUri: [ mcpRuntimeUrl ] }
     state: 'active'
   }

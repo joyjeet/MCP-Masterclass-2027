@@ -13,6 +13,10 @@
 5. Publish side effects with a transactional **outbox** (at-least-once; consumers deduplicate by event id).
 6. Say precisely what is atomic and what is not: **there is no transaction across partitions or tables.**
 
+
+> **Windows PowerShell:** every Azure CLI command of this episode, in PowerShell 7 syntax, is in
+> [`docs/azure-deployment/POWERSHELL.md`](../../docs/azure-deployment/POWERSHELL.md) (not executed in the course run; the bash commands here were).
+
 ## Prerequisites
 - Episode 6 storage account (shared keys disabled), or `git checkout ep10-start`.
 - Python 3.13 with uv.
@@ -94,6 +98,11 @@ entities from one partition, which is why there is no cross-partition atomicity 
 - **Publish, then delete the outbox row:** a crash in between republishes on the next run. That is at-least-once delivery,
   so consumers must deduplicate by event id (here, the idempotency key).
 - **One partition is one hot spot.** That is fine for one project's work items, not for a whole tenant.
+
+
+## Capstone: the whole chain, live
+Foundry → API Management → Azure Functions → MCP tools + Table Storage, with a human approval in the middle and
+15 security and correctness checks: [`CAPSTONE.md`](CAPSTONE.md). It needs Episode 9's API Management deployment.
 
 ## Troubleshooting
 These are real problems from building this episode, plus common ones.

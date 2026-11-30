@@ -16,6 +16,10 @@
 > **inference deprecation on 2027-02-09**. Check `az cognitiveservices model list -l <region>` before you start, and pick a
 > current small model if this one is retired. Only the deployment name changes in this lab.
 
+
+> **Windows PowerShell:** every Azure CLI command of this episode, in PowerShell 7 syntax, is in
+> [`docs/azure-deployment/POWERSHELL.md`](../../docs/azure-deployment/POWERSHELL.md) (not executed in the course run; the bash commands here were).
+
 ## Prerequisites
 - Episode 7 deployed (`git checkout ep08-start`), with your API app id at hand.
 - Quota for the model in your region: `az cognitiveservices usage list -l eastus --query "[?contains(name.value,'gpt-5-nano')]"`.

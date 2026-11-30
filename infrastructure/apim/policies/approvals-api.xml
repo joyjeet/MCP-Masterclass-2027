@@ -9,6 +9,7 @@
       </client-application-ids>
       <audiences>
         <audience>api://{{course-api-app-id}}</audience>
+        <audience>{{course-api-app-id}}</audience>   <!-- v2.0 access tokens carry the bare application id as aud -->
       </audiences>
       <required-claims>
         <claim name="roles" match="any">

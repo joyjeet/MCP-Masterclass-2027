@@ -12,6 +12,10 @@
 6. Verify that the remote server returns the **same contract** (structured content, JSON text errors) as the stdio servers.
 7. Understand what a function key proves, and what it does **not** prove (who the caller is: Episode 7).
 
+
+> **Windows PowerShell:** every Azure CLI command of this episode, in PowerShell 7 syntax, is in
+> [`docs/azure-deployment/POWERSHELL.md`](../../docs/azure-deployment/POWERSHELL.md) (not executed in the course run; the bash commands here were).
+
 ## What this costs, and how to stop it
 Flex Consumption bills per execution and GB-second, and this lab's traffic is tiny. Storage, Log Analytics (capped at 0.1 GB
 per day here) and Application Insights add small amounts. The course plan and its assumptions are in

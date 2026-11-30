@@ -56,7 +56,7 @@ jobs:
         working-directory: src/foundry-client
         run: |
           uv sync --locked
-          uv run pytest -q -p no:cacheprovider tests ../../solutions/08
+          uv run pytest -q -p no:cacheprovider tests ../../solutions/08 ../../solutions/09
       - name: Table Storage store tests (offline FakeTables model; no Azure)
         working-directory: src/table-store
         run: |

@@ -53,7 +53,8 @@ def bearer(tok):
 
 
 def mcp_url():
-    return env("APIM_GATEWAY")[0].rstrip("/") + "/devops-mcp/mcp"
+    # devops-mcp-http: the governed HTTP proxy the course run used (the native MCP passthrough did not forward; see Episode 9)
+    return env("APIM_GATEWAY")[0].rstrip("/") + "/" + E("APIM_MCP_PATH", "devops-mcp-http").strip("/") + "/mcp"
 
 
 def backend_url():

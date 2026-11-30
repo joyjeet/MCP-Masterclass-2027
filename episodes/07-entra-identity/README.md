@@ -14,6 +14,10 @@
    the wrong audience, and a valid token combined with a forged header.
 6. Show that roles come from Entra (a new token after a role assignment), never from the caller.
 
+
+> **Windows PowerShell:** every Azure CLI command of this episode, in PowerShell 7 syntax, is in
+> [`docs/azure-deployment/POWERSHELL.md`](../../docs/azure-deployment/POWERSHELL.md) (not executed in the course run; the bash commands here were).
+
 ## Prerequisites
 - Episode 6 deployed (`git checkout ep07-start`).
 - Permission to register applications in your Microsoft Entra tenant. Many work tenants restrict this: use a tenant where you
