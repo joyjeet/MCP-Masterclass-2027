@@ -84,7 +84,7 @@ Part 2 creates billable Azure resources. **Budget alerts do not stop billing.** 
 Each episode has its own table. Cross-cutting issues: [docs/troubleshooting](docs/troubleshooting/).
 
 ## License and attribution
-Original course code: MIT. Original course text and diagrams: CC BY 4.0. See [LICENSE](LICENSE) and
+Original course code: MIT. Original course text and diagrams: CC BY 4.0. See [LICENSE](LICENSE), [LICENSE-CONTENT.md](LICENSE-CONTENT.md) and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Built with the official MCP SDKs, MCP Inspector and the MCP reference
 servers. Microsoft, Azure, GitHub Copilot and other names are trademarks of their owners.
 
