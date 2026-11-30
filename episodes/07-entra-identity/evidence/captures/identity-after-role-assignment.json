@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-identity-after-role-assignment",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "ee9314c",
+ "git_describe": "ep06-end-4-gee9314c",
+ "command": "MCP_TOKEN=$(az account get-access-token --scope api://$API_APP_ID/.default --query accessToken -o tsv); npx --prefix scripts/inspector mcp-inspector --cli \"https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp\" --transport http --header \"Authorization: Bearer $MCP_TOKEN\" --method tools/call --tool-name get_caller_identity",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"actor\\\":\\\"entra:0ca69241ff322cdc\\\",\\\"tenant\\\":\\\"cc83b4c4660c\\\",\\\"client_app\\\":\\\"04b07795-8ddb-461a-bbee-02f9e1bf7b46\\\",\\\"roles\\\":[\\\"DevOps.Approver\\\"],\\\"identity_source\\\":\\\"app-service-authentication\\\"}\"\n    }\n  ],\n  \"structuredContent\": {\n    \"actor\": \"entra:0ca69241ff322cdc\",\n    \"tenant\": \"cc83b4c4660c\",\n    \"client_app\": \"04b07795-8ddb-461a-bbee-02f9e1bf7b46\",\n    \"roles\": [\n      \"DevOps.Approver\"\n    ],\n    \"identity_source\": \"app-service-authentication\"\n  },\n  \"isError\": false\n}\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T10:40:22Z",
+ "duration_s": 1.67,
+ "output_sha256": "fdd7c76a39087dcbfefd137f3c1fd8140c3306c82bdce1c67d5e2e9203830c80",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
