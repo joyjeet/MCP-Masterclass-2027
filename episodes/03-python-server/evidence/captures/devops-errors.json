@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-devops-errors",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m devops_server.server --method tools/call --tool-name get_error_summary --tool-arg service=orders-api window_minutes=60",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"service\\\":\\\"orders-api\\\",\\\"window_minutes\\\":60,\\\"total_errors\\\":121,\\\"top_errors\\\":[{\\\"code\\\":\\\"DB_POOL_TIMEOUT\\\",\\\"message\\\":\\\"Timed out waiting for a database connection from the pool\\\",\\\"count\\\":70,\\\"first_seen\\\":\\\"2027-01-12T08:43:00Z\\\",\\\"last_seen\\\":\\\"2027-01-12T09:37:00Z\\\"},{\\\"code\\\":\\\"UPSTREAM_TIMEOUT\\\",\\\"message\\\":\\\"payments-api did not respond within 3,000 ms\\\",\\\"count\\\":31,\\\"first_seen\\\":\\\"2027-01-12T08:42:00Z\\\",\\\"last_seen\\\":\\\"2027-01-12T09:37:00Z\\\"},{\\\"code\\\":\\\"HTTP_503\\\",\\\"message\\\":\\\"Service unavailable returned to caller\\\",\\\"count\\\":20,\\\"first_seen\\\":\\\"2027-01-12T08:42:00Z\\\",\\\"last_seen\\\":\\\"2027-01-12T09:33:00Z\\\"}],\\\"data_source\\\":\\\"synthetic\\\"}\"}],\"structuredContent\":{\"service\":\"orders-api\",\"window_minutes\":60,\"total_errors\":121,\"top_errors\":[{\"code\":\"DB_POOL_TIMEOUT\",\"message\":\"Timed out waiting for a database connection from the pool\",\"count\":70,\"first_seen\":\"2027-01-12T08:43:00Z\",\"last_seen\":\"2027-01-12T09:37:00Z\"},{\"code\":\"UPSTREAM_TIMEOUT\",\"message\":\"payments-api did not respond within 3,000 ms\",\"count\":31,\"first_seen\":\"2027-01-12T08:42:00Z\",\"last_seen\":\"2027-01-12T09:37:00Z\"},{\"code\":\"HTTP_503\",\"message\":\"Service unavailable returned to caller\",\"count\":20,\"first_seen\":\"2027-01-12T08:42:00Z\",\"last_seen\":\"2027-01-12T09:33:00Z\"}],\"data_source\":\"synthetic\"},\"isError\":false}}\n",
+ "stderr": "INFO devops_server: serving stdio\n",
+ "started_utc": "2026-11-30T09:43:08Z",
+ "duration_s": 1.47,
+ "output_sha256": "3cc9f9bb8874f1e421ffc5790bc61bb55075fba43078be63a7dd962c40c49f7a",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

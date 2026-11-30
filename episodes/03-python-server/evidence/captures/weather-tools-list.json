@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-weather-tools-list",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m weather_server.server --method tools/list",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"tools\":[{\"name\":\"get_alerts\",\"description\":\"Active weather alerts for a US state (offline demo fixtures).\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"state\":{\"description\":\"Two-letter US state code, e.g. WA\",\"pattern\":\"^[A-Z]{2}$\",\"title\":\"State\",\"type\":\"string\"}},\"required\":[\"state\"],\"title\":\"get_alertsArguments\"},\"outputSchema\":{\"type\":\"object\",\"properties\":{\"result\":{\"title\":\"Result\",\"type\":\"string\"}},\"required\":[\"result\"],\"title\":\"get_alertsOutput\"}},{\"name\":\"get_forecast\",\"description\":\"Forecast for a location (offline demo fixtures; coordinates rounded to 2 decimals).\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"latitude\":{\"maximum\":90,\"minimum\":-90,\"title\":\"Latitude\",\"type\":\"number\"},\"longitude\":{\"maximum\":180,\"minimum\":-180,\"title\":\"Longitude\",\"type\":\"number\"}},\"required\":[\"latitude\",\"longitude\"],\"title\":\"get_forecastArguments\"},\"outputSchema\":{\"type\":\"object\",\"properties\":{\"result\":{\"title\":\"Result\",\"type\":\"string\"}},\"required\":[\"result\"],\"title\":\"get_forecastOutput\"}}]}}\n",
+ "stderr": "INFO weather_server: offline weather server on stdio\n",
+ "started_utc": "2026-11-30T09:43:04Z",
+ "duration_s": 1.32,
+ "output_sha256": "839b3733bcda10947d87d8e395ae9f888f1959d5e78904b6aa75f535ee1b46f5",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-python-version",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "uv run python --version",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "Python 3.13.13\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:43:03Z",
+ "duration_s": 0.08,
+ "output_sha256": "7fa1ca543ba3a1cf1c1c06b05829b9a92d9031156fe1b6c5a308a1a37f38e78f",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-pytest-stdout-purity",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "uv run pytest -q tests/test_server_integration.py -k stdout",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0\nrootdir: <repo>/src/python-server\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 8 items / 7 deselected / 1 selected\n\ntests/test_server_integration.py .                                       [100%]\n\n======================= 1 passed, 7 deselected in 1.64s ========================\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:43:21Z",
+ "duration_s": 2.21,
+ "output_sha256": "c2a11270fd5fad504ed8d1aca20f991ecb03f6d954d27672c61b936be506c3ea",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

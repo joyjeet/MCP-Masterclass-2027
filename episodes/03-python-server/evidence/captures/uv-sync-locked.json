@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-uv-sync-locked",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "uv sync --locked",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "",
+ "stderr": "Resolved 37 packages in 7ms\nChecked 34 packages in 1ms\n",
+ "started_utc": "2026-11-30T09:43:03Z",
+ "duration_s": 0.09,
+ "output_sha256": "a625d50b31667f46f9560443b6b178e78e3af7ff26d2b75497059b0dd186266d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

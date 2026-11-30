@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-weather-get-alerts",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m weather_server.server --method tools/call --tool-name get_alerts --tool-arg state=WA",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Event: Wind Advisory\\nArea: Fictional Coast Zone\\nSeverity: Moderate\\nGusts to 45 mph expected tonight\"}],\"structuredContent\":{\"result\":\"Event: Wind Advisory\\nArea: Fictional Coast Zone\\nSeverity: Moderate\\nGusts to 45 mph expected tonight\"},\"isError\":false}}\n",
+ "stderr": "INFO weather_server: offline weather server on stdio\n",
+ "started_utc": "2026-11-30T09:43:05Z",
+ "duration_s": 1.55,
+ "output_sha256": "8b8ad7b1305d14a0e9c3f626b1def59cac4412c235a3a5efd3ff4431b307a4da",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

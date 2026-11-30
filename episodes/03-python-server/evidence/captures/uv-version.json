@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-uv-version",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "uv --version",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "uv 0.13.10 (e3e7c1eac 2026-11-24 x86_64-apple-darwin)\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:43:03Z",
+ "duration_s": 0.08,
+ "output_sha256": "62970f486f2a2798c72fe17dbddb83769611bd30cdeb32c9290106c206735684",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

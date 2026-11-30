@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-devops-health",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "npx --prefix ../../scripts/inspector mcp-inspector --cli --format json uv run python -m devops_server.server --method tools/call --tool-name get_application_health --tool-arg service=orders-api",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"service\\\":\\\"orders-api\\\",\\\"status\\\":\\\"unhealthy\\\",\\\"checks\\\":[{\\\"name\\\":\\\"http-availability\\\",\\\"status\\\":\\\"fail\\\",\\\"detail\\\":\\\"38.2% of requests returned 5xx in the last 15 minutes\\\"},{\\\"name\\\":\\\"db-connection-pool\\\",\\\"status\\\":\\\"fail\\\",\\\"detail\\\":\\\"pool exhausted: 100/100 connections in use, 412 waiting\\\"},{\\\"name\\\":\\\"payments-dependency\\\",\\\"status\\\":\\\"warn\\\",\\\"detail\\\":\\\"p95 latency 2,840 ms (threshold 1,000 ms)\\\"},{\\\"name\\\":\\\"disk\\\",\\\"status\\\":\\\"pass\\\",\\\"detail\\\":\\\"41% used\\\"}],\\\"observed_at\\\":\\\"2027-01-12T09:40:00Z\\\",\\\"data_source\\\":\\\"synthetic\\\"}\"}],\"structuredContent\":{\"service\":\"orders-api\",\"status\":\"unhealthy\",\"checks\":[{\"name\":\"http-availability\",\"status\":\"fail\",\"detail\":\"38.2% of requests returned 5xx in the last 15 minutes\"},{\"name\":\"db-connection-pool\",\"status\":\"fail\",\"detail\":\"pool exhausted: 100/100 connections in use, 412 waiting\"},{\"name\":\"payments-dependency\",\"status\":\"warn\",\"detail\":\"p95 latency 2,840 ms (threshold 1,000 ms)\"},{\"name\":\"disk\",\"status\":\"pass\",\"detail\":\"41% used\"}],\"observed_at\":\"2027-01-12T09:40:00Z\",\"data_source\":\"synthetic\"},\"isError\":false}}\n",
+ "stderr": "INFO devops_server: serving stdio\n",
+ "started_utc": "2026-11-30T09:43:07Z",
+ "duration_s": 1.66,
+ "output_sha256": "d3601598947846a047645e6c0cf9d54f9569707b4d8ebd06393c631878f5269f",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

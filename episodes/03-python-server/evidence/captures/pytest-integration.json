@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep03-pytest-integration",
+ "episode": "03",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "3a2fc50",
+ "git_describe": "ep02-end-1-g3a2fc50",
+ "command": "uv run pytest -q tests/test_server_integration.py",
+ "cwd": "src/python-server",
+ "exit_status": 0,
+ "stdout": "........                                                                 [100%]\n8 passed in 8.33s\n",
+ "stderr": "",
+ "started_utc": "2026-11-30T09:43:12Z",
+ "duration_s": 8.92,
+ "output_sha256": "b49d4d7b40baedf603da5b6e7641589ac6c34eb349bcfa25da1a6c908c972ee3",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
