@@ -5,7 +5,7 @@ Functions and write sandbox work items to Table Storage. **A human approves ever
 the agent cannot call.
 
 ```
- Foundry model (gpt-5-nano) ──MCP tool calls, token of the AGENT identity──▶ API Management  devops-mcp
+ Foundry model (gpt-5-nano) ──MCP tool calls, token of the AGENT identity──▶ API Management  devops-mcp-http
                                                                               │ validate-azure-ad-token (audience, client app)
                                                                               │ rate-limit-by-key (per caller)
                                                                               │ X-Course-User := claims of the VALIDATED token
