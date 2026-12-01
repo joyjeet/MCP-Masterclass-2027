@@ -59,9 +59,9 @@ Answers: [answers.md](answers.md)
 
 **MCP-03-Q1** (mcq, easy) Why must an MCP server using stdio keep ordinary diagnostic logs out of stdout?
 - A. To improve Python performance.
-- B. Because stdout carries MCP protocol messages.
-- C. Because stderr automatically encrypts logs.
-- D. Because Python cannot log to stdout.
+- B. Because stderr automatically encrypts logs.
+- C. Because Python cannot log to stdout.
+- D. Because stdout carries MCP protocol messages.
 
 **MCP-03-Q2** (predict output, medium) A client calls get_error_summary with service=billing-api. Service is Literal['orders-api', 'payments-api', 'inventory-api']. What happens?
 - A. The function runs and devops_core raises INVALID_ARGUMENT.
@@ -77,8 +77,8 @@ Answers: [answers.md](answers.md)
 - D. main() must be async.
 
 **MCP-03-Q4** (mcq, medium) What does the parameter annotation Annotated[int, Field(ge=5, le=1440)] produce in the tool's published input schema?
-- A. Nothing; Field() only affects documentation.
-- B. An integer property with minimum 5 and maximum 1440.
+- A. An integer property with minimum 5 and maximum 1440.
+- B. Nothing; Field() only affects documentation.
 - C. A string property that must contain a number.
 - D. A required enum of the values 5 and 1440.
 
@@ -87,10 +87,16 @@ Answers: [answers.md](answers.md)
 - B. False
 
 **MCP-03-Q6** (configuration, easy) After you edit dependencies in pyproject.toml, CI's uv sync --locked fails. What is the correct fix?
-- A. Remove --locked from the CI command.
-- B. Run uv lock (or uv sync) locally and commit the updated uv.lock.
+- A. Run uv lock (or uv sync) locally and commit the updated uv.lock.
+- B. Remove --locked from the CI command.
 - C. Delete uv.lock from the repository.
 - D. Pin mcp with >= instead of ==.
+
+**MCP-03-Q7** (identify error, hard) You add a debugging print() inside one tool. Afterwards the SDK client fails with a JSON decode error (or Inspector reports Connection closed) only when that tool is called, while unit tests that call devops_core directly still pass. What is the cause?
+- A. The print() writes to stdout, which carries the protocol messages on stdio; the unit tests pass because they never use the stdio channel. Log with logging to stderr instead.
+- B. devops_core has a bug that only the client can see.
+- C. The pinned mcp==2.3.0 is incompatible with print().
+- D. Inspector has a timeout shorter than the tool's run time.
 
 ## Exercise: Your first structured tool
 

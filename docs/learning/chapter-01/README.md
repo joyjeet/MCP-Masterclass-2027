@@ -59,46 +59,52 @@ Answers: [answers.md](answers.md)
 
 **MCP-01-Q1** (mcq, easy) In an MCP setup, which component sends the tools/call request to the MCP server?
 - A. The language model, over its own network connection.
-- B. The MCP client inside the host application.
-- C. The MCP server itself, after reading the user's question.
+- B. The MCP server itself, after reading the user's question.
+- C. The MCP client inside the host application.
 - D. The user, by typing JSON-RPC into the chat.
 
 **MCP-01-Q2** (mcq, easy) Which MCP server primitive does this chapter's lab use?
 - A. Resources
-- B. Prompts
-- C. Tools
+- B. Tools
+- C. Prompts
 - D. All three equally
 
 **MCP-01-Q3** (predict output, medium) In auto mode the Microsoft Learn MCP server negotiated 2025-06-18. You rerun the probe with --mode 2026-07-28. What does the recorded run show?
 
-- A. It succeeds and silently negotiates 2025-06-18 anyway.
-- B. It succeeds with revision 2026-07-28 and the same three tools.
-- C. It fails with exit status 1: a ValidationError because the reply lacks fields the newer revision requires.
+- A. It fails with exit status 1: a ValidationError because the reply lacks fields the newer revision requires.
+- B. It succeeds and silently negotiates 2025-06-18 anyway.
+- C. It succeeds with revision 2026-07-28 and the same three tools.
 - D. It hangs until a network timeout.
 
 **MCP-01-Q4** (configuration, easy) Which .vscode/mcp.json entry connects VS Code to the Microsoft Learn MCP server as configured in this course?
-- A. "microsoft-learn": {"type": "http", "url": "https://learn.microsoft.com/api/mcp"}
-- B. "microsoft-learn": {"type": "stdio", "url": "https://learn.microsoft.com/api/mcp"}
-- C. "microsoft-learn": {"type": "http", "url": "https://learn.microsoft.com", "apiKey": "YOUR_KEY"}
-- D. "microsoft-learn": {"command": "learn-mcp", "args": ["--remote"]}
+- A. "microsoft-learn": {"type": "stdio", "url": "https://learn.microsoft.com/api/mcp"}
+- B. "microsoft-learn": {"type": "http", "url": "https://learn.microsoft.com", "apiKey": "YOUR_KEY"}
+- C. "microsoft-learn": {"command": "learn-mcp", "args": ["--remote"]}
+- D. "microsoft-learn": {"type": "http", "url": "https://learn.microsoft.com/api/mcp"}
 
 **MCP-01-Q5** (mcq, medium) Which observation best shows that Copilot's answer came from retrieved documentation rather than the model's training data?
 - A. The answer sounds confident and detailed.
-- B. The answer is longer than usual.
-- C. A tool call is visible, and the answer cites a page that appears in that tool's result.
+- B. A tool call is visible, and the answer cites a page that appears in that tool's result.
+- C. The answer is longer than usual.
 - D. The answer mentions Microsoft Learn by name.
 
 **MCP-01-Q6** (security scenario, medium) VS Code asks you to trust a new MCP server that a colleague added to the workspace. What should you check before accepting?
 - A. Nothing: servers listed in the workspace are trusted automatically and safely.
-- B. That you recognise the server's publisher and its endpoint or command.
-- C. Only that the server name sounds official.
-- D. That the server responds quickly.
+- B. Only that the server name sounds official.
+- C. That the server responds quickly.
+- D. That you recognise the server's publisher and its endpoint or command.
 
 **MCP-01-Q7** (identify error, easy) You open https://learn.microsoft.com/api/mcp in a browser and get 405 Method Not Allowed. What is the most likely explanation?
-- A. The Microsoft Learn MCP server is down.
-- B. You need an API key in the URL.
-- C. The endpoint serves MCP clients over Streamable HTTP POST, not browser page requests.
+- A. The endpoint serves MCP clients over Streamable HTTP POST, not browser page requests.
+- B. The Microsoft Learn MCP server is down.
+- C. You need an API key in the URL.
 - D. Your browser does not support JSON.
+
+**MCP-01-Q8** (identify error, hard) Your SDK client forces protocol revision 2026-07-28 against the Microsoft Learn MCP server and the connection fails with a validation error that mentions resultType. In auto mode the same client connects. What is the best explanation and fix?
+- A. The Microsoft Learn server requires an API key for newer revisions; add one.
+- B. The validation error means the server is down; retry later.
+- C. In this run the server did not offer 2026-07-28; auto mode negotiates the newest revision both sides support (2025-06-18 in the recorded run), so use auto.
+- D. Forcing a revision only works over stdio; switch transport.
 
 ## Exercise: Find official code samples through MCP
 

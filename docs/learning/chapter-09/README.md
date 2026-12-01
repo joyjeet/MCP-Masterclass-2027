@@ -99,21 +99,21 @@ Answers: [answers.md](answers.md)
 - B. False
 
 **MCP-09-Q3** (predict output, medium) A policy allows 5 calls per 60 seconds per subscription. A bounded test sends 9 requests quickly. Which outcome is consistent with the documented behaviour?
-- A. Exactly 5 succeed and exactly 4 get 429, every time.
-- B. Roughly 5 succeed (for example 5 or 6), the rest get 429, and a request after the window succeeds.
+- A. Roughly 5 succeed (for example 5 or 6), the rest get 429, and a request after the window succeeds.
+- B. Exactly 5 succeed and exactly 4 get 429, every time.
 - C. All 9 succeed, because limits apply only after a minute.
 - D. The first 429 blocks the subscription until an administrator resets it.
 
 **MCP-09-Q4** (security scenario, medium) A client with a valid agent token adds its own header X-Course-User claiming an approver identity. What reaches the backend?
 - A. The client's header, because it arrived with a valid token.
 - B. Both headers, and the backend picks the one with more roles.
-- C. Only the X-Course-User the gateway built from the validated token; the client's value is overwritten.
-- D. Nothing: the gateway returns 400 for duplicate identity headers.
+- C. Nothing: the gateway returns 400 for duplicate identity headers.
+- D. Only the X-Course-User the gateway built from the validated token; the client's value is overwritten.
 
 **MCP-09-Q5** (configuration, medium) Which policy element gives the gateway its own token for the Function App backend?
-- A. <validate-azure-ad-token>
-- B. <set-header name="Authorization" exists-action="skip">
-- C. <authentication-managed-identity resource="api://{{course-api-app-id}}" client-id="{{course-gateway-client-id}}" />
+- A. <authentication-managed-identity resource="api://{{course-api-app-id}}" client-id="{{course-gateway-client-id}}" />
+- B. <validate-azure-ad-token>
+- C. <set-header name="Authorization" exists-action="skip">
 - D. <rate-limit-by-key>
 
 **MCP-09-Q6** (architecture, easy) Where does Azure API Center sit in the request path of an MCP tool call?
@@ -123,16 +123,28 @@ Answers: [answers.md](answers.md)
 - D. Inside the Function App as an extension.
 
 **MCP-09-Q7** (identify error, medium) After gateway mode is on, a learner calls the Function App's MCP endpoint directly with a valid token for api://<app id> from the Azure CLI and gets 403. What is wrong?
-- A. Nothing: in gateway mode the backend admits only the gateway's client id, so direct calls are refused by design.
-- B. The token has expired.
+- A. The token has expired.
+- B. Nothing: in gateway mode the backend admits only the gateway's client id, so direct calls are refused by design.
 - C. The function key is missing.
 - D. API Center has not approved the call.
 
 **MCP-09-Q8** (mcq, easy) Which plan for API Management Basic v2 in this lab matches the course's cost rules?
 - A. Leave it running for a week; a budget alert will stop it if costs rise.
-- B. Delete your own resource group by its exact name the same day, then purge the soft-deleted instance you named.
-- C. Delete every resource group whose name contains mcp.
-- D. Scale it to zero units instead of deleting it.
+- B. Delete every resource group whose name contains mcp.
+- C. Scale it to zero units instead of deleting it.
+- D. Delete your own resource group by its exact name the same day, then purge the soft-deleted instance you named.
+
+**MCP-09-Q9** (architecture, hard) After putting the governed proxy devops-mcp-http in front of your Functions MCP endpoint, a tester calls the Function App URL directly with a valid user token, and the call succeeds. What is missing?
+- A. Gateway mode on the backend (COURSE_GATEWAY_CLIENT_ID), so the Function App admits only the gateway's managed identity and direct calls that skip the gateway are refused.
+- B. A higher rate limit on the gateway.
+- C. Registering the server in API Center.
+- D. A subscription key on the generated REST server.
+
+**MCP-09-Q10** (identify error, hard) A test sends exactly N+1 requests within one rate-limit window and asserts that request N+1 returns 429. It fails intermittently. What is the right fix?
+- A. Raise N until the test passes.
+- B. Rate-limit counters are approximate; send a bounded number of requests, assert roughly N accepted, and wait for the window to reset between runs.
+- C. Retry the test until it passes.
+- D. Remove the rate limit from the policy.
 
 ## Exercise: A governance lint for your gateway configuration
 

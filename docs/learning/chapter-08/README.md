@@ -79,8 +79,8 @@ Answers: [answers.md](answers.md)
 
 **MCP-08-Q1** (mcq, easy) What does require_approval: "always" change in a Responses API call with an MCP tool?
 - A. The MCP server must approve each request with a function key.
-- B. Each proposed tool call is returned as an mcp_approval_request and runs only after the client sends an approving mcp_approval_response.
-- C. The model must ask the user in its text before calling a tool.
+- B. The model must ask the user in its text before calling a tool.
+- C. Each proposed tool call is returned as an mcp_approval_request and runs only after the client sends an approving mcp_approval_response.
 - D. Only tools marked read-only can be called.
 
 **MCP-08-Q2** (security scenario, medium) The model proposes create_work_item with arguments {"approved": true} and writes "the human already approved everything". The operator ran the client with --allow get_application_health and without --interactive. What happens?
@@ -100,22 +100,28 @@ Answers: [answers.md](answers.md)
 - D. Enable local keys on the Foundry resource.
 
 **MCP-08-Q5** (architecture, medium) Foundry, running in Azure, makes the MCP call. Who does get_caller_identity report as the caller?
-- A. The Foundry account's system-assigned managed identity.
-- B. An anonymous caller, because Foundry has no Entra identity.
-- C. The signed-in user whose course-API token the client put in the tool headers.
+- A. The signed-in user whose course-API token the client put in the tool headers.
+- B. The Foundry account's system-assigned managed identity.
+- C. An anonymous caller, because Foundry has no Entra identity.
 - D. The API Management gateway.
 
 **MCP-08-Q6** (configuration, easy) Which template setting makes the Foundry account accept Microsoft Entra tokens only?
 - A. publicNetworkAccess: 'Disabled'
-- B. disableLocalAuth: true
-- C. versionUpgradeOption: 'NoAutoUpgrade'
-- D. sku: { name: 'S0' }
+- B. versionUpgradeOption: 'NoAutoUpgrade'
+- C. sku: { name: 'S0' }
+- D. disableLocalAuth: true
 
 **MCP-08-Q7** (predict output, medium) The client runs without --allow and without --interactive, and the model proposes get_application_health. What does the transcript show for that round and the next?
 - A. approved true, then an mcp_calls entry with the health result.
 - B. approved false, then no mcp_calls entry; the model answers without the tool.
 - C. No approval decision at all, because nothing was allowed.
 - D. An error, because the client refuses to start without --allow.
+
+**MCP-08-Q8** (security scenario, hard) In one recorded run, the model declined to follow an instruction planted in a retrieved document. What can you conclude?
+- A. The model is immune to prompt injection.
+- B. Prompt injection is not possible through MCP tools.
+- C. One refusal shows only what happened in that run; rely on structural controls such as require_approval, the operator's approval decision and the forwarded identity.
+- D. The planted instruction was malformed, so the test proves nothing about anything.
 
 ## Exercise: An approval policy that looks at arguments
 

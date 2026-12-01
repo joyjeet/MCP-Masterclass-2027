@@ -1,6 +1,6 @@
 # Chapter 7: answers
 
-**MCP-07-Q1** — B. It proves only that the caller holds a shared secret; it names no user or application and carries no roles.
+**MCP-07-Q1** — A. It proves only that the caller holds a shared secret; it names no user or application and carries no roles.
 
 A key is possession of a shared value. Anyone with a copy looks identical to the server, so it cannot support per-user authorization or a meaningful audit trail. An Entra token names the caller, the client application and the audience.
 
@@ -20,10 +20,14 @@ identity.py first checks WEBSITE_AUTH_ENABLED, which App Service sets only when 
 
 Roles are claims inside a token, fixed when it was issued. The course hit exactly this: requesting a token for a different scope string (api://<app id>/.default) returned a new token containing the role.
 
-**MCP-07-Q6** — C. In the Microsoft Entra tenant, outside any resource group.
+**MCP-07-Q6** — D. In the Microsoft Entra tenant, outside any resource group.
 
 Entra ID is a tenant service. Deleting the resource group leaves app registrations in place, which is why cleanup deletes your own app by its object id as a separate step.
 
-**MCP-07-Q7** — B. The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.
+**MCP-07-Q7** — A. The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.
 
 Audience validation is per API. The spoofing matrix recorded exactly this case (a valid ARM token for the same user) as 401. Request --scope api://<app id>/user_impersonation instead.
+
+**MCP-07-Q8** — A. The header is trustworthy only because App Service Authentication replaces it after validating a token; without the platform anyone can send it, so the code must fail closed.
+
+The recorded spoofing run showed the platform overwriting a forged header with the validated principal. Outside that platform the header is just text a caller chose. Fail-closed code reads it only when WEBSITE_AUTH_ENABLED is True and refuses otherwise.

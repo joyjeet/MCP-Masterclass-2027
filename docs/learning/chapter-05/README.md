@@ -70,13 +70,13 @@ Answers: [answers.md](answers.md)
 
 **MCP-05-Q1** (mcq, easy) Why does Program.cs set LogToStandardErrorThreshold to LogLevel.Trace for the console logger?
 - A. To make logs appear in colour.
-- B. Because stdout carries MCP protocol messages on stdio, so every log line must go to stderr.
-- C. Because Trace is the fastest log level.
+- B. Because Trace is the fastest log level.
+- C. Because stdout carries MCP protocol messages on stdio, so console log lines must stay off stdout.
 - D. To hide logs from the developer.
 
 **MCP-05-Q2** (predict output, medium) get_work_item publishes the pattern ^WI-[0-9]{4,8}$. With C# SDK 2.4.0, what happens when Inspector calls it with id=wi-1001?
-- A. The SDK rejects the call before the method runs.
-- B. The server code rejects it with the contract error INVALID_ARGUMENT, returned as JSON text with isError true.
+- A. The server code rejects it with the contract error INVALID_ARGUMENT, returned as JSON text with isError true.
+- B. The SDK rejects the call before the method runs.
 - C. The work item WI-1001 is returned, because matching is case-insensitive.
 - D. The server crashes.
 
@@ -89,13 +89,13 @@ Answers: [answers.md](answers.md)
 **MCP-05-Q4** (predict output, hard) A client created WI-1004 but lost the response. It retries create_work_item with the same draft, approval and idempotency key. What does it receive?
 - A. APPROVAL_INVALID, because the approval was already used.
 - B. A second work item, WI-1005.
-- C. The original WI-1004 with created false and the same audit_id.
-- D. IDEMPOTENCY_CONFLICT.
+- C. IDEMPOTENCY_CONFLICT.
+- D. The original WI-1004 with created false and the same audit_id.
 
 **MCP-05-Q5** (identify error, medium) An error result is built as isError true with structuredContent {"error": {...}} plus a text block. MCP Inspector rejects it. What is wrong?
 - A. Error results must not have any content.
-- B. Inspector validates structuredContent against the success output schema even when isError is true; errors should be one JSON text block without structuredContent.
-- C. The error code must be numeric.
+- B. The error code must be numeric.
+- C. Inspector validates structuredContent against the success output schema even when isError is true; errors should be one JSON text block without structuredContent.
 - D. isError must be a string.
 
 **MCP-05-Q6** (configuration, easy) dotnet test fails with: Testing with VSTest target is no longer supported. Which change fixes it in this repository?
@@ -105,10 +105,16 @@ Answers: [answers.md](answers.md)
 - D. Run the tests with --no-restore.
 
 **MCP-05-Q7** (architecture, medium) On a local stdio server, where does CallerIdentity get the actor and scopes?
-- A. From the arguments the model passes to each tool.
-- B. From environment variables set by whoever starts the server process (DEVOPS_MCP_ACTOR, DEVOPS_MCP_SCOPES).
+- A. From environment variables set by whoever starts the server process (DEVOPS_MCP_ACTOR, DEVOPS_MCP_SCOPES).
+- B. From the arguments the model passes to each tool.
 - C. From the MCP client's name in the initialize request.
 - D. From the approval record.
+
+**MCP-05-Q8** (architecture, hard) The Python and C# servers publish the same pattern for an identifier in their input schemas. In the recorded runs the Python SDK validated arguments against the input schema before the function ran, but C# SDK 2.4.0 did not enforce pattern. What should the C# server do?
+- A. Nothing: clients validate against the published schema.
+- B. Validate the input in server code and return the shared error shape: isError true with one JSON text block and no structuredContent.
+- C. Remove the pattern from the schema so both servers behave the same.
+- D. Return the error as structuredContent so clients can parse it.
 
 ## Exercise: Contract-test the C# server from Python
 

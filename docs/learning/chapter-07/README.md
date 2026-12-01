@@ -85,8 +85,8 @@ The PDF has the full steps, code, expected results and verification.
 Answers: [answers.md](answers.md)
 
 **MCP-07-Q1** (mcq, easy) Why does the Chapter 6 function key not count as an identity?
-- A. It is too short to be secure.
-- B. It proves only that the caller holds a shared secret; it names no user or application and carries no roles.
+- A. It proves only that the caller holds a shared secret; it names no user or application and carries no roles.
+- B. It is too short to be secure.
 - C. Azure Functions keys expire every hour.
 - D. MCP clients cannot send custom headers.
 
@@ -115,14 +115,20 @@ Answers: [answers.md](answers.md)
 **MCP-07-Q6** (architecture, easy) Where do the API app registration and its service principal live?
 - A. In the course resource group, next to the Function App.
 - B. Inside the Function App's configuration.
-- C. In the Microsoft Entra tenant, outside any resource group.
-- D. In the storage account created in Chapter 6.
+- C. In the storage account created in Chapter 6.
+- D. In the Microsoft Entra tenant, outside any resource group.
 
 **MCP-07-Q7** (identify error, easy) A learner gets 401 with this token request: az account get-access-token --resource https://management.azure.com. What is wrong?
-- A. The token was issued to the wrong user.
-- B. The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.
+- A. The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.
+- B. The token was issued to the wrong user.
 - C. Tokens must be passed in an x-functions-key header.
 - D. The function key must be sent as well.
+
+**MCP-07-Q8** (security scenario, hard) Testing locally, a developer sends an X-MS-CLIENT-PRINCIPAL header by hand and the identity tool returns UNAUTHENTICATED. They propose trusting the header whenever WEBSITE_AUTH_ENABLED is missing, 'for local development'. Why does the course reject this?
+- A. The header is trustworthy only because App Service Authentication replaces it after validating a token; without the platform anyone can send it, so the code must fail closed.
+- B. Local development never needs identity.
+- C. The header is signed, so trusting it is safe anywhere.
+- D. WEBSITE_AUTH_ENABLED is set automatically on every computer.
 
 ## Exercise: Authorize by role from the validated principal
 

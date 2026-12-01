@@ -68,16 +68,16 @@ The PDF has the full steps, code, expected results and verification.
 Answers: [answers.md](answers.md)
 
 **MCP-06-Q1** (mcq, easy) Which credential does MCP Inspector need to call the chapter's /runtime/webhooks/mcp endpoint, and in which header?
-- A. The storage account key, in Authorization.
-- B. The mcp_extension system key, in x-functions-key.
+- A. The mcp_extension system key, in x-functions-key.
+- B. The storage account key, in Authorization.
 - C. The default host key, in x-api-key.
 - D. No credential; the endpoint is public.
 
 **MCP-06-Q2** (predict output, easy) You POST a tools/list request to https://<app>.azurewebsites.net/runtime/webhooks/mcp with no x-functions-key header. What status code comes back?
 - A. 200 with the tool list.
-- B. 401
-- C. 404
-- D. 500
+- B. 404
+- C. 500
+- D. 401
 
 **MCP-06-Q3** (true false, easy) A request that carries a valid mcp_extension key tells the server which user is calling.
 - A. True
@@ -91,21 +91,27 @@ Answers: [answers.md](answers.md)
 
 **MCP-06-Q5** (configuration, medium) A remote tool returns text like meta=None content=[TextContent(...)] and no structuredContent. Which change restores the contract?
 - A. Remove the return type annotation.
-- B. Set use_result_schema=True on @app.mcp_tool.
-- C. Switch to the non-Preview extension bundle.
+- B. Switch to the non-Preview extension bundle.
+- C. Set use_result_schema=True on @app.mcp_tool.
 - D. Return a plain string.
 
 **MCP-06-Q6** (security scenario, easy) You set a budget alert on your lab resource group and then leave the deployment running for a week. What does the alert do?
 - A. Stops all resources when the budget is reached.
-- B. Deletes the resource group automatically.
-- C. Sends a notification when the threshold is reached; spending continues until you delete the resources.
+- B. Sends a notification when the threshold is reached; spending continues until you delete the resources.
+- C. Deletes the resource group automatically.
 - D. Caps the bill at the budget amount.
 
 **MCP-06-Q7** (architecture, medium) Why does the course use its own main.bicep with targetScope = 'resourceGroup' instead of the official sample's infra/ folder?
 - A. Bicep cannot deploy Flex Consumption at subscription scope.
-- B. The course template creates nothing outside the dedicated resource group: no resource group, no subscription-level object and no Microsoft Entra object.
-- C. Resource-group scope is cheaper.
+- B. Resource-group scope is cheaper.
+- C. The course template creates nothing outside the dedicated resource group: no resource group, no subscription-level object and no Microsoft Entra object.
 - D. The sample does not use Bicep.
+
+**MCP-06-Q8** (security scenario, hard) The mcp_extension system key for your Function App appears in a public CI log. Calls with that key from an unknown address succeed. Which statement is correct?
+- A. The calls must be from you, because only the owner can hold a system key.
+- B. The calls are harmless because system keys are read-only.
+- C. Deleting the CI log revokes the key.
+- D. The key proves only possession, not who the caller is: rotate it (then read the new value again) and add Microsoft Entra ID authentication for identity, as in Chapter 7.
 
 ## Exercise: Prove the Azure Functions host did not change the contract
 

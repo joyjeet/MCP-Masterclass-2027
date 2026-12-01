@@ -57,16 +57,16 @@ The PDF has the full steps, code, expected results and verification.
 Answers: [answers.md](answers.md)
 
 **MCP-02-Q1** (predict output, medium) Through the Inspector CLI you call get-sum with --tool-arg a=two b=3. What happens?
-- A. get-sum runs and returns NaN.
-- B. A result with isError true: the argument fails input validation and the tool never runs; the CLI exits 5.
+- A. A result with isError true: the argument fails input validation and the tool never runs; the CLI exits 5.
+- B. get-sum runs and returns NaN.
 - C. A JSON-RPC protocol error -32601 Method not found.
 - D. Inspector crashes before contacting the server.
 
 **MCP-02-Q2** (architecture, easy) Which statement correctly compares the stdio and Streamable HTTP transports?
-- A. With stdio the host launches the server as a child process; with Streamable HTTP the server runs independently and clients connect by URL.
-- B. stdio sends binary frames; Streamable HTTP sends JSON-RPC.
-- C. Streamable HTTP servers inherit the identity of the OS user who started the host.
-- D. stdio is only for remote servers.
+- A. stdio sends binary frames; Streamable HTTP sends JSON-RPC.
+- B. Streamable HTTP servers inherit the identity of the OS user who started the host.
+- C. stdio is only for remote servers.
+- D. With stdio the host launches the server as a child process; with Streamable HTTP the server runs independently and clients connect by URL.
 
 **MCP-02-Q3** (predict output, medium) You pin Inspector to the modern era (--protocol-era modern) against the Microsoft Learn MCP server. What did the recorded run show?
 - A. It negotiated 2026-07-28 and listed three tools.
@@ -89,6 +89,12 @@ Answers: [answers.md](answers.md)
 - B. Delete package-lock.json and run npm install.
 - C. Put the course's Node 24.22.3 first in PATH: export PATH="$PWD/.tools/node24/bin:$PATH".
 - D. Run npm ci with sudo.
+
+**MCP-02-Q7** (identify error, hard) An invalid-argument call made with the Inspector CLI gives a different result from the chapter's table, but sending the same raw JSON with raw_stdio.py reproduces the table. Why?
+- A. The server's validation is random.
+- B. The Inspector CLI talks to the server over HTTP, which changes the error codes.
+- C. raw_stdio.py bypasses the server and fakes the response.
+- D. The Inspector CLI converts --tool-arg values using the tool's schema before sending, so the server never received the original value.
 
 ## Exercise: Compare protocol eras with your own client
 

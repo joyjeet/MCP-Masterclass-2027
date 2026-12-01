@@ -92,21 +92,21 @@ Answers: [answers.md](answers.md)
 
 **MCP-10-Q1** (mcq, easy) Which batch can Azure Table Storage commit as one entity group transaction?
 - A. Five operations on rows in two partitions of the same table.
-- B. Five operations on rows with the same PartitionKey, under 100 operations and 4 MiB, each entity once.
-- C. One operation on each of two tables in the same storage account.
-- D. 150 inserts with the same PartitionKey.
+- B. One operation on each of two tables in the same storage account.
+- C. 150 inserts with the same PartitionKey.
+- D. Five operations on rows with the same PartitionKey, under 100 operations and 4 MiB, each entity once.
 
 **MCP-10-Q2** (predict output, medium) A transaction contains a replace with an ETag that is no longer current and a create of a new side row. What happens?
-- A. The create is applied; the replace fails with 412.
-- B. Both are applied, because ETags are advisory.
-- C. The service answers 412 and neither operation is applied.
+- A. The service answers 412 and neither operation is applied.
+- B. The create is applied; the replace fails with 412.
+- C. Both are applied, because ETags are advisory.
 - D. The replace overwrites the newer value and the create is applied.
 
 **MCP-10-Q3** (security scenario, hard) Caller B reuses an idempotency key that caller A already used, with the same payload. What does create_work_item return to B?
 - A. A's work item with created false.
-- B. IDEMPOTENCY_CONFLICT, revealing nothing about A's request.
-- C. A new work item, because the actor is different.
-- D. A 412, because the key row has a newer ETag.
+- B. A new work item, because the actor is different.
+- C. A 412, because the key row has a newer ETag.
+- D. IDEMPOTENCY_CONFLICT, revealing nothing about A's request.
 
 **MCP-10-Q4** (true false, medium) The live capstone run on 2026-11-30 demonstrated that the backend refuses self-approval.
 - A. True
@@ -119,9 +119,9 @@ Answers: [answers.md](answers.md)
 - D. To avoid Table Storage transaction limits.
 
 **MCP-10-Q6** (mcq, easy) What does an Azure budget alert on your lab resource group do when actual cost crosses its threshold?
-- A. Stops all resources in the group.
-- B. Deletes the group.
-- C. Sends a notification; spending continues until you act.
+- A. Sends a notification; spending continues until you act.
+- B. Stops all resources in the group.
+- C. Deletes the group.
 - D. Moves the resources to a free tier.
 
 **MCP-10-Q7** (identify error, easy) A learner's close operation batches a replace on PartitionKey contoso-orders and a create on PartitionKey audit-log, and receives ValueError before any request is sent. What is the problem?
@@ -132,9 +132,21 @@ Answers: [answers.md](answers.md)
 
 **MCP-10-Q8** (configuration, medium) Which cleanup approach matches the course's rules?
 - A. Delete every resource group whose name contains mcp.
-- B. Delete only your dedicated group by exact name after checking its course tags, purge the soft-deleted resources you name, and delete your app registrations by the object ids you recorded.
-- C. Delete the app registrations first by display name search.
+- B. Delete the app registrations first by display name search.
+- C. Delete only your dedicated group by exact name after checking its course tags, purge the soft-deleted resources you name, and delete your app registrations by the object ids you recorded.
 - D. Leave the group and rely on the budget alert.
+
+**MCP-10-Q9** (identify error, hard) Two approvers act on the same draft. One transaction fails with 412 UpdateConditionNotSatisfied, and the code retries the same transaction with the same ETag in a loop. What should it do instead?
+- A. Retry with the same ETag until it succeeds.
+- B. Re-read the entity, decide again on the fresh state with the new ETag, and cap the attempts (the store re-reads at most 3 times).
+- C. Drop If-Match so the write always succeeds.
+- D. Split the transaction across two partitions.
+
+**MCP-10-Q10** (architecture, hard) After a worker crash, a downstream consumer receives the same work-item-created event twice. Is the store broken?
+- A. Yes: the entity group transaction failed to commit.
+- B. Yes: Table Storage duplicated the row.
+- C. No: but the producer should delete the outbox to prevent it.
+- D. No: the outbox delivers at least once, so consumers must deduplicate by event id.
 
 ## Exercise: Close a work item with the same safety rules
 
