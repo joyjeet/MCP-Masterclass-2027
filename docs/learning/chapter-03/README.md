@@ -82,7 +82,7 @@ Answers: [answers.md](answers.md)
 - C. A string property that must contain a number.
 - D. A required enum of the values 5 and 1440.
 
-**MCP-03-Q5** (true false, easy) Setting readOnlyHint=True in a tool's annotations prevents the tool's code from modifying any data.
+**MCP-03-Q5** (true false, easy) readOnlyHint=True in a tool's annotations is a hint for the host; it does not stop the tool's code from modifying data.
 - A. True
 - B. False
 

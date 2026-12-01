@@ -8,7 +8,8 @@
   `uv run pytest -q tests ../../solutions/06`.
 - `docs/learning`: every chapter guide starts with a Quick start page (outcomes, starter tag, recorded commands,
   deliverable, an effort estimate); 13 advanced scenario questions added (82 in total); answer positions rebalanced
-  (A 19, B 21, C 17, D 17 — previously almost always B or C); observed behaviour separated from protocol requirements
+  (choice questions A 19, B 22, C 16, D 17 — previously almost always B or C; true/false 4 true, 4 false — previously all
+  false). The first commit of this entry gave slightly different counts; these are the counts in `question_bank.json`; observed behaviour separated from protocol requirements
   in four explanations.
 
 ## 2026-11-30 — corrections after `ep10-end` (on `main`; tags not moved)

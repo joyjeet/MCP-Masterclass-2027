@@ -20,7 +20,7 @@ The Literal becomes an enum in the input schema, and the SDK validates every cal
 The SDK turns type hints and Field constraints into JSON Schema: an integer with minimum and maximum. Hosts show this to the model, and the SDK validates calls against it.
 
 
-**MCP-03-Q5** — False
+**MCP-03-Q5** — True
 
 Annotations are hints that help hosts decide how to present and approve a tool. They do not restrict what the code does; safety comes from what the code is written to do and from access controls.
 

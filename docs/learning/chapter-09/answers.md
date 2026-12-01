@@ -4,7 +4,7 @@
 
 Generated servers expose tools only. The recorded capabilities were tools true, resources false, prompts false, with get-health and get-errors mapped from two operations.
 
-**MCP-09-Q2** — False
+**MCP-09-Q2** — True
 
 It answered initialize itself with serverInfo Azure API Management and an empty tool list, and Application Insights showed no backend call. The verified path is the HTTP proxy devops-mcp-http with the same policy.
 

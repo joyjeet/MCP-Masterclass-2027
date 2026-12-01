@@ -1,6 +1,6 @@
 {
  "course": "MCP_MASTERCLASS_2027",
- "generated_from_commit": "e4b8bee7b736eeecc980c0c996373eab31e6a698",
+ "generated_from_commit": "1a58b860feba46c2174e532430eefb574b39540c",
  "questions": [
   {
    "id": "MCP-01-Q1",
@@ -307,13 +307,13 @@
    "objective": "Explain protocol negotiation and interpret why one server negotiates 2026-07-28 while another negotiates 2025-06-18.",
    "objective_index": 5,
    "type": "true_false",
-   "question": "An MCP server exposes the same set of tools no matter which protocol revision is negotiated.",
+   "question": "The set of tools a server lists can differ depending on which protocol revision is negotiated.",
    "options": [
     "True",
     "False"
    ],
-   "answer": false,
-   "answer_text": "False",
+   "answer": true,
+   "answer_text": "True",
    "explanation": "The recorded reference server offered 23 tools when 2026-07-28 was negotiated and 16 with the 2025-11-25 legacy handshake. The list can also depend on client capabilities (roots: 16 versus 17 tools).\n",
    "misconceptions": [
     "Tool lists are static: they can depend on the era and on what the client declares."
@@ -521,13 +521,13 @@
    "objective": "Separate business logic (devops_core) from the protocol adapter, validating input in both layers and output against the shared contract.",
    "objective_index": 4,
    "type": "true_false",
-   "question": "Setting readOnlyHint=True in a tool's annotations prevents the tool's code from modifying any data.",
+   "question": "readOnlyHint=True in a tool's annotations is a hint for the host; it does not stop the tool's code from modifying data.",
    "options": [
     "True",
     "False"
    ],
-   "answer": false,
-   "answer_text": "False",
+   "answer": true,
+   "answer_text": "True",
    "explanation": "Annotations are hints that help hosts decide how to present and approve a tool. They do not restrict what the code does; safety comes from what the code is written to do and from access controls.\n",
    "misconceptions": [
     "Annotations are enforced by the SDK: they are metadata only."
@@ -1088,13 +1088,13 @@
    "objective": "Explain what the system key proves and does not prove, and control cost by bounding scale, watching Cost Management and deleting your own resource group.",
    "objective_index": 4,
    "type": "true_false",
-   "question": "A request that carries a valid mcp_extension key tells the server which user is calling.",
+   "question": "A valid mcp_extension key shows that the caller holds the key, but not which user is calling.",
    "options": [
     "True",
     "False"
    ],
-   "answer": false,
-   "answer_text": "False",
+   "answer": true,
+   "answer_text": "True",
    "explanation": "The key proves possession only. Everyone who holds it looks the same, there is no per-user audit trail or authorization, and a leaked key works for anyone. Chapter 7 derives the caller from a validated Microsoft Entra token.\n",
    "misconceptions": [
     "Authentication by shared secret is the same as identity."
@@ -1708,13 +1708,13 @@
    "objective": "Distinguish API Management's REST-to-MCP generated servers (tools only) from governing an existing MCP server, and state which governing path the course run verified.",
    "objective_index": 1,
    "type": "true_false",
-   "question": "In the course's tested configuration, the native MCP passthrough devops-mcp forwarded tool calls to the Function App.",
+   "question": "In the course's tested configuration, the native MCP passthrough devops-mcp did not forward tool calls to the Function App.",
    "options": [
     "True",
     "False"
    ],
-   "answer": false,
-   "answer_text": "False",
+   "answer": true,
+   "answer_text": "True",
    "explanation": "It answered initialize itself with serverInfo Azure API Management and an empty tool list, and Application Insights showed no backend call. The verified path is the HTTP proxy devops-mcp-http with the same policy.",
    "misconceptions": [
     "ARM accepting a resource does not show that the gateway forwards traffic for it."

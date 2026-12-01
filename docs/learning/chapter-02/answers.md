@@ -15,7 +15,7 @@ Both transports carry the same JSON-RPC messages. stdio uses the child process's
 In pin mode there is no fallback. The Learn server did not offer 2026-07-28, so Inspector failed loudly with exit status 1. Auto mode negotiates 2025-06-18 with this server.
 
 
-**MCP-02-Q4** — False
+**MCP-02-Q4** — True
 
 The recorded reference server offered 23 tools when 2026-07-28 was negotiated and 16 with the 2025-11-25 legacy handshake. The list can also depend on client capabilities (roots: 16 versus 17 tools).
 

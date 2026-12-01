@@ -79,7 +79,7 @@ Answers: [answers.md](answers.md)
 - C. 500
 - D. 401
 
-**MCP-06-Q3** (true false, easy) A request that carries a valid mcp_extension key tells the server which user is calling.
+**MCP-06-Q3** (true false, easy) A valid mcp_extension key shows that the caller holds the key, but not which user is calling.
 - A. True
 - B. False
 

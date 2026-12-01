@@ -94,7 +94,7 @@ Answers: [answers.md](answers.md)
 - C. Resources only, one per GET operation.
 - D. Whatever the backend MCP server exposes.
 
-**MCP-09-Q2** (true false, easy) In the course's tested configuration, the native MCP passthrough devops-mcp forwarded tool calls to the Function App.
+**MCP-09-Q2** (true false, easy) In the course's tested configuration, the native MCP passthrough devops-mcp did not forward tool calls to the Function App.
 - A. True
 - B. False
 

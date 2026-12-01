@@ -74,7 +74,7 @@ Answers: [answers.md](answers.md)
 - C. It stopped with an error: the server did not offer pinned protocol version 2026-07-28 via server/discover; exit 1.
 - D. It listed 23 tools.
 
-**MCP-02-Q4** (true false, medium) An MCP server exposes the same set of tools no matter which protocol revision is negotiated.
+**MCP-02-Q4** (true false, medium) The set of tools a server lists can differ depending on which protocol revision is negotiated.
 - A. True
 - B. False
 

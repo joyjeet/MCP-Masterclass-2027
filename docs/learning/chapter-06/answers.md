@@ -10,7 +10,7 @@
 The host rejects the request before any tool code runs. The course recorded 401 for no key and 401 for a made-up key.
 
 
-**MCP-06-Q3** — False
+**MCP-06-Q3** — True
 
 The key proves possession only. Everyone who holds it looks the same, there is no per-user audit trail or authorization, and a leaked key works for anyone. Chapter 7 derives the caller from a validated Microsoft Entra token.
 
