@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-01 — exercise check fix and study-guide update (on `main`; tags not moved)
+- Solution 06: `test_functions_exercise.py` now puts `src/table-store` on its import path itself. The documented check
+  `cd src/azure-functions && uv run pytest -q ../../solutions/06` failed on its own with
+  `ModuleNotFoundError: No module named 'workitem_store'`; it passed in CI only because CI runs it together with
+  `tests`. Found by running every exercise check separately. The tag `ep06-end` keeps the old file: run it there as
+  `uv run pytest -q tests ../../solutions/06`.
+- `docs/learning`: every chapter guide starts with a Quick start page (outcomes, starter tag, recorded commands,
+  deliverable, an effort estimate); 13 advanced scenario questions added (82 in total); answer positions rebalanced
+  (A 19, B 21, C 17, D 17 — previously almost always B or C); observed behaviour separated from protocol requirements
+  in four explanations.
+
 ## 2026-11-30 — corrections after `ep10-end` (on `main`; tags not moved)
 - Episode 9 README: the governed-proxy capture lists 7 tools and **calls 3** read-only tools; the README at `ep10-end`
   said all 7 were called. Corrected.

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(REPO / "src" / "azure-functions"), str(REPO / "src" / "python-server")]
+sys.path[:0] = [str(REPO / "src" / "azure-functions"), str(REPO / "src" / "python-server"), str(REPO / "src" / "table-store")]
 
 import function_app as fa  # noqa: E402
 from devops_core import contracts, diagnostics, docs  # noqa: E402
