@@ -47,6 +47,14 @@ def main() -> int:
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+    # CAPTURE_REQUIRE_CLEAN=1 (recapture runs, review finding F-07): refuse BEFORE running anything if source files are
+    # uncommitted, and never overwrite an existing capture (earlier evidence stays as it was recorded).
+    if os.environ.get("CAPTURE_REQUIRE_CLEAN") == "1":
+        dirty = [ln for ln in git("status", "--porcelain").splitlines() if ln.strip() and "/evidence/" not in ln]
+        if dirty:
+            raise SystemExit("CAPTURE_REQUIRE_CLEAN: uncommitted source files, commit first: " + ", ".join(dirty))
+        if (episode_dir(a.episode) / "evidence" / "captures" / f"{a.id}.json").exists():
+            raise SystemExit(f"CAPTURE_REQUIRE_CLEAN: capture {a.id} exists; use a new id (e.g. a run suffix)")
     t0, start = time.monotonic(), datetime.now(UTC)
     stdin = Path(a.stdin).read_text(encoding="utf-8") if a.stdin else None
     p = subprocess.run(cmd, cwd=a.cwd, capture_output=True, text=True, timeout=a.timeout, input=stdin,
