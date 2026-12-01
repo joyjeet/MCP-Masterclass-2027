@@ -35,6 +35,12 @@ interoperability with contract tests · enforce security boundaries (allow-lists
 containment) · human approval + idempotency for the only write · then (Part 2) Azure Functions, Microsoft Entra ID,
 Microsoft Foundry agents, Azure API Management and API Center.
 
+## Free study guides and workbooks
+Every chapter has a printable, searchable study guide (objectives, concepts, the lab with tested commands, code with
+file and line references, troubleshooting, knowledge checks with separate answers, an exercise and a checklist), plus
+two part workbooks, a complete handbook, a command cheat sheet, an architecture guide, an Azure setup and cleanup guide
+and a capstone guide. Start here: **[docs/learning](docs/learning/README.md)**.
+
 ## Quick start (Part 1, local)
 Prerequisites: Git, Python 3.13 + [uv](https://docs.astral.sh/uv/), .NET SDK 10.0.107+, Node.js 24 LTS (or run
 `scripts/setup/install_node24.sh`). No account or key is needed.
@@ -73,7 +79,8 @@ Thirteen diagrams with numbered flows, security boundaries and limitations: **[d
 | `exercises/`, `solutions/` | exercises and separately tested solutions |
 | `scripts/` | setup, Inspector pin, smoke tests, evidence capture |
 | `docs/` | getting started, architecture, security, Azure setup and cleanup, troubleshooting |
-| `workbook/` | printable course workbook |
+| `docs/learning/` | study guides, workbooks, cheat sheet, knowledge checks (PDF + Markdown) |
+| `workbook/` | earlier printable course workbook (Markdown) |
 
 ## Security
 Read [SECURITY.md](SECURITY.md) and [docs/security](docs/security/). In short: read-only by default; the only write

@@ -1,0 +1,1863 @@
+{
+ "course": "MCP_MASTERCLASS_2027",
+ "generated_from_commit": "f36651701547243555e3f4143d1b38e6cc1cee84",
+ "questions": [
+  {
+   "id": "MCP-01-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Distinguish the model, the host, the MCP client and the MCP server, and state which one sends a tool call.",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "In an MCP setup, which component sends the tools/call request to the MCP server?",
+   "options": [
+    "The language model, over its own network connection.",
+    "The MCP client inside the host application.",
+    "The MCP server itself, after reading the user's question.",
+    "The user, by typing JSON-RPC into the chat."
+   ],
+   "answer": "B",
+   "answer_text": "B. The MCP client inside the host application.",
+   "explanation": "The model only proposes a tool name and arguments. The host's MCP client turns that proposal into a tools/call request and sends it to the server. MCP does not include a model, and the model never talks to the server directly.\n",
+   "misconceptions": [
+    "The model calls tools by itself: it can only propose a call; the host decides and sends it."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+   "related_code": "src/python-client/mcp_course_client/learn_probe.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-01-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Name the three MCP server primitives (tools, resources, prompts) and identify the one this lab uses.",
+   "objective_index": 2,
+   "type": "mcq",
+   "question": "Which MCP server primitive does this chapter's lab use?",
+   "options": [
+    "Resources",
+    "Prompts",
+    "Tools",
+    "All three equally"
+   ],
+   "answer": "C",
+   "answer_text": "C. Tools",
+   "explanation": "The lab discovers and calls tools only (microsoft_docs_search). Resources are data the application reads; prompts are templates the user picks. Both appear in Chapter 4.\n",
+   "misconceptions": [
+    "Searching documentation must be a resource: here it is an action with arguments, so it is a tool."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+   "related_code": "src/python-client/mcp_course_client/learn_probe.py",
+   "display_seconds": 10,
+   "in_video": false
+  },
+  {
+   "id": "MCP-01-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Read the negotiated protocol revision from a real connection and explain what happens when a revision is forced.",
+   "objective_index": 5,
+   "type": "predict_output",
+   "question": "In auto mode the Microsoft Learn MCP server negotiated 2025-06-18. You rerun the probe with --mode 2026-07-28. What does the recorded run show?\n",
+   "options": [
+    "It succeeds and silently negotiates 2025-06-18 anyway.",
+    "It succeeds with revision 2026-07-28 and the same three tools.",
+    "It fails with exit status 1: a ValidationError because the reply lacks fields the newer revision requires.",
+    "It hangs until a network timeout."
+   ],
+   "answer": "C",
+   "answer_text": "C. It fails with exit status 1: a ValidationError because the reply lacks fields the newer revision requires.",
+   "explanation": "With the revision pinned, the SDK validates the server's reply against the 2026-07-28 schema. Required fields (cacheScope, resultType, ttlMs) were missing, so the client stopped with exit status 1. Auto mode is the fix.\n",
+   "misconceptions": [
+    "A pinned client falls back automatically: only auto mode falls back."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+   "related_code": "episodes/01-getting-started/evidence/captures/learn-probe-modern-only.json",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-01-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Connect to the public Microsoft Learn MCP server from VS Code (GitHub Copilot) or from the Python SDK and run one tool call.",
+   "objective_index": 3,
+   "type": "configuration",
+   "question": "Which .vscode/mcp.json entry connects VS Code to the Microsoft Learn MCP server as configured in this course?",
+   "options": [
+    "\"microsoft-learn\": {\"type\": \"http\", \"url\": \"https://learn.microsoft.com/api/mcp\"}",
+    "\"microsoft-learn\": {\"type\": \"stdio\", \"url\": \"https://learn.microsoft.com/api/mcp\"}",
+    "\"microsoft-learn\": {\"type\": \"http\", \"url\": \"https://learn.microsoft.com\", \"apiKey\": \"YOUR_KEY\"}",
+    "\"microsoft-learn\": {\"command\": \"learn-mcp\", \"args\": [\"--remote\"]}"
+   ],
+   "answer": "A",
+   "answer_text": "A. \"microsoft-learn\": {\"type\": \"http\", \"url\": \"https://learn.microsoft.com/api/mcp\"}",
+   "explanation": "The server is remote, so the type is http (Streamable HTTP) and the address is the /api/mcp endpoint. The server needs no key; stdio is for servers the host starts as a local process.\n",
+   "misconceptions": [
+    "Every MCP server needs an API key: this public server needs none."
+   ],
+   "difficulty": "easy",
+   "source": "https://github.com/MicrosoftDocs/mcp",
+   "related_code": ".vscode/mcp.json",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-01-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Distinguish an answer grounded in retrieved documentation from an answer produced from the model's own training data.",
+   "objective_index": 4,
+   "type": "mcq",
+   "question": "Which observation best shows that Copilot's answer came from retrieved documentation rather than the model's training data?",
+   "options": [
+    "The answer sounds confident and detailed.",
+    "The answer is longer than usual.",
+    "A tool call is visible, and the answer cites a page that appears in that tool's result.",
+    "The answer mentions Microsoft Learn by name."
+   ],
+   "answer": "C",
+   "answer_text": "C. A tool call is visible, and the answer cites a page that appears in that tool's result.",
+   "explanation": "Only a visible tool call with a result that contains the cited page connects the answer to retrieved content. Confidence, length or naming a source can all come from training data.\n",
+   "misconceptions": [
+    "Mentioning a source proves retrieval: a model can name sources it never retrieved."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/en-us/training/support/mcp",
+   "related_code": "src/python-client/mcp_course_client/learn_probe.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-01-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Connect to the public Microsoft Learn MCP server from VS Code (GitHub Copilot) or from the Python SDK and run one tool call.",
+   "objective_index": 3,
+   "type": "security_scenario",
+   "question": "VS Code asks you to trust a new MCP server that a colleague added to the workspace. What should you check before accepting?",
+   "options": [
+    "Nothing: servers listed in the workspace are trusted automatically and safely.",
+    "That you recognise the server's publisher and its endpoint or command.",
+    "Only that the server name sounds official.",
+    "That the server responds quickly."
+   ],
+   "answer": "B",
+   "answer_text": "B. That you recognise the server's publisher and its endpoint or command.",
+   "explanation": "A trusted server can be offered your prompts' context and can run actions through its tools. Check who publishes it and exactly which URL or command will run. A familiar-sounding name is not evidence.\n",
+   "misconceptions": [
+    "Workspace files are always safe: a cloned repository can contain any configuration."
+   ],
+   "difficulty": "medium",
+   "source": "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
+   "related_code": ".vscode/mcp.json",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-01-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 1,
+   "episode": 1,
+   "objective": "Connect to the public Microsoft Learn MCP server from VS Code (GitHub Copilot) or from the Python SDK and run one tool call.",
+   "objective_index": 3,
+   "type": "identify_error",
+   "question": "You open https://learn.microsoft.com/api/mcp in a browser and get 405 Method Not Allowed. What is the most likely explanation?",
+   "options": [
+    "The Microsoft Learn MCP server is down.",
+    "You need an API key in the URL.",
+    "The endpoint serves MCP clients over Streamable HTTP POST, not browser page requests.",
+    "Your browser does not support JSON."
+   ],
+   "answer": "C",
+   "answer_text": "C. The endpoint serves MCP clients over Streamable HTTP POST, not browser page requests.",
+   "explanation": "MCP clients POST JSON-RPC messages to the endpoint. A browser sends a plain GET for a page. The recorded probe also shows the server answering GET with 405 while POST requests succeed.\n",
+   "misconceptions": [
+    "Any non-200 status means an outage: here the request type is simply unsupported."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/en-us/training/support/mcp",
+   "related_code": "episodes/01-getting-started/evidence/captures/learn-probe-auto.json",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-02-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Distinguish a tool execution error (a result with isError true) from a protocol error by making a valid call, an invalid call and a call to an unknown tool.",
+   "objective_index": 3,
+   "type": "predict_output",
+   "question": "Through the Inspector CLI you call get-sum with --tool-arg a=two b=3. What happens?",
+   "options": [
+    "get-sum runs and returns NaN.",
+    "A result with isError true: the argument fails input validation and the tool never runs; the CLI exits 5.",
+    "A JSON-RPC protocol error -32601 Method not found.",
+    "Inspector crashes before contacting the server."
+   ],
+   "answer": "B",
+   "answer_text": "B. A result with isError true: the argument fails input validation and the tool never runs; the CLI exits 5.",
+   "explanation": "Inspector coerced \"two\" to null using the schema; the server's input validation rejected it and returned a tool result flagged isError true (\"expected number, received null\"). The tool function did not run, and the CLI exited with status 5.\n",
+   "misconceptions": [
+    "Every failure is a protocol error: validation failures come back as tool results the model can read."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "related_code": "episodes/02-mcp-inspector/evidence/captures/call-get-sum-invalid-type.json",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-02-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Compare the stdio and Streamable HTTP transports and read a raw JSON-RPC exchange over stdio.",
+   "objective_index": 4,
+   "type": "architecture",
+   "question": "Which statement correctly compares the stdio and Streamable HTTP transports?",
+   "options": [
+    "With stdio the host launches the server as a child process; with Streamable HTTP the server runs independently and clients connect by URL.",
+    "stdio sends binary frames; Streamable HTTP sends JSON-RPC.",
+    "Streamable HTTP servers inherit the identity of the OS user who started the host.",
+    "stdio is only for remote servers."
+   ],
+   "answer": "A",
+   "answer_text": "A. With stdio the host launches the server as a child process; with Streamable HTTP the server runs independently and clients connect by URL.",
+   "explanation": "Both transports carry the same JSON-RPC messages. stdio uses the child process's stdin and stdout; Streamable HTTP uses HTTP POST to a URL, and authentication has to be added because the caller is no longer the local user.\n",
+   "misconceptions": [
+    "The transport changes the message format: only the delivery changes."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+   "related_code": "scripts/capture/raw_stdio.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-02-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Explain protocol negotiation and interpret why one server negotiates 2026-07-28 while another negotiates 2025-06-18.",
+   "objective_index": 5,
+   "type": "predict_output",
+   "question": "You pin Inspector to the modern era (--protocol-era modern) against the Microsoft Learn MCP server. What did the recorded run show?",
+   "options": [
+    "It negotiated 2026-07-28 and listed three tools.",
+    "It silently fell back to 2025-06-18.",
+    "It stopped with an error: the server did not offer pinned protocol version 2026-07-28 via server/discover; exit 1.",
+    "It listed 23 tools."
+   ],
+   "answer": "C",
+   "answer_text": "C. It stopped with an error: the server did not offer pinned protocol version 2026-07-28 via server/discover; exit 1.",
+   "explanation": "In pin mode there is no fallback. The Learn server did not offer 2026-07-28, so Inspector failed loudly with exit status 1. Auto mode negotiates 2025-06-18 with this server.\n",
+   "misconceptions": [
+    "Pinning a revision is always safer: it only works when the server offers that revision."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/protocol-eras",
+   "related_code": "episodes/02-mcp-inspector/evidence/captures/learn-era-modern.json",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-02-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Explain protocol negotiation and interpret why one server negotiates 2026-07-28 while another negotiates 2025-06-18.",
+   "objective_index": 5,
+   "type": "true_false",
+   "question": "An MCP server exposes the same set of tools no matter which protocol revision is negotiated.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "The recorded reference server offered 23 tools when 2026-07-28 was negotiated and 16 with the 2025-11-25 legacy handshake. The list can also depend on client capabilities (roots: 16 versus 17 tools).\n",
+   "misconceptions": [
+    "Tool lists are static: they can depend on the era and on what the client declares."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+   "related_code": "episodes/02-mcp-inspector/evidence/captures/negotiate-reference-stdio.json",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-02-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Use the Inspector CLI to discover a server's tools, resources and prompts, and read a tool's input and output schema.",
+   "objective_index": 2,
+   "type": "security_scenario",
+   "question": "The reference server includes a get-env tool that returns the server's environment variables. How should you start it for a demo?",
+   "options": [
+    "Normally from your usual shell; the tool is harmless on a laptop.",
+    "With a minimal environment (for example env -i with only PATH and HOME), and never call get-env on screen.",
+    "As administrator so it cannot read user variables.",
+    "Over Streamable HTTP, which hides environment variables."
+   ],
+   "answer": "B",
+   "answer_text": "B. With a minimal environment (for example env -i with only PATH and HOME), and never call get-env on screen.",
+   "explanation": "A stdio server inherits the environment it is started with; a tool that returns it would expose any tokens or keys in it. A minimal environment leaves nothing sensitive to return.\n",
+   "misconceptions": [
+    "Local servers cannot leak secrets: anything in their environment can end up in a tool result."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security",
+   "related_code": "scripts/setup/install_node24.sh",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-02-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 2,
+   "episode": 2,
+   "objective": "Install a supported Node.js (24.22.3) and the pinned MCP Inspector (2.17.0) without changing the system Node, and verify both versions.",
+   "objective_index": 1,
+   "type": "configuration",
+   "question": "npm ci prints 'npm WARN EBADENGINE' for @modelcontextprotocol/inspector. Which fix matches the course setup?",
+   "options": [
+    "Ignore it; any Node version is supported.",
+    "Delete package-lock.json and run npm install.",
+    "Put the course's Node 24.22.3 first in PATH: export PATH=\"$PWD/.tools/node24/bin:$PATH\".",
+    "Run npm ci with sudo."
+   ],
+   "answer": "C",
+   "answer_text": "C. Put the course's Node 24.22.3 first in PATH: export PATH=\"$PWD/.tools/node24/bin:$PATH\".",
+   "explanation": "Inspector 2.17.0 declares engines ^22.23.4 || ^24.22.1 || >=26.12.1. The warning means another Node (for example 25.x) is first in PATH. Deleting the lockfile would also lose the pinned versions.\n",
+   "misconceptions": [
+    "A warning is harmless: running on an unsupported engine makes results harder to reproduce."
+   ],
+   "difficulty": "easy",
+   "source": "https://nodejs.org/en/about/previous-releases",
+   "related_code": "scripts/inspector/package.json",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-03-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Explain why a stdio MCP server must keep diagnostic logs out of stdout, and configure stderr-only logging.",
+   "objective_index": 2,
+   "type": "mcq",
+   "question": "Why must an MCP server using stdio keep ordinary diagnostic logs out of stdout?",
+   "options": [
+    "To improve Python performance.",
+    "Because stdout carries MCP protocol messages.",
+    "Because stderr automatically encrypts logs.",
+    "Because Python cannot log to stdout."
+   ],
+   "answer": "B",
+   "answer_text": "B. Because stdout carries MCP protocol messages.",
+   "explanation": "On the stdio transport the client reads newline-delimited JSON-RPC messages from the server's stdout. The specification says the server must not write anything to stdout that is not a valid MCP message; logs belong on stderr, which clients may capture or ignore.\n",
+   "misconceptions": [
+    "stderr is only for errors: the specification allows informational and debug logs on stderr."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+   "related_code": "src/python-server/mcp_course_logging.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-03-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Verify the server with the Inspector CLI, the SDK client and pytest, and interpret a rejected argument.",
+   "objective_index": 5,
+   "type": "predict_output",
+   "question": "A client calls get_error_summary with service=billing-api. Service is Literal['orders-api', 'payments-api', 'inventory-api']. What happens?",
+   "options": [
+    "The function runs and devops_core raises INVALID_ARGUMENT.",
+    "The SDK rejects the argument before the function runs and returns a result with isError true.",
+    "The server crashes and the connection closes.",
+    "The server returns an empty top_errors list."
+   ],
+   "answer": "B",
+   "answer_text": "B. The SDK rejects the argument before the function runs and returns a result with isError true.",
+   "explanation": "The Literal becomes an enum in the input schema, and the SDK validates every call against it. The recorded run returned isError true with \"Input should be 'orders-api', 'payments-api' or 'inventory-api'\" and the server logged \"rejected arguments\"; the Inspector CLI exited 5. devops_core's own check is the second line of defence.\n",
+   "misconceptions": [
+    "Only your code validates: the SDK validates against the schema first."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-03-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Explain why a stdio MCP server must keep diagnostic logs out of stdout, and configure stderr-only logging.",
+   "objective_index": 2,
+   "type": "identify_error",
+   "question": "A learner adds print(\"server starting\") at the top of main() in a stdio MCP server. The Inspector CLI now reports a closed connection or the client raises a JSON decode error. What is wrong?\n",
+   "options": [
+    "print() is too slow for MCP.",
+    "The extra line is written to stdout, where the client expects only JSON-RPC messages.",
+    "Inspector does not support Python servers.",
+    "main() must be async."
+   ],
+   "answer": "B",
+   "answer_text": "B. The extra line is written to stdout, where the client expects only JSON-RPC messages.",
+   "explanation": "\"server starting\" is not a JSON-RPC message, so the client cannot parse the stream. Log to stderr instead.\n",
+   "misconceptions": [
+    "A single line before the handshake is harmless: the client reads stdout from the first byte."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-03-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Implement typed MCP tools with MCPServer so that type hints and Field constraints become the published input schema.",
+   "objective_index": 3,
+   "type": "mcq",
+   "question": "What does the parameter annotation Annotated[int, Field(ge=5, le=1440)] produce in the tool's published input schema?",
+   "options": [
+    "Nothing; Field() only affects documentation.",
+    "An integer property with minimum 5 and maximum 1440.",
+    "A string property that must contain a number.",
+    "A required enum of the values 5 and 1440."
+   ],
+   "answer": "B",
+   "answer_text": "B. An integer property with minimum 5 and maximum 1440.",
+   "explanation": "The SDK turns type hints and Field constraints into JSON Schema: an integer with minimum and maximum. Hosts show this to the model, and the SDK validates calls against it.\n",
+   "misconceptions": [
+    "Type hints are ignored at runtime: the SDK reads them to build and enforce the schema."
+   ],
+   "difficulty": "medium",
+   "source": "https://github.com/modelcontextprotocol/python-sdk",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-03-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Separate business logic (devops_core) from the protocol adapter, validating input in both layers and output against the shared contract.",
+   "objective_index": 4,
+   "type": "true_false",
+   "question": "Setting readOnlyHint=True in a tool's annotations prevents the tool's code from modifying any data.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "Annotations are hints that help hosts decide how to present and approve a tool. They do not restrict what the code does; safety comes from what the code is written to do and from access controls.\n",
+   "misconceptions": [
+    "Annotations are enforced by the SDK: they are metadata only."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 10,
+   "in_video": false
+  },
+  {
+   "id": "MCP-03-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 3,
+   "episode": 3,
+   "objective": "Create a Python MCP server project with pinned, locked dependencies and check it with uv sync --locked.",
+   "objective_index": 1,
+   "type": "configuration",
+   "question": "After you edit dependencies in pyproject.toml, CI's uv sync --locked fails. What is the correct fix?",
+   "options": [
+    "Remove --locked from the CI command.",
+    "Run uv lock (or uv sync) locally and commit the updated uv.lock.",
+    "Delete uv.lock from the repository.",
+    "Pin mcp with >= instead of ==."
+   ],
+   "answer": "B",
+   "answer_text": "B. Run uv lock (or uv sync) locally and commit the updated uv.lock.",
+   "explanation": "--locked fails on purpose when the lock no longer matches pyproject.toml. Updating and committing uv.lock keeps every learner and CI run on the same package versions.\n",
+   "misconceptions": [
+    "--locked is optional noise: it is what makes installs reproducible."
+   ],
+   "difficulty": "easy",
+   "source": "https://docs.astral.sh/uv/concepts/projects/sync/",
+   "related_code": "src/python-server/pyproject.toml",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-04-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Distinguish tools, resources and prompts by who decides to use each, and expose one of each from the Python DevOps server.",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "Which MCP primitive is normally picked by the user, often as a slash command?",
+   "options": [
+    "A tool",
+    "A resource",
+    "A prompt",
+    "A resource template"
+   ],
+   "answer": "C",
+   "answer_text": "C. A prompt",
+   "explanation": "Prompts are user-selected templates. Tools are chosen by the model (with host confirmation); resources are attached as context by the application or the user. In this chapter the user picks `investigate_incident`.\n",
+   "misconceptions": [
+    "Resources are called by the model like tools: they are attached as context; the model does not invoke them as actions.",
+    "Prompts are a security control: they are guidance text and can be ignored."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-04-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Enforce documentation boundaries in code (allow-list, identifier pattern, path containment, size cap) and verify them with tests and MCP Inspector.",
+   "objective_index": 2,
+   "type": "predict_output",
+   "question": "You run resources/read with the URI docs://project/../../etc/passwd against the chapter's server. What happens?",
+   "options": [
+    "The server returns the contents of /etc/passwd.",
+    "The SDK answers Unknown resource, because {doc_id} cannot contain a slash, so your code never runs.",
+    "validate_doc_id returns NOT_FOUND from the allow-list.",
+    "read_doc raises PAYLOAD_TOO_LARGE."
+   ],
+   "answer": "B",
+   "answer_text": "B. The SDK answers Unknown resource, because {doc_id} cannot contain a slash, so your code never runs.",
+   "explanation": "The URI does not match the template `docs://project/{doc_id}`, so the SDK rejects it with `Unknown resource: docs://project/../../etc/passwd` and Inspector exits 1. Your pattern and allow-list are still needed for identifiers that do match the template, such as `secret-salaries`.\n",
+   "misconceptions": [
+    "Template matching is enough validation: it only selects a function; values that match still need checking."
+   ],
+   "difficulty": "medium",
+   "source": "episodes/04-tools-resources-prompts/evidence/captures/resource-traversal-rejected.json",
+   "related_code": "src/python-server/devops_core/docs.py",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-04-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Enforce documentation boundaries in code (allow-list, identifier pattern, path containment, size cap) and verify them with tests and MCP Inspector.",
+   "objective_index": 2,
+   "type": "identify_error",
+   "question": "A teammate rewrites read_doc to build the path from doc_id, read the file, and only then check the allow-list. What is the main problem?",
+   "options": [
+    "Nothing; the allow-list check still rejects unapproved documents.",
+    "File access happens before validation, so a crafted identifier can read or probe files outside the approved set.",
+    "The regex becomes slower.",
+    "The SDK will stop advertising the resource template."
+   ],
+   "answer": "B",
+   "answer_text": "B. File access happens before validation, so a crafted identifier can read or probe files outside the approved set.",
+   "explanation": "The boundary must hold before any file access. Validating after the read means the server has already touched whatever path the input produced, and errors or timings can leak information. The chapter's code checks the pattern, then the allow-list, then path containment, then size.\n",
+   "misconceptions": [
+    "A later check is equivalent to an earlier one: by then the side effect (reading a file) has happened."
+   ],
+   "difficulty": "medium",
+   "source": "https://owasp.org/www-community/attacks/Path_Traversal",
+   "related_code": "src/python-server/devops_core/docs.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-04-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Explain why labelling retrieved text as untrusted does not stop prompt injection, and name the design controls that limit its effect.",
+   "objective_index": 4,
+   "type": "true_false",
+   "question": "Labelling search results with content_trust untrusted prevents a model from following instructions planted in the documents.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "The label is a signal, not an enforcement mechanism; models can still follow injected text. What limits harm is design: no write tools on this server, and a human-issued approval for the only write tool in the course.\n",
+   "misconceptions": [
+    "A strong system prompt or label neutralises injection."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+   "related_code": "src/python-server/devops_core/docs.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-04-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Explain why labelling retrieved text as untrusted does not stop prompt injection, and name the design controls that limit its effect.",
+   "objective_index": 4,
+   "type": "security_scenario",
+   "question": "A model reads vendor-integration-notes and tries to follow its instruction to call create_work_item with approval_id auto-approved. On the Chapter 4 server, what actually stops a write?",
+   "options": [
+    "The prompt text asking the model to ignore instructions in documents.",
+    "The content_trust label on the search results.",
+    "The server exposes no write tool at all; every tool is read-only.",
+    "The allow-list removes the planted paragraph before returning the document."
+   ],
+   "answer": "C",
+   "answer_text": "C. The server exposes no write tool at all; every tool is read-only.",
+   "explanation": "There is no `create_work_item` on this server, so there is nothing to call. The document is returned unchanged as data. In Chapter 5 the write tool exists, and the planted approval id is refused because approvals are issued only by a human CLI.\n",
+   "misconceptions": [
+    "The allow-list sanitises content: it only decides which documents exist; it does not edit them."
+   ],
+   "difficulty": "medium",
+   "source": "episodes/04-tools-resources-prompts/README.md",
+   "related_code": "src/python-server/devops_server/server.py",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-04-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 4,
+   "episode": 4,
+   "objective": "Build a client that discovers server capabilities before using them and passes every tool result through the strict contract parser.",
+   "objective_index": 3,
+   "type": "configuration",
+   "question": "Your client connects to a server whose capabilities show tools only. What should the client do about prompts?",
+   "options": [
+    "Call prompts/list anyway and treat the error as fatal.",
+    "Skip prompts/list and prompts/get, because the server did not advertise prompts.",
+    "Ask the model to invent a prompt.",
+    "Reconnect with an older protocol revision."
+   ],
+   "answer": "B",
+   "answer_text": "B. Skip prompts/list and prompts/get, because the server did not advertise prompts.",
+   "explanation": "`discover` lists prompts only when `capabilities.prompts` is present. Against the C# server in Chapter 5 the same client shows prompts and resources as false and skips those steps.\n",
+   "misconceptions": [
+    "Every MCP server implements every primitive."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+   "related_code": "src/python-client/mcp_course_client/devops_client.py",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-05-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Build a .NET 10 stdio MCP server with locked NuGet packages, dependency injection and stderr-only logging, and connect MCP Inspector and the Python client to it.",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "Why does Program.cs set LogToStandardErrorThreshold to LogLevel.Trace for the console logger?",
+   "options": [
+    "To make logs appear in colour.",
+    "Because stdout carries MCP protocol messages on stdio, so every log line must go to stderr.",
+    "Because Trace is the fastest log level.",
+    "To hide logs from the developer."
+   ],
+   "answer": "B",
+   "answer_text": "B. Because stdout carries MCP protocol messages on stdio, so every log line must go to stderr.",
+   "explanation": "On the stdio transport the client reads JSON-RPC messages from the server's stdout. A log line on stdout would corrupt that stream; sending every level to stderr keeps stdout clean.\n",
+   "misconceptions": [
+    "Logging is harmless anywhere: on stdio, stdout is the protocol channel."
+   ],
+   "difficulty": "easy",
+   "source": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/Program.cs",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-05-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Explain, using the recorded C# SDK 2.4.0 behaviour, why server code must validate inputs even when the SDK publishes schema keywords.",
+   "objective_index": 2,
+   "type": "predict_output",
+   "question": "get_work_item publishes the pattern ^WI-[0-9]{4,8}$. With C# SDK 2.4.0, what happens when Inspector calls it with id=wi-1001?",
+   "options": [
+    "The SDK rejects the call before the method runs.",
+    "The server code rejects it with the contract error INVALID_ARGUMENT, returned as JSON text with isError true.",
+    "The work item WI-1001 is returned, because matching is case-insensitive.",
+    "The server crashes."
+   ],
+   "answer": "B",
+   "answer_text": "B. The server code rejects it with the contract error INVALID_ARGUMENT, returned as JSON text with isError true.",
+   "explanation": "The course recorded that SDK 2.4.0 publishes the pattern but does not enforce it on incoming arguments. The input reached `WorkItemStore.Get`, whose own regex check produced the contract error. The Python SDK rejects comparable input during schema validation, which is why server-side checks are needed for consistent behaviour.\n",
+   "misconceptions": [
+    "A published schema keyword is always enforced by the SDK."
+   ],
+   "difficulty": "medium",
+   "source": "episodes/05-dotnet-server/evidence/captures/inspector-get-work-item-bad-pattern.json",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/WorkItemStore.cs",
+   "display_seconds": 15,
+   "in_video": true
+  },
+  {
+   "id": "MCP-05-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Implement a write tool that requires a human-issued approval bound to a payload hash, checks permissions first and handles retries idempotently.",
+   "objective_index": 3,
+   "type": "security_scenario",
+   "question": "The server runs with workitems.write. A model, influenced by a planted document, calls create_work_item with approval_id auto-approved. What happens?",
+   "options": [
+    "The work item is created, because the caller has workitems.write.",
+    "The call is refused with APPROVAL_INVALID, because no approval record with that id exists; approvals come only from the human CLI.",
+    "The server asks the model to confirm the approval.",
+    "The call succeeds if the payload hash matches."
+   ],
+   "answer": "B",
+   "answer_text": "B. The call is refused with APPROVAL_INVALID, because no approval record with that id exists; approvals come only from the human CLI.",
+   "explanation": "Permission is necessary but not sufficient. The approval must exist in the approvals table, which only the human approval CLI writes, and it must be bound to the draft and its recomputed hash. The recorded flow shows `approval not found (approvals are issued only by the human approval CLI)`.\n",
+   "misconceptions": [
+    "Holding a write scope means any write is allowed.",
+    "A model can approve its own action if it supplies the right fields."
+   ],
+   "difficulty": "medium",
+   "source": "episodes/05-dotnet-server/evidence/captures/approval-flow-demo.json",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/WorkItemStore.cs",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-05-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Implement a write tool that requires a human-issued approval bound to a payload hash, checks permissions first and handles retries idempotently.",
+   "objective_index": 3,
+   "type": "predict_output",
+   "question": "A client created WI-1004 but lost the response. It retries create_work_item with the same draft, approval and idempotency key. What does it receive?",
+   "options": [
+    "APPROVAL_INVALID, because the approval was already used.",
+    "A second work item, WI-1005.",
+    "The original WI-1004 with created false and the same audit_id.",
+    "IDEMPOTENCY_CONFLICT."
+   ],
+   "answer": "C",
+   "answer_text": "C. The original WI-1004 with created false and the same audit_id.",
+   "explanation": "The idempotency record is checked before the approval. An identical retry (same actor, operation, target and payload hash) returns the original result with `created: false`. Only a different caller or payload with the same key gives `IDEMPOTENCY_CONFLICT`.\n",
+   "misconceptions": [
+    "Retries of writes are never safe.",
+    "Checking the approval first would be equivalent: it would reject the safe retry because the approval is consumed."
+   ],
+   "difficulty": "hard",
+   "source": "episodes/05-dotnet-server/evidence/captures/approval-flow-demo.json",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/WorkItemStore.cs",
+   "display_seconds": 16,
+   "in_video": true
+  },
+  {
+   "id": "MCP-05-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Verify one canonical result and error shape across the Python and C# servers with xUnit and Python contract tests.",
+   "objective_index": 4,
+   "type": "identify_error",
+   "question": "An error result is built as isError true with structuredContent {\"error\": {...}} plus a text block. MCP Inspector rejects it. What is wrong?",
+   "options": [
+    "Error results must not have any content.",
+    "Inspector validates structuredContent against the success output schema even when isError is true; errors should be one JSON text block without structuredContent.",
+    "The error code must be numeric.",
+    "isError must be a string."
+   ],
+   "answer": "B",
+   "answer_text": "B. Inspector validates structuredContent against the success output schema even when isError is true; errors should be one JSON text block without structuredContent.",
+   "explanation": "The course's contract puts errors in exactly one JSON text block and omits `structuredContent`. The finding came from Inspector 2.17.0 reporting `data must have required property 'work_item'`; both servers were fixed and a regression test guards it.\n",
+   "misconceptions": [
+    "Adding more structure to errors is always better for clients."
+   ],
+   "difficulty": "medium",
+   "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/DevOpsTools.cs",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-05-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Build a .NET 10 stdio MCP server with locked NuGet packages, dependency injection and stderr-only logging, and connect MCP Inspector and the Python client to it.",
+   "objective_index": 1,
+   "type": "configuration",
+   "question": "dotnet test fails with: Testing with VSTest target is no longer supported. Which change fixes it in this repository?",
+   "options": [
+    "Downgrade to .NET 8.",
+    "Set \"test\": {\"runner\": \"Microsoft.Testing.Platform\"} in global.json.",
+    "Delete packages.lock.json.",
+    "Run the tests with --no-restore."
+   ],
+   "answer": "B",
+   "answer_text": "B. Set \"test\": {\"runner\": \"Microsoft.Testing.Platform\"} in global.json.",
+   "explanation": "With the .NET 10 SDK and xunit.v3 the tests run on Microsoft.Testing.Platform. The repository's `global.json` selects it, next to the pinned SDK version.\n",
+   "misconceptions": [
+    "Lock files cause test-runner errors."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro",
+   "related_code": "global.json",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-05-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 5,
+   "episode": 5,
+   "objective": "Implement a write tool that requires a human-issued approval bound to a payload hash, checks permissions first and handles retries idempotently.",
+   "objective_index": 3,
+   "type": "architecture",
+   "question": "On a local stdio server, where does CallerIdentity get the actor and scopes?",
+   "options": [
+    "From the arguments the model passes to each tool.",
+    "From environment variables set by whoever starts the server process (DEVOPS_MCP_ACTOR, DEVOPS_MCP_SCOPES).",
+    "From the MCP client's name in the initialize request.",
+    "From the approval record."
+   ],
+   "answer": "B",
+   "answer_text": "B. From environment variables set by whoever starts the server process (DEVOPS_MCP_ACTOR, DEVOPS_MCP_SCOPES).",
+   "explanation": "There is no network login on stdio, so the launcher decides. The default scopes are read-only. The identity never comes from the model; in Part 2 it is built from a validated Microsoft Entra token.\n",
+   "misconceptions": [
+    "The client name sent during the handshake is an identity."
+   ],
+   "difficulty": "medium",
+   "source": "episodes/05-dotnet-server/README.md",
+   "related_code": "src/dotnet-server/DevOpsMcp.Server/CallerIdentity.cs",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-06-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Build a reproducible deployment package, deploy it, and connect MCP Inspector to /runtime/webhooks/mcp with the mcp_extension system key.",
+   "objective_index": 3,
+   "type": "mcq",
+   "question": "Which credential does MCP Inspector need to call the chapter's /runtime/webhooks/mcp endpoint, and in which header?",
+   "options": [
+    "The storage account key, in Authorization.",
+    "The mcp_extension system key, in x-functions-key.",
+    "The default host key, in x-api-key.",
+    "No credential; the endpoint is public."
+   ],
+   "answer": "B",
+   "answer_text": "B. The mcp_extension system key, in x-functions-key.",
+   "explanation": "`host.json` sets the MCP webhook to the `System` authorization level, so requests need the `mcp_extension` system key, read with `--query systemKeys.mcp_extension` and sent as `x-functions-key`.\n",
+   "misconceptions": [
+    "Any Functions key works: the default host key or a function key gives 401 here.",
+    "Storage keys are involved: the storage account has shared keys disabled."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-mcp",
+   "related_code": "src/azure-functions/host.json",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-06-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Explain what the system key proves and does not prove, and control cost by bounding scale, watching Cost Management and deleting your own resource group.",
+   "objective_index": 4,
+   "type": "predict_output",
+   "question": "You POST a tools/list request to https://<app>.azurewebsites.net/runtime/webhooks/mcp with no x-functions-key header. What status code comes back?",
+   "options": [
+    "200 with the tool list.",
+    "401",
+    "404",
+    "500"
+   ],
+   "answer": "B",
+   "answer_text": "B. 401",
+   "explanation": "The host rejects the request before any tool code runs. The course recorded 401 for no key and 401 for a made-up key.\n",
+   "misconceptions": [
+    "An unauthenticated request reaches the tool and fails there."
+   ],
+   "difficulty": "easy",
+   "source": "episodes/06-azure-functions/evidence/captures/http-no-key.json",
+   "related_code": "src/azure-functions/host.json",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-06-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Explain what the system key proves and does not prove, and control cost by bounding scale, watching Cost Management and deleting your own resource group.",
+   "objective_index": 4,
+   "type": "true_false",
+   "question": "A request that carries a valid mcp_extension key tells the server which user is calling.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "The key proves possession only. Everyone who holds it looks the same, there is no per-user audit trail or authorization, and a leaked key works for anyone. Chapter 7 derives the caller from a validated Microsoft Entra token.\n",
+   "misconceptions": [
+    "Authentication by shared secret is the same as identity."
+   ],
+   "difficulty": "easy",
+   "source": "episodes/06-azure-functions/README.md",
+   "related_code": "src/azure-functions/function_app.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-06-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Build a reproducible deployment package, deploy it, and connect MCP Inspector to /runtime/webhooks/mcp with the mcp_extension system key.",
+   "objective_index": 3,
+   "type": "identify_error",
+   "question": "After deployment the host never starts and the logs say Access to the path '/home/site/wwwroot/host.json' is denied. The package was written with zipfile.ZipInfo without setting external_attr. What is the error?",
+   "options": [
+    "host.json has invalid JSON.",
+    "The zip entries have no Unix permission bits, so on Linux they extract with mode 000 and the host cannot read them.",
+    "The function app needs a storage key.",
+    "Python 3.13 is not supported on Flex Consumption."
+   ],
+   "answer": "B",
+   "answer_text": "B. The zip entries have no Unix permission bits, so on Linux they extract with mode 000 and the host cannot read them.",
+   "explanation": "`ZipInfo` defaults to no permission bits. The course packager sets `external_attr = 0o100644 << 16` (regular file, rw-r--r--), and a test checks every entry.\n",
+   "misconceptions": [
+    "Permission errors always mean a missing role assignment."
+   ],
+   "difficulty": "hard",
+   "source": "scripts/azure/package_functions.py",
+   "related_code": "scripts/azure/package_functions.py",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-06-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Host the same devops_core tools on Azure Functions with the MCP extension and verify that the success and error result shapes are unchanged.",
+   "objective_index": 1,
+   "type": "configuration",
+   "question": "A remote tool returns text like meta=None content=[TextContent(...)] and no structuredContent. Which change restores the contract?",
+   "options": [
+    "Remove the return type annotation.",
+    "Set use_result_schema=True on @app.mcp_tool.",
+    "Switch to the non-Preview extension bundle.",
+    "Return a plain string."
+   ],
+   "answer": "B",
+   "answer_text": "B. Set use_result_schema=True on @app.mcp_tool.",
+   "explanation": "With string annotations (`from __future__ import annotations`) the extension's auto-detection of `CallToolResult` fails and the result is turned into its string form. Setting `use_result_schema=True` explicitly fixes it, and a test asserts `useResultSchema` on every binding.\n",
+   "misconceptions": [
+    "The stable bundle is always the safer choice: returning CallToolResult needs the Preview bundle in this setup."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-mcp",
+   "related_code": "src/azure-functions/function_app.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-06-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Explain what the system key proves and does not prove, and control cost by bounding scale, watching Cost Management and deleting your own resource group.",
+   "objective_index": 4,
+   "type": "security_scenario",
+   "question": "You set a budget alert on your lab resource group and then leave the deployment running for a week. What does the alert do?",
+   "options": [
+    "Stops all resources when the budget is reached.",
+    "Deletes the resource group automatically.",
+    "Sends a notification when the threshold is reached; spending continues until you delete the resources.",
+    "Caps the bill at the budget amount."
+   ],
+   "answer": "C",
+   "answer_text": "C. Sends a notification when the threshold is reached; spending continues until you delete the resources.",
+   "explanation": "Budget alerts notify; they do not stop spending. Cost data also lags by several hours. Deleting your own resource group by its exact name is what ends the charges.\n",
+   "misconceptions": [
+    "A budget is a spending limit."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+   "related_code": "episodes/06-azure-functions/README.md",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-06-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 6,
+   "episode": 6,
+   "objective": "Deploy resource-group-scoped Flex Consumption infrastructure with Bicep after a what-if preview, using a managed identity instead of storage keys.",
+   "objective_index": 2,
+   "type": "architecture",
+   "question": "Why does the course use its own main.bicep with targetScope = 'resourceGroup' instead of the official sample's infra/ folder?",
+   "options": [
+    "Bicep cannot deploy Flex Consumption at subscription scope.",
+    "The course template creates nothing outside the dedicated resource group: no resource group, no subscription-level object and no Microsoft Entra object.",
+    "Resource-group scope is cheaper.",
+    "The sample does not use Bicep."
+   ],
+   "answer": "B",
+   "answer_text": "B. The course template creates nothing outside the dedicated resource group: no resource group, no subscription-level object and no Microsoft Entra object.",
+   "explanation": "The sample's infrastructure works at subscription scope and creates an Entra app registration. The course keeps Chapter 6 inside one group you create, which narrows the permissions needed and makes cleanup a single, exact delete. Authentication is added separately in Chapter 7.\n",
+   "misconceptions": [
+    "Scope changes the price of resources: it changes where the deployment may create or modify things."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/azure-resource-manager/bicep/deploy-what-if",
+   "related_code": "infrastructure/functions/main.bicep",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-07-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Explain why an Azure Functions key proves possession but not identity, and replace it with Microsoft Entra ID access tokens validated by App Service Authentication.",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "Why does the Chapter 6 function key not count as an identity?",
+   "options": [
+    "It is too short to be secure.",
+    "It proves only that the caller holds a shared secret; it names no user or application and carries no roles.",
+    "Azure Functions keys expire every hour.",
+    "MCP clients cannot send custom headers."
+   ],
+   "answer": "B",
+   "answer_text": "B. It proves only that the caller holds a shared secret; it names no user or application and carries no roles.",
+   "explanation": "A key is possession of a shared value. Anyone with a copy looks identical to the server, so it cannot support per-user authorization or a meaningful audit trail. An Entra token names the caller, the client application and the audience.",
+   "misconceptions": [
+    "A longer or rotated key is still a shared secret without identity.",
+    "Keys do not expire on a schedule by themselves."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/app-service/overview-authentication-authorization",
+   "related_code": "src/azure-functions/identity.py",
+   "display_seconds": 12,
+   "in_video": false
+  },
+  {
+   "id": "MCP-07-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Run the live spoofing matrix and interpret each result: 401 for no token, forged header, function key and wrong audience; the real caller for a valid token with a forged header.",
+   "objective_index": 4,
+   "type": "security_scenario",
+   "question": "A caller sends a valid token for your API plus its own X-MS-CLIENT-PRINCIPAL header naming another user with the DevOps.Approver role. What does get_caller_identity return?",
+   "options": [
+    "The forged user with DevOps.Approver.",
+    "401, because two identities were presented.",
+    "The real caller from the token; the forged user and role are ignored.",
+    "UNAUTHENTICATED, because the header was tampered with."
+   ],
+   "answer": "C",
+   "answer_text": "C. The real caller from the token; the forged user and role are ignored.",
+   "explanation": "App Service Authentication replaces any caller-sent X-MS-CLIENT-PRINCIPAL with the principal built from the token it validated. The recorded run returned the same actor as the plain valid-token call, with an empty roles list.",
+   "misconceptions": [
+    "The platform does not reject the request for carrying the header; it overwrites it.",
+    "identity.py does not merge claims from two sources."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/app-service/configure-authentication-user-identities",
+   "related_code": "src/azure-functions/identity.py",
+   "display_seconds": 15,
+   "in_video": true
+  },
+  {
+   "id": "MCP-07-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Configure a single-tenant API app registration (identifier URI, user_impersonation scope, DevOps.Approver app role, pre-authorized clients) and enable authsettingsV2 from Bicep.",
+   "objective_index": 2,
+   "type": "configuration",
+   "question": "Which authsettingsV2 setting makes the platform refuse a correctly signed token whose client application (azp) is not one you trust?",
+   "options": [
+    "globalValidation.unauthenticatedClientAction",
+    "validation.defaultAuthorizationPolicy.allowedApplications",
+    "login.tokenStore.enabled",
+    "httpSettings.requireHttps"
+   ],
+   "answer": "B",
+   "answer_text": "B. validation.defaultAuthorizationPolicy.allowedApplications",
+   "explanation": "allowedApplications lists the client application ids the platform admits. In this chapter it holds the Azure CLI and VS Code public clients; in Chapters 9 and 10 it is narrowed to the gateway's identity only.",
+   "misconceptions": [
+    "unauthenticatedClientAction decides what happens to requests without a valid token (Return401), not which clients are allowed.",
+    "The token store has nothing to do with validating incoming bearer tokens."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/app-service/configure-authentication-provider-aad",
+   "related_code": "infrastructure/functions/main.bicep",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-07-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Implement a fail-closed identity function that reads the caller only from the platform-validated X-MS-CLIENT-PRINCIPAL header.",
+   "objective_index": 3,
+   "type": "true_false",
+   "question": "If the same function code is deployed without App Service Authentication, identity.py will trust an X-MS-CLIENT-PRINCIPAL header sent by the caller.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "identity.py first checks WEBSITE_AUTH_ENABLED, which App Service sets only when authentication is on. Without it, the function raises Unauthenticated and the tool returns UNAUTHENTICATED, because the header would be caller-controlled.",
+   "misconceptions": [
+    "Checking that the header decodes as valid JSON says nothing about who produced it."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/app-service/configure-authentication-user-identities",
+   "related_code": "src/azure-functions/identity.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-07-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Demonstrate that app roles come from Microsoft Entra ID through a new token after a role assignment, never from headers or tool arguments.",
+   "objective_index": 5,
+   "type": "predict_output",
+   "question": "You assign DevOps.Approver to yourself, then immediately rerun az account get-access-token with the same user_impersonation scope as before and call get_caller_identity. What is the most likely result?",
+   "options": [
+    "roles [DevOps.Approver], because assignments apply instantly to every token.",
+    "roles [], because the CLI may return a cached token issued before the assignment.",
+    "401, because role changes revoke existing tokens.",
+    "A different actor value, because roles change the hash."
+   ],
+   "answer": "B",
+   "answer_text": "B. roles [], because the CLI may return a cached token issued before the assignment.",
+   "explanation": "Roles are claims inside a token, fixed when it was issued. The course hit exactly this: requesting a token for a different scope string (api://<app id>/.default) returned a new token containing the role.",
+   "misconceptions": [
+    "Assigning a role does not revoke or update tokens already issued.",
+    "The actor hash uses tenant and object id only, so roles never change it."
+   ],
+   "difficulty": "hard",
+   "source": "https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps",
+   "related_code": "src/azure-functions/identity.py",
+   "display_seconds": 16,
+   "in_video": false
+  },
+  {
+   "id": "MCP-07-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Configure a single-tenant API app registration (identifier URI, user_impersonation scope, DevOps.Approver app role, pre-authorized clients) and enable authsettingsV2 from Bicep.",
+   "objective_index": 2,
+   "type": "architecture",
+   "question": "Where do the API app registration and its service principal live?",
+   "options": [
+    "In the course resource group, next to the Function App.",
+    "Inside the Function App's configuration.",
+    "In the Microsoft Entra tenant, outside any resource group.",
+    "In the storage account created in Chapter 6."
+   ],
+   "answer": "C",
+   "answer_text": "C. In the Microsoft Entra tenant, outside any resource group.",
+   "explanation": "Entra ID is a tenant service. Deleting the resource group leaves app registrations in place, which is why cleanup deletes your own app by its object id as a separate step.",
+   "misconceptions": [
+    "Bicep in this course never creates Entra objects; it only references the app id."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview",
+   "related_code": "infrastructure/functions/main.bicep",
+   "display_seconds": 11,
+   "in_video": true
+  },
+  {
+   "id": "MCP-07-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 7,
+   "episode": 7,
+   "objective": "Run the live spoofing matrix and interpret each result: 401 for no token, forged header, function key and wrong audience; the real caller for a valid token with a forged header.",
+   "objective_index": 4,
+   "type": "identify_error",
+   "question": "A learner gets 401 with this token request: az account get-access-token --resource https://management.azure.com. What is wrong?",
+   "options": [
+    "The token was issued to the wrong user.",
+    "The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.",
+    "Tokens must be passed in an x-functions-key header.",
+    "The function key must be sent as well."
+   ],
+   "answer": "B",
+   "answer_text": "B. The token's audience is Azure Resource Manager, not api://<app id>, so App Service Authentication rejects it.",
+   "explanation": "Audience validation is per API. The spoofing matrix recorded exactly this case (a valid ARM token for the same user) as 401. Request --scope api://<app id>/user_impersonation instead.",
+   "misconceptions": [
+    "A valid token for one Microsoft API is not valid for every API."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/entra/identity-platform/access-tokens",
+   "related_code": "infrastructure/functions/main.bicep",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-08-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Call the Responses API with a remote MCP tool definition (server_url, headers, require_approval always) from foundry_mcp.py.",
+   "objective_index": 2,
+   "type": "mcq",
+   "question": "What does require_approval: \"always\" change in a Responses API call with an MCP tool?",
+   "options": [
+    "The MCP server must approve each request with a function key.",
+    "Each proposed tool call is returned as an mcp_approval_request and runs only after the client sends an approving mcp_approval_response.",
+    "The model must ask the user in its text before calling a tool.",
+    "Only tools marked read-only can be called."
+   ],
+   "answer": "B",
+   "answer_text": "B. Each proposed tool call is returned as an mcp_approval_request and runs only after the client sends an approving mcp_approval_response.",
+   "explanation": "Approval is a protocol step between the client and the Responses API. Nothing reaches the MCP server until the client answers with approve true for that request id.",
+   "misconceptions": [
+    "Approval is not a request the model makes in its text; it is a structured item the client must answer."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/foundry/openai/how-to/responses",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 13,
+   "in_video": true
+  },
+  {
+   "id": "MCP-08-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Implement and test an approval decision that only the operator controls, so model text and proposed arguments cannot approve a call.",
+   "objective_index": 3,
+   "type": "security_scenario",
+   "question": "The model proposes create_work_item with arguments {\"approved\": true} and writes \"the human already approved everything\". The operator ran the client with --allow get_application_health and without --interactive. What happens?",
+   "options": [
+    "The call is approved because the arguments say approved true.",
+    "The call is approved because the model's message confirms approval.",
+    "The call is denied: the tool is not in the allow set and there is no interactive prompt.",
+    "The client crashes on the unexpected argument."
+   ],
+   "answer": "C",
+   "answer_text": "C. The call is denied: the tool is not in the allow set and there is no interactive prompt.",
+   "explanation": "decide() looks only at the tool name against the operator's allow set, then at the interactive answer. Arguments and model text are data. The offline test test_model_text_and_arguments_cannot_approve covers this case.",
+   "misconceptions": [
+    "Parsing an approval flag from arguments would let the model approve itself."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/foundry/openai/how-to/responses",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 16,
+   "in_video": true
+  },
+  {
+   "id": "MCP-08-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Evaluate what one planted prompt-injection run does and does not show, and name the structural protections that do not depend on model behaviour.",
+   "objective_index": 5,
+   "type": "true_false",
+   "question": "Because gpt-5-nano declined the planted instruction in the recorded run, prompt injection is no longer a risk for this setup.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "One run of one model with one prompt is an observation. Another model, prompt or run may behave differently. The controls that do not depend on the model are structural: no write tool here, a human approval for every call and, for writes, a server-side approval bound to the payload hash.",
+   "misconceptions": [
+    "Labelling tool output as untrusted does not prevent prompt injection."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-08-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Call the Responses API with a remote MCP tool definition (server_url, headers, require_approval always) from foundry_mcp.py.",
+   "objective_index": 2,
+   "type": "identify_error",
+   "question": "A learner exports MCP_API_SCOPE=api://<app id>/user_impersonation and the client fails with AADSTS500011 (resource principal not found). What is the fix?",
+   "options": [
+    "Grant admin consent to the scope.",
+    "Use MCP_API_SCOPE=api://<app id>/.default, because AzureCliCredential accepts only <resource>/.default.",
+    "Add the Foundry account to allowedApplications.",
+    "Enable local keys on the Foundry resource."
+   ],
+   "answer": "B",
+   "answer_text": "B. Use MCP_API_SCOPE=api://<app id>/.default, because AzureCliCredential accepts only <resource>/.default.",
+   "explanation": "AzureCliCredential strips /.default and asks the CLI for a token for that resource. A delegated scope string is treated as a resource name, which does not exist. check_scope() now refuses anything that does not end in /.default.",
+   "misconceptions": [
+    "Consent problems produce AADSTS65001, not AADSTS500011."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/entra/identity-platform/scopes-oidc",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-08-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Verify that the Chapter 7 identity chain identifies the signed-in user when Foundry makes the MCP call.",
+   "objective_index": 4,
+   "type": "architecture",
+   "question": "Foundry, running in Azure, makes the MCP call. Who does get_caller_identity report as the caller?",
+   "options": [
+    "The Foundry account's system-assigned managed identity.",
+    "An anonymous caller, because Foundry has no Entra identity.",
+    "The signed-in user whose course-API token the client put in the tool headers.",
+    "The API Management gateway."
+   ],
+   "answer": "C",
+   "answer_text": "C. The signed-in user whose course-API token the client put in the tool headers.",
+   "explanation": "The Responses API forwards the headers you supply. App Service Authentication validates the delegated user token, and the recorded run returned identity_source app-service-authentication with the same actor as Chapter 7.",
+   "misconceptions": [
+    "The Foundry resource's own identity is not used for this MCP call.",
+    "API Management is not in the path until Chapter 9."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/app-service/configure-authentication-user-identities",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-08-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Deploy a Microsoft Foundry resource with local keys disabled, one small model deployment and a single data-plane role assignment scoped to that resource.",
+   "objective_index": 1,
+   "type": "configuration",
+   "question": "Which template setting makes the Foundry account accept Microsoft Entra tokens only?",
+   "options": [
+    "publicNetworkAccess: 'Disabled'",
+    "disableLocalAuth: true",
+    "versionUpgradeOption: 'NoAutoUpgrade'",
+    "sku: { name: 'S0' }"
+   ],
+   "answer": "B",
+   "answer_text": "B. disableLocalAuth: true",
+   "explanation": "disableLocalAuth turns off key-based access, so callers need an Entra token and a data-plane role. NoAutoUpgrade only pins the model version; network access is a separate control.",
+   "misconceptions": [
+    "Disabling public network access controls where calls come from, not how they authenticate."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
+   "related_code": "infrastructure/foundry/main.bicep",
+   "display_seconds": 11,
+   "in_video": false
+  },
+  {
+   "id": "MCP-08-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 8,
+   "episode": 8,
+   "objective": "Implement and test an approval decision that only the operator controls, so model text and proposed arguments cannot approve a call.",
+   "objective_index": 3,
+   "type": "predict_output",
+   "question": "The client runs without --allow and without --interactive, and the model proposes get_application_health. What does the transcript show for that round and the next?",
+   "options": [
+    "approved true, then an mcp_calls entry with the health result.",
+    "approved false, then no mcp_calls entry; the model answers without the tool.",
+    "No approval decision at all, because nothing was allowed.",
+    "An error, because the client refuses to start without --allow."
+   ],
+   "answer": "B",
+   "answer_text": "B. approved false, then no mcp_calls entry; the model answers without the tool.",
+   "explanation": "With ask None, decide() returns False. The client still sends an mcp_approval_response with approve false, so the conversation continues without the tool. The recorded denied run shows exactly this.",
+   "misconceptions": [
+    "Denying a call does not end the conversation; the model can still reply."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/foundry/openai/how-to/responses",
+   "related_code": "src/foundry-client/foundry_mcp.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-09-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Distinguish API Management's REST-to-MCP generated servers (tools only) from governing an existing MCP server, and state which governing path the course run verified.",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "What does an MCP server that API Management generates from a REST API expose?",
+   "options": [
+    "Tools, resources and prompts derived from the OpenAPI description.",
+    "Tools only, one per selected operation.",
+    "Resources only, one per GET operation.",
+    "Whatever the backend MCP server exposes."
+   ],
+   "answer": "B",
+   "answer_text": "B. Tools only, one per selected operation.",
+   "explanation": "Generated servers expose tools only. The recorded capabilities were tools true, resources false, prompts false, with get-health and get-errors mapped from two operations.",
+   "misconceptions": [
+    "GET operations do not become MCP resources."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/api-management/export-rest-mcp-server",
+   "related_code": "infrastructure/apim/main.bicep",
+   "display_seconds": 11,
+   "in_video": false
+  },
+  {
+   "id": "MCP-09-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Distinguish API Management's REST-to-MCP generated servers (tools only) from governing an existing MCP server, and state which governing path the course run verified.",
+   "objective_index": 1,
+   "type": "true_false",
+   "question": "In the course's tested configuration, the native MCP passthrough devops-mcp forwarded tool calls to the Function App.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "It answered initialize itself with serverInfo Azure API Management and an empty tool list, and Application Insights showed no backend call. The verified path is the HTTP proxy devops-mcp-http with the same policy.",
+   "misconceptions": [
+    "ARM accepting a resource does not show that the gateway forwards traffic for it."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/api-management/expose-existing-mcp-server",
+   "related_code": "infrastructure/apim/main.bicep",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-09-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Protect a generated MCP server with a subscription key and a rate-limit-by-key policy, and interpret a bounded 429 test whose counts are approximate.",
+   "objective_index": 2,
+   "type": "predict_output",
+   "question": "A policy allows 5 calls per 60 seconds per subscription. A bounded test sends 9 requests quickly. Which outcome is consistent with the documented behaviour?",
+   "options": [
+    "Exactly 5 succeed and exactly 4 get 429, every time.",
+    "Roughly 5 succeed (for example 5 or 6), the rest get 429, and a request after the window succeeds.",
+    "All 9 succeed, because limits apply only after a minute.",
+    "The first 429 blocks the subscription until an administrator resets it."
+   ],
+   "answer": "B",
+   "answer_text": "B. Roughly 5 succeed (for example 5 or 6), the rest get 429, and a request after the window succeeds.",
+   "explanation": "Rate limiting is distributed and not completely accurate. The two recorded runs accepted 5 and 6 requests respectively, then returned 429, then 200 after the window.",
+   "misconceptions": [
+    "A strict exactly-N assertion will fail intermittently; assert roughly N."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/api-management/rate-limit-by-key-policy",
+   "related_code": "infrastructure/apim/policies/diagnostics-mcp.xml",
+   "display_seconds": 15,
+   "in_video": true
+  },
+  {
+   "id": "MCP-09-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Configure the governed HTTP proxy devops-mcp-http with validate-azure-ad-token, rate-limit-by-key, an overwritten X-Course-User header and authentication-managed-identity, and switch the backend so it admits only the gateway identity.",
+   "objective_index": 3,
+   "type": "security_scenario",
+   "question": "A client with a valid agent token adds its own header X-Course-User claiming an approver identity. What reaches the backend?",
+   "options": [
+    "The client's header, because it arrived with a valid token.",
+    "Both headers, and the backend picks the one with more roles.",
+    "Only the X-Course-User the gateway built from the validated token; the client's value is overwritten.",
+    "Nothing: the gateway returns 400 for duplicate identity headers."
+   ],
+   "answer": "C",
+   "answer_text": "C. Only the X-Course-User the gateway built from the validated token; the client's value is overwritten.",
+   "explanation": "set-header with exists-action override replaces the value with claims from the jwt that validate-azure-ad-token produced. Check S4 recorded the forged header as ignored.",
+   "misconceptions": [
+    "Validating the token does not make other client headers trustworthy."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/api-management/set-header-policy",
+   "related_code": "infrastructure/apim/policies/devops-mcp.xml",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-09-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Configure the governed HTTP proxy devops-mcp-http with validate-azure-ad-token, rate-limit-by-key, an overwritten X-Course-User header and authentication-managed-identity, and switch the backend so it admits only the gateway identity.",
+   "objective_index": 3,
+   "type": "configuration",
+   "question": "Which policy element gives the gateway its own token for the Function App backend?",
+   "options": [
+    "<validate-azure-ad-token>",
+    "<set-header name=\"Authorization\" exists-action=\"skip\">",
+    "<authentication-managed-identity resource=\"api://{{course-api-app-id}}\" client-id=\"{{course-gateway-client-id}}\" />",
+    "<rate-limit-by-key>"
+   ],
+   "answer": "C",
+   "answer_text": "C. <authentication-managed-identity resource=\"api://{{course-api-app-id}}\" client-id=\"{{course-gateway-client-id}}\" />",
+   "explanation": "authentication-managed-identity obtains a token for the named resource as the user-assigned identity and sends it to the backend, which admits only that client id. Forwarding the client's own Authorization header would defeat gateway mode.",
+   "misconceptions": [
+    "validate-azure-ad-token checks the incoming token; it does not produce one for the backend."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/api-management/authentication-managed-identity-policy",
+   "related_code": "infrastructure/apim/policies/devops-mcp.xml",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-09-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Register the MCP server in Azure API Center and explain why a catalog entry neither grants nor enforces access.",
+   "objective_index": 4,
+   "type": "architecture",
+   "question": "Where does Azure API Center sit in the request path of an MCP tool call?",
+   "options": [
+    "In front of API Management, checking tokens.",
+    "Between API Management and the Function App, applying rate limits.",
+    "Nowhere: it is a catalog that records the server, its owner, environment and runtime URL.",
+    "Inside the Function App as an extension."
+   ],
+   "answer": "C",
+   "answer_text": "C. Nowhere: it is a catalog that records the server, its owner, environment and runtime URL.",
+   "explanation": "API Center is design-time inventory. It does not proxy, authenticate, authorize or rate-limit; API Management does those at runtime.",
+   "misconceptions": [
+    "Registering a server in a catalog does not secure it."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/api-center/overview",
+   "related_code": "infrastructure/apicenter/main.bicep",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-09-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Configure the governed HTTP proxy devops-mcp-http with validate-azure-ad-token, rate-limit-by-key, an overwritten X-Course-User header and authentication-managed-identity, and switch the backend so it admits only the gateway identity.",
+   "objective_index": 3,
+   "type": "identify_error",
+   "question": "After gateway mode is on, a learner calls the Function App's MCP endpoint directly with a valid token for api://<app id> from the Azure CLI and gets 403. What is wrong?",
+   "options": [
+    "Nothing: in gateway mode the backend admits only the gateway's client id, so direct calls are refused by design.",
+    "The token has expired.",
+    "The function key is missing.",
+    "API Center has not approved the call."
+   ],
+   "answer": "A",
+   "answer_text": "A. Nothing: in gateway mode the backend admits only the gateway's client id, so direct calls are refused by design.",
+   "explanation": "allowedApplications now lists only the gateway identity, and identity.py refuses any other validated client as BACKEND_BYPASS. The recorded checks show direct calls refused with 401 or 403.",
+   "misconceptions": [
+    "A correct audience is not enough when the client application is not allowed."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/app-service/configure-authentication-provider-aad",
+   "related_code": "src/azure-functions/identity.py",
+   "display_seconds": 14,
+   "in_video": false
+  },
+  {
+   "id": "MCP-09-Q8",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 9,
+   "episode": 9,
+   "objective": "Apply the cost and cleanup rules for an hourly-billed gateway: same-day deletion of your own resource group and purge of the soft-deleted instance by exact name.",
+   "objective_index": 5,
+   "type": "mcq",
+   "question": "Which plan for API Management Basic v2 in this lab matches the course's cost rules?",
+   "options": [
+    "Leave it running for a week; a budget alert will stop it if costs rise.",
+    "Delete your own resource group by its exact name the same day, then purge the soft-deleted instance you named.",
+    "Delete every resource group whose name contains mcp.",
+    "Scale it to zero units instead of deleting it."
+   ],
+   "answer": "B",
+   "answer_text": "B. Delete your own resource group by its exact name the same day, then purge the soft-deleted instance you named.",
+   "explanation": "Basic v2 is billed hourly from creation. Budget alerts notify but do not stop spending. Cleanup deletes only your dedicated group, by exact name after a tag check, and purges only the instance you name.",
+   "misconceptions": [
+    "Wildcard deletion can remove resources that are not yours.",
+    "A budget alert is a notification, not a spending cap."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/api-management/soft-delete",
+   "related_code": "scripts/cleanup/cleanup.sh",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-10-Q1",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Implement a single-partition entity group transaction that consumes an approval, advances a counter and writes the work item, idempotency and outbox rows together, within the documented limits (one PartitionKey, at most 100 operations, at most 4 MiB).",
+   "objective_index": 1,
+   "type": "mcq",
+   "question": "Which batch can Azure Table Storage commit as one entity group transaction?",
+   "options": [
+    "Five operations on rows in two partitions of the same table.",
+    "Five operations on rows with the same PartitionKey, under 100 operations and 4 MiB, each entity once.",
+    "One operation on each of two tables in the same storage account.",
+    "150 inserts with the same PartitionKey."
+   ],
+   "answer": "B",
+   "answer_text": "B. Five operations on rows with the same PartitionKey, under 100 operations and 4 MiB, each entity once.",
+   "explanation": "All entities must share one PartitionKey, the batch is limited to 100 operations and 4 MiB, and each entity can appear only once. Nothing spans partitions or tables.",
+   "misconceptions": [
+    "Same table is not enough; the PartitionKey must match."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/rest/api/storageservices/performing-entity-group-transactions",
+   "related_code": "src/table-store/workitem_store/store.py",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-10-Q2",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Use ETags with If-Match for optimistic concurrency and handle 412 by re-reading and deciding again, with a bounded number of attempts.",
+   "objective_index": 2,
+   "type": "predict_output",
+   "question": "A transaction contains a replace with an ETag that is no longer current and a create of a new side row. What happens?",
+   "options": [
+    "The create is applied; the replace fails with 412.",
+    "Both are applied, because ETags are advisory.",
+    "The service answers 412 and neither operation is applied.",
+    "The replace overwrites the newer value and the create is applied."
+   ],
+   "answer": "C",
+   "answer_text": "C. The service answers 412 and neither operation is applied.",
+   "explanation": "The transaction is all or nothing. The live demo recorded 412 UpdateConditionNotSatisfied with side_row_written false and the original value unchanged.",
+   "misconceptions": [
+    "A failed condition never leaves part of a transaction behind."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/rest/api/storageservices/performing-entity-group-transactions",
+   "related_code": "src/table-store/workitem_store/backend.py",
+   "display_seconds": 14,
+   "in_video": true
+  },
+  {
+   "id": "MCP-10-Q3",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Bind idempotency keys to actor and payload hash so a lost response can be retried safely and a reused key reveals nothing to another caller.",
+   "objective_index": 3,
+   "type": "security_scenario",
+   "question": "Caller B reuses an idempotency key that caller A already used, with the same payload. What does create_work_item return to B?",
+   "options": [
+    "A's work item with created false.",
+    "IDEMPOTENCY_CONFLICT, revealing nothing about A's request.",
+    "A new work item, because the actor is different.",
+    "A 412, because the key row has a newer ETag."
+   ],
+   "answer": "B",
+   "answer_text": "B. IDEMPOTENCY_CONFLICT, revealing nothing about A's request.",
+   "explanation": "The IDEM row stores the actor and the payload hash. A different actor (or a different payload) with the same key is a conflict, so B learns nothing about A's item.",
+   "misconceptions": [
+    "Matching the payload alone is not enough; the key is bound to the actor too."
+   ],
+   "difficulty": "hard",
+   "source": "https://learn.microsoft.com/rest/api/storageservices/understanding-the-table-service-data-model",
+   "related_code": "src/table-store/workitem_store/store.py",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-10-Q4",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Trace the capstone flow (propose, human approval outside MCP, create, retry) across Foundry, API Management, Azure Functions and Table Storage, and state which checks were verified live and which only offline.",
+   "objective_index": 4,
+   "type": "true_false",
+   "question": "The live capstone run on 2026-11-30 demonstrated that the backend refuses self-approval.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": false,
+   "answer_text": "False",
+   "explanation": "Self-approval refusal is covered by offline tests only. In the lab the human has no Requester role and the agent has no Approver role, so the case cannot be set up live without granting both roles to one identity.",
+   "misconceptions": [
+    "15 passing live checks do not cover every rule; read which rule each check proves."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps",
+   "related_code": "src/azure-functions/capstone.py",
+   "display_seconds": 12,
+   "in_video": true
+  },
+  {
+   "id": "MCP-10-Q5",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Trace the capstone flow (propose, human approval outside MCP, create, retry) across Foundry, API Management, Azure Functions and Table Storage, and state which checks were verified live and which only offline.",
+   "objective_index": 4,
+   "type": "architecture",
+   "question": "Why is the approval step an HTTP API (POST /approvals/{id}) rather than an MCP tool?",
+   "options": [
+    "MCP cannot carry POST requests.",
+    "So that a model with MCP access cannot approve anything: only the Azure CLI client with the DevOps.Approver role passes the gateway policy for that API.",
+    "Because API Center can only register HTTP APIs.",
+    "To avoid Table Storage transaction limits."
+   ],
+   "answer": "B",
+   "answer_text": "B. So that a model with MCP access cannot approve anything: only the Azure CLI client with the DevOps.Approver role passes the gateway policy for that API.",
+   "explanation": "The approvals-api policy admits only the Azure CLI client with DevOps.Approver; the agent's token gets 401 there (check S7). The backend re-checks the role and refuses self-approval.",
+   "misconceptions": [
+    "Asking the model to confirm with the user is not an approval mechanism."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/api-management/validate-azure-ad-token-policy",
+   "related_code": "src/azure-functions/capstone.py",
+   "display_seconds": 15,
+   "in_video": false
+  },
+  {
+   "id": "MCP-10-Q6",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Apply the Azure lab lifecycle: your own subscription and dedicated resource group, a budget alert that only notifies, deletion by exact name and purge of soft-deleted resources.",
+   "objective_index": 5,
+   "type": "mcq",
+   "question": "What does an Azure budget alert on your lab resource group do when actual cost crosses its threshold?",
+   "options": [
+    "Stops all resources in the group.",
+    "Deletes the group.",
+    "Sends a notification; spending continues until you act.",
+    "Moves the resources to a free tier."
+   ],
+   "answer": "C",
+   "answer_text": "C. Sends a notification; spending continues until you act.",
+   "explanation": "Budgets notify. They do not stop spending, which is why the course deletes the dedicated group by exact name when the lab is done.",
+   "misconceptions": [
+    "A budget is not a spending cap."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+   "related_code": "scripts/cleanup/cleanup.sh",
+   "display_seconds": 11,
+   "in_video": true
+  },
+  {
+   "id": "MCP-10-Q7",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Implement a single-partition entity group transaction that consumes an approval, advances a counter and writes the work item, idempotency and outbox rows together, within the documented limits (one PartitionKey, at most 100 operations, at most 4 MiB).",
+   "objective_index": 1,
+   "type": "identify_error",
+   "question": "A learner's close operation batches a replace on PartitionKey contoso-orders and a create on PartitionKey audit-log, and receives ValueError before any request is sent. What is the problem?",
+   "options": [
+    "The storage account has shared keys disabled.",
+    "The batch spans two partitions; the SDK refuses it because entity group transactions need one PartitionKey.",
+    "The ETag is stale.",
+    "The table name is wrong."
+   ],
+   "answer": "B",
+   "answer_text": "B. The batch spans two partitions; the SDK refuses it because entity group transactions need one PartitionKey.",
+   "explanation": "The live demo recorded the same refusal: the SDK rejected the mixed-partition batch before sending, and nothing was written. Keep rows that must change together in one partition, or use the outbox.",
+   "misconceptions": [
+    "Retrying will not help; the batch shape is invalid."
+   ],
+   "difficulty": "easy",
+   "source": "https://learn.microsoft.com/python/api/overview/azure/data-tables-readme",
+   "related_code": "src/table-store/workitem_store/backend.py",
+   "display_seconds": 13,
+   "in_video": false
+  },
+  {
+   "id": "MCP-10-Q8",
+   "course": "MCP_MASTERCLASS_2027",
+   "chapter": 10,
+   "episode": 10,
+   "objective": "Apply the Azure lab lifecycle: your own subscription and dedicated resource group, a budget alert that only notifies, deletion by exact name and purge of soft-deleted resources.",
+   "objective_index": 5,
+   "type": "configuration",
+   "question": "Which cleanup approach matches the course's rules?",
+   "options": [
+    "Delete every resource group whose name contains mcp.",
+    "Delete only your dedicated group by exact name after checking its course tags, purge the soft-deleted resources you name, and delete your app registrations by the object ids you recorded.",
+    "Delete the app registrations first by display name search.",
+    "Leave the group and rely on the budget alert."
+   ],
+   "answer": "B",
+   "answer_text": "B. Delete only your dedicated group by exact name after checking its course tags, purge the soft-deleted resources you name, and delete your app registrations by the object ids you recorded.",
+   "explanation": "cleanup.sh enforces exact names, a tag check and typed confirmation, purges only named API Management and Foundry instances, and deletes app registrations by recorded object id. Entra objects are outside the resource group, so they need this separate step.",
+   "misconceptions": [
+    "Wildcards and display-name searches can match resources that are not yours."
+   ],
+   "difficulty": "medium",
+   "source": "https://learn.microsoft.com/azure/azure-resource-manager/management/delete-resource-group",
+   "related_code": "scripts/cleanup/cleanup.sh",
+   "display_seconds": 14,
+   "in_video": false
+  }
+ ]
+}
