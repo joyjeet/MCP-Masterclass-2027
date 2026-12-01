@@ -142,6 +142,11 @@ Hints:
 
 Verify: `cd src/azure-functions && uv sync --locked && uv run pytest -q ../../solutions/07`
 
+- Starter: [exercises/07/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/07/README.md)
+- Test: [solutions/07/test_authorize_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/07/test_authorize_exercise.py)
+- Solution: [solutions/07/test_authorize_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/07/test_authorize_exercise.py)
+- Finished chapter code: tag [`ep07-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep07-end)
+
 ## Completion checklist
 - [ ] I can explain why a function key is not an identity.
 - [ ] I created my own API app registration with a scope, an app role and pre-authorized clients, and recorded its object id.

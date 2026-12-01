@@ -101,6 +101,11 @@ Hints:
 
 Verify: `cd src/python-server && uv sync --locked && uv run pytest -q ../../solutions/02`
 
+- Starter: [exercises/02/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/02/README.md)
+- Test: [solutions/02/test_era_diff.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/02/test_era_diff.py)
+- Solution: [solutions/02/era_diff.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/02/era_diff.py)
+- Finished chapter code: tag [`ep02-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep02-end)
+
 ## Completion checklist
 - [ ] node --version prints v24.22.3 and npm ci shows no EBADENGINE warning.
 - [ ] tools/list shows get-sum, I can read its required inputs, and the valid call returns 5.

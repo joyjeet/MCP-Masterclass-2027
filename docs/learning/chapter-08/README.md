@@ -137,6 +137,11 @@ Hints:
 
 Verify: `cd src/foundry-client && uv sync --locked && uv run pytest -q ../../solutions/08`
 
+- Starter: [exercises/08/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/08/README.md)
+- Test: [solutions/08/test_policy_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/08/test_policy_exercise.py)
+- Solution: [solutions/08/test_policy_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/08/test_policy_exercise.py)
+- Finished chapter code: tag [`ep08-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep08-end)
+
 ## Completion checklist
 - [ ] My Foundry account has local keys disabled and one gpt-5-nano deployment.
 - [ ] I can explain each field of the MCP tool definition, including headers and require_approval.

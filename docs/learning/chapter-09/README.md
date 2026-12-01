@@ -154,6 +154,11 @@ Hints:
 
 Verify: `cd src/foundry-client && uv sync --locked && uv run pytest -q ../../solutions/09`
 
+- Starter: [exercises/09/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/09/README.md)
+- Test: [solutions/09/test_gateway_lint.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/09/test_gateway_lint.py)
+- Solution: [solutions/09/gateway_lint.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/09/gateway_lint.py)
+- Finished chapter code: tag [`ep09-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep09-end)
+
 ## Completion checklist
 - [ ] I can explain the difference between a generated MCP server and governing an existing one.
 - [ ] I can state that the native passthrough did not forward in the tested configuration and name the verified alternative.

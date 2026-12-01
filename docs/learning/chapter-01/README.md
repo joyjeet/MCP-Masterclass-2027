@@ -111,6 +111,11 @@ Hints:
 
 Verify: `cd src/python-client && uv run pytest -q tests ../../solutions/01`
 
+- Starter: [exercises/01/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/01/README.md)
+- Test: [solutions/01/test_code_sample_probe.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/01/test_code_sample_probe.py)
+- Solution: [solutions/01/code_sample_probe.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/01/code_sample_probe.py)
+- Finished chapter code: tag [`ep01-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep01-end)
+
 ## Completion checklist
 - [ ] I can name the model, host, MCP client and MCP server, and say which one sends tools/call.
 - [ ] I read .vscode/mcp.json and know why it contains no key.

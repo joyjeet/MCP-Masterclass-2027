@@ -121,6 +121,11 @@ Hints:
 
 Verify: `cd src/python-server && uv run pytest -q ../../solutions/04`
 
+- Starter: [exercises/04/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/04/README.md)
+- Test: [solutions/04/test_devops_plus.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/04/test_devops_plus.py)
+- Solution: [solutions/04/devops_plus.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/04/devops_plus.py)
+- Finished chapter code: tag [`ep04-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep04-end)
+
 ## Completion checklist
 - [ ] I can explain who decides to use a tool, a resource and a prompt.
 - [ ] I can expose a fixed resource and a resource template, and reuse one validation function for both.

@@ -119,6 +119,11 @@ Hints:
 
 Verify: `cd src/azure-functions && uv run pytest -q ../../solutions/06`
 
+- Starter: [exercises/06/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/06/README.md)
+- Test: [solutions/06/test_functions_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/06/test_functions_exercise.py)
+- Solution: [solutions/06/test_functions_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/06/test_functions_exercise.py)
+- Finished chapter code: tag [`ep06-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep06-end)
+
 ## Completion checklist
 - [ ] I can run the Functions offline tests and get 7 passed.
 - [ ] I can explain why use_result_schema=True and the Preview bundle are set.

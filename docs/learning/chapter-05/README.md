@@ -122,6 +122,11 @@ Hints:
 
 Verify: `cd src/python-server && uv run pytest -q ../../solutions/05`
 
+- Starter: [exercises/05/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/05/README.md)
+- Test: [solutions/05/test_dotnet_contract_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/05/test_dotnet_contract_exercise.py)
+- Solution: [solutions/05/test_dotnet_contract_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/05/test_dotnet_contract_exercise.py)
+- Finished chapter code: tag [`ep05-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep05-end)
+
 ## Completion checklist
 - [ ] I can restore the C# server with --locked-mode and build it with 0 warnings.
 - [ ] I can explain why every log line goes to stderr on stdio.

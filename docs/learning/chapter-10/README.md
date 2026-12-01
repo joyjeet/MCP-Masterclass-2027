@@ -157,6 +157,11 @@ Hints:
 
 Verify: `cd src/table-store && uv sync --locked && uv run pytest -q ../../solutions/10`
 
+- Starter: [exercises/10/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/10/README.md)
+- Test: [solutions/10/test_close_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/10/test_close_exercise.py)
+- Solution: [solutions/10/test_close_exercise.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/10/test_close_exercise.py)
+- Finished chapter code: tag [`ep10-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep10-end)
+
 ## Completion checklist
 - [ ] I can list the four rules of an entity group transaction.
 - [ ] I can explain why 412 is answered by re-reading, never by overwriting.

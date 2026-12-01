@@ -103,6 +103,11 @@ Hints:
 
 Verify: `cd src/python-server && uv run pytest -q ../../solutions/03`
 
+- Starter: [exercises/03/README.md](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/exercises/03/README.md)
+- Test: [solutions/03/test_weather_plus.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/03/test_weather_plus.py)
+- Solution: [solutions/03/weather_plus.py](https://github.com/joyjeet/MCP-Masterclass-2027/blob/main/solutions/03/weather_plus.py)
+- Finished chapter code: tag [`ep03-end`](https://github.com/joyjeet/MCP-Masterclass-2027/tree/ep03-end)
+
 ## Completion checklist
 - [ ] uv sync --locked exits 0 in src/python-server.
 - [ ] I can explain why a stdio server must never print() to stdout, and my server logs to stderr.
