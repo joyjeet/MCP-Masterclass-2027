@@ -69,6 +69,9 @@ uv run pytest -q
   `negotiated_protocol_version: "2025-06-18"`; result 22,461 characters, first hit "Tutorial: Host an MCP server on
   Azure Functions". Evidence: `evidence/learn_probe_auto.json`.
 - **Tests (actual):** 5 passed (4 offline, 1 live). Evidence: `evidence/pytest_episode01.txt`.
+- **Re-recorded with the capture harness (2026-12-01 UTC, clean tree at commit `11ed76b`):** same results — negotiated
+  `2025-06-18`, 3 tools, `is_error: false`; `--mode 2026-07-28` exits 1 with the validation error; `uv run pytest -q`
+  8 passed (the test suite has grown since the first recording). Evidence: `evidence/captures/*.json`.
 
 ### What the negotiated version tells you
 The course targets MCP **2026-07-28**, which is stateless. This server answered with **2025-06-18**, and the SDK's

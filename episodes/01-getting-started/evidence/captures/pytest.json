@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep01-pytest",
+ "episode": "01",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "11ed76b",
+ "git_describe": "ep10-end-4-g11ed76b",
+ "command": "uv run pytest -q",
+ "cwd": "src/python-client",
+ "exit_status": 0,
+ "stdout": "........                                                                 [100%]\n8 passed in 2.49s\n",
+ "stderr": "",
+ "started_utc": "2026-12-01T07:08:34Z",
+ "duration_s": 3.07,
+ "output_sha256": "a9243fc4835c16dc6784f33e9c316adb5468d98e7a068b209b71045668f59a7c",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
