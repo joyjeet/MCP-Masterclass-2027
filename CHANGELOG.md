@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — Episode 1 host-path step matches the recorded session (on `main`; tags not moved)
+- Chapter 1 lab step 2 objective is now "Inspect one MCP tool call and approve it if the host requests approval."
+  (was "…approve one tool call…"). In the course's recorded VS Code + GitHub Copilot session, Copilot called the
+  Microsoft Learn search tool without an approval prompt; whether a host asks depends on its permission level and
+  saved approvals. Episode 5 shows the approval prompt for the course server's `prepare_work_item` tool.
+- Episode 1 README steps 5–6 updated the same way; the host path is now recorded (2026-12-01) instead of "not run".
+- `docs/learning` regenerated (chapter 1 page, PDFs, question bank provenance commit).
+
 ## 2026-12-01 — exercise check fix and study-guide update (on `main`; tags not moved)
 - Solution 06: `test_functions_exercise.py` now puts `src/table-store` on its import path itself. The documented check
   `cd src/azure-functions && uv run pytest -q ../../solutions/06` failed on its own with

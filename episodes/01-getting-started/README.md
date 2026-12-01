@@ -38,10 +38,13 @@
 3. Open the tools picker and confirm that three tools appear: `microsoft_docs_search`, `microsoft_docs_fetch` and
    `microsoft_code_sample_search`.
 4. Ask: *"Using the Microsoft Learn tools, what is the MCP endpoint path of an Azure Functions MCP extension server?"*
-5. Approve the tool call when asked. Expand the call to inspect the arguments and the result.
+5. If the host asks for approval before the tool call, read the tool name and arguments, then approve it. Whether it
+   asks depends on your permission level and approvals you saved earlier; in the course's recorded session Copilot
+   called Microsoft Docs Search without asking. Episode 5 shows the approval prompt for a tool that prepares a
+   change. Expand the call to inspect the arguments and the result.
 6. **Verify:** the answer cites a learn.microsoft.com page that came back in the tool result. Expected answer:
-   `/runtime/webhooks/mcp`. Expected means the documented result. Status on 2026-11-30: **NOT RUN by the course
-   author's machine (Copilot sign-in pending); this is an owner recording item.**
+   `/runtime/webhooks/mcp`. Recorded in the course's owner session on 2026-12-01 (VS Code + GitHub Copilot): the
+   answer gave `/runtime/webhooks/mcp` and cited Microsoft Learn, "Connect to your MCP server".
 
 ## B. SDK path — the same calls from Python (no model involved)
 macOS / Linux (**executed on macOS 2026-11-30; Linux not executed**):

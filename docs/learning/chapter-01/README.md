@@ -44,7 +44,7 @@ A model can answer from training data with no source behind it. An answer is gro
 ## Lab steps (summary)
 
 1. **Look at the workspace configuration** — See the single file that tells VS Code about one MCP server.
-2. **Host path: trust the server and ask a question (VS Code + GitHub Copilot)** — Connect a real host to the server, approve one tool call and inspect its arguments and result.
+2. **Host path: trust the server and ask a question (VS Code + GitHub Copilot)** — Inspect one MCP tool call and approve it if the host requests approval.
 3. **SDK path: install uv and sync the pinned client** — Prepare the Python client that makes the same protocol calls without Copilot.
 4. **Read the probe before you run it** — Identify the discovery call, the tool call and the negotiated revision in the client code.
 5. **Run the probe against the Microsoft Learn MCP server** — Make one real discovery and one real tool call, and read what came back.
