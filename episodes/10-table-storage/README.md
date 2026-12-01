@@ -1,8 +1,7 @@
 # Episode 10: Durable Approvals, Idempotency and an Outbox on Azure Table Storage
 
 > Part 2 (Azure) · Difficulty: advanced · about 22 min video, 60–90 min hands-on · uses the Episode 6 storage account
-> Starting tag: `ep10-start` · Solution tag: `ep10-end` (both added after Episode 9 is published, to keep the tags in
-> order; until then use `main`) · Video: link added when public
+> Starting tag: `ep10-start` · Solution tag: `ep10-end` · Video: link added when public
 
 ## Learning objectives
 1. Move Part 1's approval and idempotency rules from SQLite to **Azure Table Storage** without weakening them.

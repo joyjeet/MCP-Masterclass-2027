@@ -145,7 +145,7 @@ role → `FORBIDDEN`; agent on the approval API → `401`; six direct calls to t
 ```bash
 az deployment group create -g "$RG" --mode Incremental -f infrastructure/apicenter/main.bicep \
   -p suffix=$SUFFIX tags=... apimResourceId=$(az apim show -g "$RG" -n apim-mcpcourse$SUFFIX --query id -o tsv) \
-     mcpRuntimeUrl="$GW/devops-mcp/mcp"
+     mcpRuntimeUrl="$GW/devops-mcp-http/mcp"   # the governed endpoint (corrected 2026-11-30: an earlier version of this line said devops-mcp/mcp)
 az rest --method get --url "https://management.azure.com$(az resource show -g "$RG" -n apic-mcpcourse$SUFFIX \
   --resource-type Microsoft.ApiCenter/services --query id -o tsv)/workspaces/default/apis?api-version=2024-03-01"
 ```
@@ -186,8 +186,11 @@ requests
 | `429` sooner than expected | rate-limit counters are per gateway instance and window; wait 60 s |
 
 ## Exercise
-Add a third generated tool for a new REST operation, protect it with its own lower rate limit, and prove the 429 with a
-bounded test. Solution: [`solutions/09`](../../solutions/09/).
+Write a governance lint for the gateway configuration (generated tools that name missing operations, MCP APIs without
+a rate limit, unauthenticated APIs, overridable identity headers, forwarded client tokens), test it against the real and
+mutated files, and explain what a lint cannot prove: [`exercises/09`](../../exercises/09/README.md). Solution:
+[`solutions/09`](../../solutions/09/) (offline, runs in CI). *(Corrected 2026-11-30: an earlier version described a
+different exercise.)*
 
 ## Cleanup (the same day)
 `scripts/cleanup/cleanup.sh` (bash) or `scripts/cleanup/cleanup.ps1` (PowerShell). API Management is **soft-deleted**
