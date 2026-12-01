@@ -1,0 +1,46 @@
+id: 04-python-server
+title: Inside the Python MCP server
+subtitle: Protocol adapter, typed tools, validation, shared logic, structured results, tests (Episode 3)
+status: verified
+node_h: 150
+alt: An MCP host connects over stdio to the Python server. The MCP SDK protocol adapter reads JSON-RPC messages from stdin and writes
+  only protocol messages to stdout; logs go to stderr. Tools are typed Python functions; the SDK builds each input schema from the type
+  hints and rejects invalid arguments before the function runs. Each tool calls the devops_core package, which reads synthetic diagnostics
+  data, and a result helper validates the output against the shared contract and returns structuredContent with the same JSON as text.
+  Unit tests exercise devops_core and integration tests start the real server and talk to it as an MCP client.
+groups:
+- id: proc
+  label: python -m devops_server.server (one process)
+  kind: local
+  x: 330
+  y: 130
+  w: 1140
+  h: 545
+  members: [adapter, tools, valid, result, core]
+nodes:
+- {id: host, label: MCP host, sub: 'Inspector, VS Code, Python client', icon: 'generic:client', x: 150, y: 280, w: 220}
+- {id: adapter, label: Protocol adapter, sub: mcp SDK 2.3.0; stdin/stdout JSON-RPC, icon: 'generic:protocol', x: 520, y: 280, w: 240}
+- {id: valid, label: Input validation, sub: schema from type hints (Literal service names), icon: 'generic:shield', x: 900, y: 280,
+  w: 240}
+- {id: tools, label: Tool functions, sub: 'get_application_health, get_error_summary', icon: 'generic:code', x: 1290, y: 280, w: 260,
+  h: 134}
+- {id: core, label: devops_core, sub: 'diagnostics logic, no MCP imports', icon: 'generic:gear', x: 1290, y: 530, w: 260, h: 134}
+- {id: result, label: Result helper, sub: checks output contract; structuredContent + text, icon: 'generic:contract', x: 700, y: 530,
+  w: 300, h: 134}
+- {id: data, label: Synthetic data, sub: sample-data/ (fictional), icon: 'generic:database', x: 1290, y: 765, w: 220, h: 118}
+- {id: stderr, label: stderr, sub: all logging, icon: 'generic:terminal', x: 520, y: 765, w: 200, h: 118}
+- {id: tests, label: Tests, sub: 13 unit · 8 integration · 1 stdout purity, icon: 'generic:test', x: 900, y: 765, w: 340, h: 120}
+edges:
+- {from: host, to: adapter, label: stdio, step: 1, kind: request, step_at: 0.2, label_dy: -40}
+- {from: adapter, to: valid, label: tools/call, step: 2, kind: request, step_at: 0.2, label_dy: -40}
+- {from: valid, to: tools, label: valid args, step: 3, kind: request, step_at: 0.2, label_dy: -40}
+- {from: tools, to: core, kind: request, label: call, label_dx: 40}
+- {from: core, to: data, label: read, kind: data, label_dy: -26}
+- {from: core, to: result, label: data, kind: response, label_dy: -26}
+- {from: result, to: adapter, label: structured result, step: 4, kind: response, label_dx: -70, step_at: 0.25}
+- {from: adapter, to: stderr, kind: control, label_dx: 60}
+- {from: tests, to: core, kind: control, label: unit, label_dx: 40}
+notes: ['stdout carries only MCP messages: one print() to stdout can corrupt the stream (tested by the stdout-purity test).']
+source_note: src/python-server/devops_server/server.py @ ep03-end
+icon_size: 38
+canvas: [1600, 960]

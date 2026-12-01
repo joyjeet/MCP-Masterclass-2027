@@ -1,0 +1,47 @@
+id: 03-local-development
+title: 'Part 1: local development architecture'
+subtitle: Everything runs on your machine; no Azure subscription needed (Episodes 1-5)
+status: verified
+node_h: 150
+alt: 'Three hosts run on your machine: VS Code with GitHub Copilot, the MCP Inspector, and the course''s Python client. Each host starts
+  its own MCP client connection over stdio to the Python server or the C# server; no host connects through another host. The Python
+  server uses the devops_core package, which reads synthetic Orders API telemetry and project documents. The C# server stores sandbox
+  work items in SQLite, and a separate human approval command line tool, outside MCP, approves drafts in the same SQLite database. Both
+  servers implement the same shared tool contract.'
+groups:
+- id: local
+  label: your machine (no Azure)
+  kind: local
+  x: 30
+  y: 125
+  w: 1540
+  h: 700
+  members: [copilot, inspector, pyclient, pyserver, csserver, core, contract, data, sqlite, approve]
+nodes:
+- {id: copilot, label: VS Code + GitHub Copilot, sub: 'host with a model (Ep1, Ep4)', icon: 'generic:editor', x: 200, y: 260, w: 260}
+- {id: inspector, label: MCP Inspector, sub: host for testing (Ep2-5), icon: 'generic:inspector', x: 200, y: 470, w: 260}
+- {id: pyclient, label: Python client, sub: your own host (Ep4), icon: 'generic:client', x: 200, y: 680, w: 260}
+- {id: pyserver, label: Python MCP server, sub: 'devops_server, mcp SDK', icon: 'generic:server', x: 700, y: 310, w: 250}
+- {id: csserver, label: C# MCP server, sub: 'DevOpsMcp.Server, .NET 10', icon: 'generic:server', x: 700, y: 630, w: 250}
+- {id: core, label: devops_core, sub: business logic without MCP, icon: 'generic:code', x: 1100, y: 250, w: 230}
+- {id: contract, label: Shared tool contract, sub: same tool names + schemas in both languages, icon: 'generic:contract', x: 1100, y: 470,
+  w: 260}
+- {id: data, label: Synthetic data, sub: fictional Orders API telemetry + docs, icon: 'generic:document', x: 1440, y: 250, w: 220}
+- {id: sqlite, label: SQLite sandbox, sub: work items (shared schema), icon: 'generic:database', x: 1100, y: 690, w: 230}
+- {id: approve, label: Approval CLI, sub: 'a human approves, outside MCP', icon: 'generic:approval', x: 1440, y: 690, w: 220}
+edges:
+- {from: copilot, to: pyserver, label: stdio, kind: request, label_at: 0.5}
+- {from: inspector, to: pyserver, kind: request}
+- {from: pyclient, to: pyserver, kind: request}
+- {from: copilot, to: csserver, kind: request}
+- {from: inspector, to: csserver, kind: request}
+- {from: pyclient, to: csserver, label: stdio, kind: request, label_at: 0.62}
+- {from: pyserver, to: core, label: import, kind: data, label_at: 0.45}
+- {from: core, to: data, label: read, kind: data}
+- {from: pyserver, to: contract, kind: control}
+- {from: csserver, to: contract, kind: control, label_at: 0.55}
+- {from: csserver, to: sqlite, label: drafts + items, kind: data, label_at: 0.45}
+- {from: approve, to: sqlite, label: approve, kind: approval}
+notes: [Each host creates one MCP client per server. Hosts do not connect through each other.]
+source_note: src/python-server · src/dotnet-server · contracts/
+canvas: [1600, 960]

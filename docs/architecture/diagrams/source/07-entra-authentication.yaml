@@ -1,0 +1,49 @@
+id: 07-entra-authentication
+title: 'Microsoft Entra ID: delegated user vs managed identity'
+subtitle: Token, audience, authentication, then authorization (Episode 7; the managed-identity lane is used from Episode 9)
+status: verified
+node_h: 150
+alt: 'Top lane, delegated user identity: you sign in with the Azure CLI, Microsoft Entra ID issues an access token whose audience is
+  the course API''s application ID URI with scope user_impersonation. App Service Authentication in front of the Function App validates
+  issuer, audience and allowed client applications, returns 401 if anything is wrong, and forwards validated claims in X-MS-CLIENT-PRINCIPAL,
+  replacing any copy the caller sent. The tool code''s identity module trusts only that platform principal and derives roles from it,
+  never from tool arguments. Bottom lane, managed identity: API Management''s user-assigned managed identity obtains its own token without
+  a secret; the Function App admits only that gateway identity. Microsoft Entra ID is a tenant-level identity service, not a resource
+  inside the resource group.'
+groups:
+- id: entra
+  label: Microsoft Entra ID (tenant service)
+  kind: identity
+  x: 430
+  y: 120
+  w: 280
+  h: 720
+  members: [entra_id]
+- id: rg
+  label: course resource group
+  kind: rg
+  x: 880
+  y: 120
+  w: 690
+  h: 720
+  members: [easyauth, code, apim]
+nodes:
+- {id: user, label: You (delegated), sub: az login; token for your user, icon: 'generic:user', x: 200, y: 300, w: 250}
+- {id: mi, label: Gateway identity, sub: user-assigned managed identity of API Management (no secret), icon: managed-identity, x: 200,
+  y: 670, w: 270, h: 170}
+- {id: entra_id, label: Microsoft Entra ID, sub: issues tokens; app roles, icon: entra-id, x: 570, y: 480, w: 240, h: 160}
+- {id: easyauth, label: App Service Authentication, sub: 'issuer, audience, allowed client apps', icon: function-app, x: 1050, y: 300,
+  w: 250, h: 175}
+- {id: code, label: identity.py + tools, sub: reads X-MS-CLIENT-PRINCIPAL; roles from claims, icon: 'generic:shield', x: 1420, y: 300,
+  w: 240, h: 175}
+- {id: apim, label: API Management, sub: calls the backend as itself, icon: api-management, x: 1050, y: 670, w: 260}
+edges:
+- {from: user, to: entra_id, label: 1 sign in, kind: auth, label_at: 0.45}
+- {from: entra_id, to: easyauth, label: 'token: aud api://<app>, scp user_impersonation', kind: auth, label_w: 210, label_at: 0.5}
+- {from: easyauth, to: code, kind: request, label_dy: -40}
+- {from: mi, to: entra_id, kind: auth, label_at: 0.6}
+- {from: entra_id, to: apim, label: token for the backend (app identity), kind: auth, label_w: 200, label_at: 0.55}
+- {from: apim, to: easyauth, label: only this client is admitted, kind: request, label_dx: 110}
+notes: [Authentication (who is calling) happens before your code; authorization (what this caller may do) is in your code.]
+source_note: episodes/07-entra-identity · episodes/09-api-management
+canvas: [1600, 960]

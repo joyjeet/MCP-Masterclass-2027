@@ -1,0 +1,49 @@
+id: 08-foundry-integration
+title: 'Episode 8: a Microsoft Foundry model calls your MCP server'
+subtitle: 'Responses API with a remote MCP tool and require_approval: always'
+status: verified
+node_h: 150
+alt: You run the course's Python client on your machine. It signs in with your Microsoft Entra identity and calls the Responses API
+  of a gpt-5-nano deployment in Microsoft Foundry, passing an MCP tool definition with the server URL and a short-lived token for your
+  course API only. When the model wants a tool, Foundry returns an mcp_approval_request; only your allow-list or your typed y approves
+  it. After approval, Foundry calls the Function App's MCP endpoint with your token; App Service Authentication validates it, so the
+  MCP server identifies you. The tool result returns to the model, which writes the answer.
+groups:
+- id: me
+  label: your machine
+  kind: local
+  x: 30
+  y: 130
+  w: 400
+  h: 690
+  members: [you, client]
+- id: rg
+  label: course resource group
+  kind: rg
+  x: 560
+  y: 360
+  w: 1010
+  h: 470
+  members: [foundry, func]
+nodes:
+- {id: you, label: You (operator), sub: allow-list or type y, icon: 'generic:user', x: 230, y: 270, w: 260}
+- {id: client, label: foundry_mcp.py, sub: host; decides approvals, icon: 'generic:terminal', x: 230, y: 610, w: 260}
+- {id: foundry, label: 'Foundry: gpt-5-nano', sub: 'Responses API; Entra only, local keys disabled', icon: foundry, x: 800, y: 610,
+  w: 300, h: 160}
+- {id: func, label: Function App MCP endpoint, sub: App Service Authentication + tools, icon: function-app, x: 1340, y: 610, w: 320,
+  h: 160}
+- {id: entra, label: Microsoft Entra ID, sub: 'tenant service, outside the resource group', icon: entra-id, x: 800, y: 230, w: 400,
+  h: 130}
+edges:
+- {from: you, to: client, label: question + decisions, kind: approval, label_dx: 90}
+- {from: client, to: entra, label: tokens for you, kind: auth, label_at: 0.4}
+- {from: client, to: foundry, label: request + MCP tool + token, step: 1, kind: request, from_dy: -40, to_dy: -40, label_dy: -40, step_at: 0.1,
+  label_at: 0.55}
+- {from: foundry, to: client, label: mcp_approval_request, step: 2, kind: approval, from_dy: 30, to_dy: 30, label_dy: 34, step_at: 0.1,
+  label_at: 0.55}
+- {from: foundry, to: func, label: approved tools/call with your token, step: 3, kind: request, from_dy: -40, to_dy: -40, label_dy: -44,
+  step_at: 0.12, label_w: 200}
+- {from: func, to: foundry, label: result, kind: response, from_dy: 40, to_dy: 40, label_dy: 30}
+notes: [Model text cannot approve anything. Four real runs were recorded; one run is not a guarantee of future model behaviour.]
+source_note: src/foundry-client/foundry_mcp.py
+canvas: [1600, 960]

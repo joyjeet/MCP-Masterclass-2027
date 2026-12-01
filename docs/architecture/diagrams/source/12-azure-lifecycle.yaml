@@ -1,0 +1,31 @@
+id: 12-azure-lifecycle
+title: 'Azure lab lifecycle: create, verify, delete'
+subtitle: The same eight steps for every learner run and for the course's own runs
+status: verified
+node_h: 160
+alt: 'Step 1, develop and test locally with no Azure resources. Step 2, preflight: check the subscription, run what-if, confirm no new
+  resource providers are needed and set a spending limit for yourself. Step 3, create one new dedicated resource group and a budget
+  alert, remembering that a budget alert notifies but does not stop spending. Step 4, deploy the resources. Step 5, verify with tests
+  and recorded evidence. Step 6, record or demonstrate. Step 7, clean up: delete the exact resource group by name, purge soft-deleted
+  API Management and Foundry resources by exact name, and delete the lab app registrations. Step 8, verify that nothing remains and
+  check the cost after the billing delay.'
+nodes:
+- {id: s1, label: 1 Local dev + tests, sub: no Azure resources, icon: 'generic:code', x: 200, y: 330, w: 280}
+- {id: s2, label: 2 Preflight, sub: 'what-if, providers, budget plan', icon: 'generic:check', x: 600, y: 330, w: 280}
+- {id: s3, label: 3 Dedicated group, sub: new resource group + budget alert, icon: resource-group, x: 1000, y: 330, w: 280}
+- {id: s4, label: 4 Deploy, sub: 'Bicep, incremental mode', icon: 'generic:cloud', x: 1400, y: 330, w: 280}
+- {id: s5, label: 5 Verify, sub: tests + recorded evidence, icon: 'generic:test', x: 1400, y: 640, w: 280}
+- {id: s6, label: 6 Record, sub: portal + demos, icon: 'generic:inspector', x: 1000, y: 640, w: 280}
+- {id: s7, label: 7 Clean up, sub: delete exact group; purge by name; delete lab apps, icon: 'generic:trash', x: 600, y: 640, w: 300}
+- {id: s8, label: 8 Verify deletion, sub: nothing left; cost after billing delay, icon: cost-budgets, x: 200, y: 640, w: 280}
+edges:
+- {from: s1, to: s2, kind: control}
+- {from: s2, to: s3, kind: control}
+- {from: s3, to: s4, kind: control}
+- {from: s4, to: s5, kind: control}
+- {from: s5, to: s6, kind: control}
+- {from: s6, to: s7, kind: control}
+- {from: s7, to: s8, kind: control}
+notes: [A budget alert notifies; it does not stop spending. Never delete a resource group you did not create for the lab.]
+source_note: scripts/cleanup · docs/azure-deployment
+canvas: [1600, 960]

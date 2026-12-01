@@ -1,0 +1,55 @@
+id: 00-course-overview
+title: 'MCP Masterclass: the architecture'
+subtitle: Part 1 runs on your machine. Part 2 runs the same tools on Azure.
+status: verified
+canvas: [1200, 1780]
+title_size: 46
+subtitle_size: 26
+label_size: 30
+sub_size: 23
+edge_label_size: 22
+icon_size: 58
+node_h: 200
+legend_h: 56
+alt: 'Course overview. Part 1, on your machine with no Azure: hosts such as VS Code with GitHub Copilot, MCP Inspector and the course''s
+  Python client each connect over stdio to two MCP servers, one in Python and one in C#. Both use the same tool contract; the Python
+  server uses the devops_core package with synthetic data, and the C# server keeps sandbox work items in SQLite. Part 2, on Azure in
+  one dedicated resource group: a Microsoft Foundry model calls the tools through API Management, which validates Microsoft Entra ID
+  tokens and forwards to Azure Functions; the tools store work items in Table Storage only after a human approval.'
+groups:
+- id: p1
+  label: PART 1 · your machine · no Azure (Episodes 1-5)
+  kind: local
+  x: 30
+  y: 140
+  w: 1140
+  h: 800
+  members: [hosts, py, cs, core, sqlite]
+- id: p2
+  label: PART 2 · one Azure resource group (Episodes 6-10)
+  kind: rg
+  x: 30
+  y: 990
+  w: 1140
+  h: 700
+  members: [foundry, apim, func, table]
+nodes:
+- {id: hosts, label: Hosts, sub: VS Code + Copilot · MCP Inspector · Python client, icon: 'generic:editor', x: 600, y: 280, w: 620,
+  h: 170}
+- {id: py, label: Python MCP server, sub: stdio, icon: 'generic:server', x: 330, y: 570, w: 360, h: 170}
+- {id: cs, label: C# MCP server, sub: stdio · .NET, icon: 'generic:server', x: 870, y: 570, w: 360, h: 170}
+- {id: core, label: devops_core, sub: synthetic data, icon: 'generic:code', x: 330, y: 835, w: 360, h: 152}
+- {id: sqlite, label: SQLite sandbox, sub: work items, icon: 'generic:database', x: 870, y: 835, w: 360, h: 152}
+- {id: foundry, label: Foundry model, sub: proposes tool calls, icon: foundry, x: 330, y: 1140, w: 360, h: 170}
+- {id: apim, label: API Management, sub: 'Entra token check, rate limit', icon: api-management, x: 870, y: 1140, w: 360, h: 170}
+- {id: func, label: Azure Functions, sub: the same MCP tools, icon: function-app, x: 870, y: 1500, w: 360, h: 170}
+- {id: table, label: Table Storage, sub: written after a human approval, icon: table, x: 330, y: 1500, w: 360, h: 170}
+edges:
+- {from: hosts, to: py, kind: request}
+- {from: hosts, to: cs, kind: request}
+- {from: py, to: core, kind: data}
+- {from: cs, to: sqlite, kind: data}
+- {from: foundry, to: apim, label: MCP, kind: request, label_dy: -40}
+- {from: apim, to: func, label: validated, kind: auth, label_dx: 85}
+- {from: func, to: table, kind: data}
+source_note: github.com/joyjeet/MCP-Masterclass-2027

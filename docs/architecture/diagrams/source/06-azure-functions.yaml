@@ -1,0 +1,50 @@
+id: 06-azure-functions
+title: 'Episode 6: the MCP server on Azure Functions'
+subtitle: Remote MCP over Streamable HTTP; the same devops_core package, a different hosting adapter
+status: verified
+node_h: 150
+alt: On your machine, MCP Inspector connects over Streamable HTTP to the Function App endpoint /runtime/webhooks/mcp, sending the mcp_extension
+  system key in the x-functions-key header. Requests without the key or with a wrong key get 401. Inside one dedicated Azure resource
+  group, the Function App on the Flex Consumption plan runs the Functions MCP extension, whose tool triggers call the same devops_core
+  Python package used locally. A storage account holds the deployment package and runtime state, and Application Insights receives telemetry.
+  The key proves only that the caller holds the key, not who the caller is; Episode 7 replaces it with Microsoft Entra ID.
+groups:
+- id: me
+  label: your machine
+  kind: local
+  x: 30
+  y: 230
+  w: 330
+  h: 420
+  members: [inspector]
+- id: rg
+  label: dedicated resource group rg-mcp-masterclass-2027-lab-<run>
+  kind: rg
+  x: 520
+  y: 130
+  w: 1050
+  h: 690
+  members: [func, ext, core, storage, appi]
+nodes:
+- {id: inspector, label: MCP Inspector, sub: remote client (--transport http), icon: 'generic:inspector', x: 195, y: 440, w: 260}
+- {id: func, label: Function App, sub: Flex Consumption · /runtime/webhooks/mcp, icon: function-app, x: 670, y: 440, w: 260, h: 160}
+- {id: ext, label: MCP extension, sub: tool triggers (3 tools), icon: 'generic:protocol', x: 1060, y: 300, w: 220}
+- {id: core, label: devops_core, sub: same package as Episode 3, icon: 'generic:code', x: 1420, y: 300, w: 220}
+- {id: storage, label: Storage account, sub: 'deployment package, runtime state', icon: storage-account, x: 1060, y: 640, w: 260}
+- {id: appi, label: Application Insights, sub: 'requests, traces', icon: application-insights, x: 1420, y: 640, w: 220}
+edges:
+- {from: inspector, to: func, label: HTTPS + x-functions-key, step: 1, kind: auth, label_dy: -40, step_at: 0.12}
+- {from: func, to: ext, label: tools/call, step: 2, kind: request, label_dy: -40}
+- {from: ext, to: core, label: import, kind: data, label_dy: -34}
+- {from: func, to: storage, kind: data}
+- from: func
+  to: appi
+  kind: control
+  label_at: 0.62
+  via:
+  - [870, 790]
+  - [1420, 790]
+- {from: func, to: inspector, label: 401 without a valid key, kind: blocked, from_dy: 50, to_dy: 50, label_dy: 40}
+notes: ['The system key proves possession, not identity: everyone holding it looks the same (fixed in Episode 7).']
+source_note: infrastructure/functions · src/functions-app
+canvas: [1600, 960]

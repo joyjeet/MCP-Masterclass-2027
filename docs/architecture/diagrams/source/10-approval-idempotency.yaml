@@ -1,0 +1,39 @@
+id: 10-approval-idempotency
+title: Human approval and idempotent writes
+subtitle: The model proposes; a different person approves; one create consumes the approval (Episode 10, S9-S15)
+status: verified
+node_h: 150
+alt: 'Step 1: the agent calls propose_work_item and a request row is stored with status approval_required. Step 2: a create before approval
+  is refused with APPROVAL_INVALID. Step 3: a human with the DevOps.Approver role approves through a separate HTTP API the agent cannot
+  call; self-approval is refused, and the approval row is bound to that request. Step 4: the agent calls create_work_item with an idempotency
+  key; one entity-group transaction in one Table Storage partition consumes the approval, writes the work item and writes the idempotency
+  record. Step 5: a retry with the same key returns the same work item with created false; a new key gets APPROVAL_INVALID because the
+  approval is consumed. Each decision writes a pseudonymous audit line.'
+groups:
+- id: part
+  label: Table Storage · one partition per tenant
+  kind: rg
+  x: 870
+  y: 120
+  w: 700
+  h: 560
+  members: [req, appr, wi, idem]
+  legend: one table partition
+nodes:
+- {id: agent, label: Agent (model + tools), sub: role DevOps.Requester, icon: 'generic:model', x: 220, y: 260, w: 280}
+- {id: human, label: Human approver, sub: role DevOps.Approver, icon: 'generic:user', x: 220, y: 560, w: 280}
+- {id: req, label: REQ row, sub: 'proposal, status approval_required', icon: table, x: 1050, y: 250, w: 260}
+- {id: appr, label: APPROVAL row, sub: bound to that request; consumed once, icon: table, x: 1050, y: 540, w: 260}
+- {id: wi, label: WI row, sub: the work item, icon: table, x: 1400, y: 250, w: 230}
+- {id: idem, label: IDEM row, sub: idempotency key → work item, icon: table, x: 1400, y: 540, w: 230}
+- {id: audit, label: Audit log, sub: 'pseudonymous actors, no payloads', icon: application-insights, x: 650, y: 790, w: 300, h: 140}
+edges:
+- {from: agent, to: req, label: propose_work_item, step: 1, kind: request, label_dy: -40, step_at: 0.1}
+- {from: human, to: appr, label: 'POST /approvals/{id} (not an MCP tool)', step: 3, kind: approval, label_dy: -40, step_at: 0.1, label_w: 300}
+- {from: agent, to: appr, label: 'create before approval: APPROVAL_INVALID', step: 2, kind: blocked, label_at: 0.38, step_at: 0.1, label_w: 190}
+- {from: appr, to: wi, label: 'create_work_item: one transaction', step: 4, kind: data, label_at: 0.5, label_w: 160}
+- {from: wi, to: idem, label: 'retry, same key: same item', step: 5, kind: response, label_dx: 0, label_w: 120}
+- {from: human, to: audit, kind: control}
+notes: ['Self-approval refusal was verified by offline tests, not live. Nothing is atomic across partitions or services.']
+source_note: episodes/10-table-storage/CAPSTONE.md
+canvas: [1600, 960]

@@ -1,0 +1,28 @@
+id: 05-cross-language
+title: One contract, two languages
+subtitle: Python and C# servers publish the same tools and the same result shapes (Episodes 4-5)
+status: verified
+node_h: 150
+alt: 'The Python client and the cross-language tests send the same tools/call requests to the Python server and to the C# server. Both
+  servers publish the tool names and JSON schemas defined in the shared contract file and validate their output against it. Two response
+  shapes are accepted: success returns structuredContent plus the identical JSON as one text block; an error returns isError true with
+  one JSON text block and no structuredContent.'
+nodes:
+- {id: client, label: Python client + contract tests, sub: same requests to both servers, icon: 'generic:test', x: 200, y: 480, w: 280}
+- {id: py, label: Python server, sub: mcp SDK, icon: 'generic:server', x: 640, y: 290, w: 240}
+- {id: cs, label: C# server, sub: 'ModelContextProtocol SDK, .NET 10', icon: 'generic:server', x: 640, y: 670, w: 260}
+- {id: contract, label: Shared contract, sub: 'tool-contracts.v1.json: names, input + output schemas', icon: 'generic:contract', x: 1030,
+  y: 480, w: 260, h: 160}
+- {id: ok, label: Success shape, sub: structuredContent + identical JSON text, icon: 'generic:check', x: 1440, y: 290, w: 250}
+- {id: err, label: Error shape, sub: isError true; one JSON text block; no structuredContent, icon: 'generic:document', x: 1440, y: 670,
+  w: 250, h: 170}
+edges:
+- {from: client, to: py, label: tools/call, kind: request, label_at: 0.45}
+- {from: client, to: cs, label: tools/call, kind: request, label_at: 0.45}
+- {from: py, to: contract, label: validate, kind: control, label_at: 0.5}
+- {from: cs, to: contract, label: validate, kind: control, label_at: 0.5}
+- {from: contract, to: ok, kind: response}
+- {from: contract, to: err, kind: blocked}
+notes: [Contract tests prove the shapes match for the course tools; they do not prove every MCP client accepts every shape.]
+source_note: contracts/ · tests/cross-language
+canvas: [1600, 960]

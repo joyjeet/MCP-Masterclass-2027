@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 960" width="1600" height="960" role="img" aria-labelledby="t-02-protocol-interaction d-02-protocol-interaction" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t-02-protocol-interaction">One MCP session, message by message</title><desc id="d-02-protocol-interaction">The MCP client sends initialize with its protocol revision and capabilities; the server answers with the negotiated revision and its capabilities. The client asks tools/list and receives each tool&#x27;s name and JSON input schema. It then sends tools/call with a name and arguments. Inside the server, the SDK validates the arguments against the input schema before the tool function runs; valid calls reach the tool function, which reads synthetic data and returns a structured result with structuredContent and the same JSON as text. Invalid arguments are rejected with isError true and the tool function never runs.</desc>
+<defs><marker id="a-request-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6FEB"/></marker><marker id="a-response-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5E6B80"/></marker><marker id="a-auth-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A4FFF"/></marker><marker id="a-data-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="a-approval-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D98E04"/></marker><marker id="a-blocked-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D64545"/></marker><marker id="a-control-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7C90"/></marker></defs>
+<rect width="1600" height="960" fill="#0D1624"/>
+<text x="40" y="58" font-size="34" font-weight="700" fill="#E9EFF7">One MCP session, message by message</text>
+<text x="40" y="89" font-size="19" fill="#AAB6C8">Discovery, schema, call, validation, structured result and error (Episode 2, observed with MCP Inspector)</text>
+<rect x="1320" y="34" width="240" height="30" rx="15" fill="#0E9F6E"/><text x="1440" y="54.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">VERIFIED IMPLEMENTATION</text>
+<rect x="680" y="150" width="860" height="675" rx="14" fill="#0F7C90" fill-opacity="0.05" stroke="#0F7C90" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="696" y="178" font-size="17" font-weight="700" fill="#0F7C90">MCP server process</text>
+<path d="M291.0 270.0 L689.0 270.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-dark)"/>
+<circle cx="314.9" cy="270.0" r="15" fill="#2F6FEB"/><text x="314.9" y="275.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<path d="M689.0 330.0 L291.0 330.0" fill="none" stroke="#5E6B80" stroke-width="3.2" stroke-dasharray="9 7" marker-end="url(#a-response-dark)"/>
+<path d="M291.0 390.0 L689.0 390.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-dark)"/>
+<circle cx="314.9" cy="390.0" r="15" fill="#2F6FEB"/><text x="314.9" y="395.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M689.0 450.0 L291.0 450.0" fill="none" stroke="#5E6B80" stroke-width="3.2" stroke-dasharray="9 7" marker-end="url(#a-response-dark)"/>
+<path d="M291.0 510.0 L689.0 510.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-dark)"/>
+<circle cx="314.9" cy="510.0" r="15" fill="#2F6FEB"/><text x="314.9" y="515.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M689.0 570.0 L291.0 570.0" fill="none" stroke="#5E6B80" stroke-width="3.2" stroke-dasharray="9 7" marker-end="url(#a-response-dark)"/>
+<path d="M689.0 630.0 L291.0 630.0" fill="none" stroke="#D64545" stroke-width="3.2" stroke-dasharray="9 7" marker-end="url(#a-blocked-dark)"/>
+<path d="M951.0 285.4 L1054.0 274.0" fill="none" stroke="#0F7C90" stroke-width="3.2" marker-end="url(#a-control-dark)"/>
+<path d="M1180.0 341.0 L1180.0 439.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-dark)"/>
+<path d="M1180.0 591.0 L1180.0 686.0" fill="none" stroke="#0E9F6E" stroke-width="3.2" marker-end="url(#a-data-dark)"/>
+<rect x="55.0" y="190.0" width="230" height="560" rx="12" fill="#15233A" stroke="#34507A" stroke-width="2"/>
+<rect x="142.0" y="197.0" width="56" height="56" rx="9" fill="#FFFFFF"/>
+<g transform="translate(147.0,202.0) scale(0.9583)"><rect x="6" y="10" width="20" height="28" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><path d="M26 24h10" stroke="#0F7C90" stroke-width="3"/><circle cx="40" cy="24" r="4" fill="none" stroke="#0F7C90" stroke-width="3"/></g>
+<text x="170.0" y="277.0" font-size="21" font-weight="700" fill="#E9EFF7" text-anchor="middle">MCP client</text>
+<text x="170.0" y="304.2" font-size="16" fill="#AAB6C8" text-anchor="middle">Inspector, VS Code, or the</text>
+<text x="170.0" y="324.2" font-size="16" fill="#AAB6C8" text-anchor="middle">Python SDK client</text>
+<rect x="695.0" y="190.0" width="250" height="560" rx="12" fill="#15233A" stroke="#34507A" stroke-width="2"/>
+<rect x="792.0" y="197.0" width="56" height="56" rx="9" fill="#FFFFFF"/>
+<g transform="translate(797.0,202.0) scale(0.9583)"><path d="M8 18h22l-6-6M40 30H18l6 6" fill="none" stroke="#0F7C90" stroke-width="3"/></g>
+<text x="820.0" y="277.0" font-size="21" font-weight="700" fill="#E9EFF7" text-anchor="middle">Protocol layer</text>
+<text x="820.0" y="304.2" font-size="16" fill="#AAB6C8" text-anchor="middle">MCP SDK: JSON-RPC over</text>
+<text x="820.0" y="324.2" font-size="16" fill="#AAB6C8" text-anchor="middle">stdio or HTTP</text>
+<rect x="1060.0" y="185.0" width="240" height="150" rx="12" fill="#15233A" stroke="#34507A" stroke-width="2"/>
+<rect x="1152.0" y="192.0" width="56" height="56" rx="9" fill="#FFFFFF"/>
+<g transform="translate(1157.0,197.0) scale(0.9583)"><path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z" fill="none" stroke="#8A4FFF" stroke-width="3"/><path d="M17 23l5 5 9-10" fill="none" stroke="#8A4FFF" stroke-width="3"/></g>
+<text x="1180.0" y="272.0" font-size="21" font-weight="700" fill="#E9EFF7" text-anchor="middle">Input validation</text>
+<text x="1180.0" y="299.2" font-size="16" fill="#AAB6C8" text-anchor="middle">arguments checked against</text>
+<text x="1180.0" y="319.2" font-size="16" fill="#AAB6C8" text-anchor="middle">inputSchema</text>
+<rect x="1060.0" y="445.0" width="240" height="140" rx="12" fill="#15233A" stroke="#34507A" stroke-width="2"/>
+<rect x="1152.0" y="452.0" width="56" height="56" rx="9" fill="#FFFFFF"/>
+<g transform="translate(1157.0,457.0) scale(0.9583)"><path d="M17 14l-10 10 10 10M31 14l10 10-10 10M27 9l-6 30" fill="none" stroke="#2F6FEB" stroke-width="3"/></g>
+<text x="1180.0" y="532.0" font-size="21" font-weight="700" fill="#E9EFF7" text-anchor="middle">Your tool function</text>
+<text x="1180.0" y="559.2" font-size="16" fill="#AAB6C8" text-anchor="middle">typed Python / C# method</text>
+<rect x="1060.0" y="692.0" width="240" height="120" rx="12" fill="#15233A" stroke="#34507A" stroke-width="2"/>
+<rect x="1152.0" y="699.0" width="56" height="56" rx="9" fill="#FFFFFF"/>
+<g transform="translate(1157.0,704.0) scale(0.9583)"><ellipse cx="24" cy="11" rx="15" ry="5" fill="none" stroke="#0E9F6E" stroke-width="3"/><path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11M9 24c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#0E9F6E" stroke-width="3"/></g>
+<text x="1180.0" y="779.0" font-size="21" font-weight="700" fill="#E9EFF7" text-anchor="middle">Synthetic data</text>
+<text x="1180.0" y="806.2" font-size="16" fill="#AAB6C8" text-anchor="middle">fictional telemetry</text>
+<rect x="396.5" y="256.6" width="226.9" height="26.8" rx="7" fill="#0D1624" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="509.9" y="275.6" font-size="15" fill="#E9EFF7" text-anchor="middle">initialize: revision + capabilities</text>
+<rect x="326.3" y="316.6" width="287.6" height="26.8" rx="7" fill="#0D1624" stroke="#5E6B80" stroke-width="1.6"/>
+<text x="470.1" y="335.6" font-size="15" fill="#E9EFF7" text-anchor="middle">negotiated revision + server capabilities</text>
+<rect x="474.7" y="376.6" width="70.4" height="26.8" rx="7" fill="#0D1624" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="509.9" y="395.6" font-size="15" fill="#E9EFF7" text-anchor="middle">tools/list</text>
+<rect x="362.3" y="436.6" width="215.6" height="26.8" rx="7" fill="#0D1624" stroke="#5E6B80" stroke-width="1.6"/>
+<text x="470.1" y="455.6" font-size="15" fill="#E9EFF7" text-anchor="middle">names + JSON inputSchema</text>
+<rect x="405.1" y="496.6" width="209.6" height="26.8" rx="7" fill="#0D1624" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="509.9" y="515.6" font-size="15" fill="#E9EFF7" text-anchor="middle">tools/call name + arguments</text>
+<rect x="325.0" y="556.6" width="290.2" height="26.8" rx="7" fill="#0D1624" stroke="#5E6B80" stroke-width="1.6"/>
+<text x="470.1" y="575.6" font-size="15" fill="#E9EFF7" text-anchor="middle">structuredContent + same JSON as text</text>
+<rect x="324.3" y="607.2" width="291.5" height="45.5" rx="7" fill="#0D1624" stroke="#D64545" stroke-width="1.6"/>
+<text x="470.1" y="626.2" font-size="15" fill="#E9EFF7" text-anchor="middle">invalid argument: isError true, tool never</text>
+<text x="470.1" y="645.0" font-size="15" fill="#E9EFF7" text-anchor="middle">ran</text>
+<rect x="973.8" y="265.8" width="67.8" height="26.8" rx="7" fill="#0D1624" stroke="#0F7C90" stroke-width="1.6"/>
+<text x="1007.6" y="284.8" font-size="15" fill="#E9EFF7" text-anchor="middle">validate</text>
+<rect x="1203.5" y="376.6" width="92.9" height="26.8" rx="7" fill="#0D1624" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="1250.0" y="395.6" font-size="15" fill="#E9EFF7" text-anchor="middle">valid → run</text>
+<rect x="1207.4" y="625.1" width="45.2" height="26.8" rx="7" fill="#0D1624" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1230.0" y="644.1" font-size="15" fill="#E9EFF7" text-anchor="middle">read</text>
+<rect x="0" y="914" width="1600" height="46" fill="#132036"/>
+<path d="M40 938.0h30" stroke="#2F6FEB" stroke-width="3.2"/><text x="78" y="943.0" font-size="15" fill="#E9EFF7">request / call</text>
+<path d="M192.465 938.0h30" stroke="#5E6B80" stroke-width="3.2" stroke-dasharray="7 5"/><text x="230.465" y="943.0" font-size="15" fill="#E9EFF7">result</text>
+<path d="M294.62 938.0h30" stroke="#0E9F6E" stroke-width="3.2"/><text x="332.62" y="943.0" font-size="15" fill="#E9EFF7">data access</text>
+<path d="M441.885 938.0h30" stroke="#D64545" stroke-width="3.2" stroke-dasharray="7 5"/><text x="479.885" y="943.0" font-size="15" fill="#E9EFF7">refused / blocked</text>
+<path d="M624.72125 938.0h30" stroke="#0F7C90" stroke-width="3.2"/><text x="662.72125" y="943.0" font-size="15" fill="#E9EFF7">deployment / control</text>
+<rect x="829.2350000000001" y="929.0" width="30" height="18" rx="4" fill="none" stroke="#0F7C90" stroke-width="2.2" stroke-dasharray="6 4"/><text x="867.2350000000001" y="943.0" font-size="15" fill="#E9EFF7">server process</text>
+<text x="1560" y="943.0" font-size="14" fill="#AAB6C8" text-anchor="end">evidence: episodes/02-mcp-inspector/evidence/captures</text>
+<text x="40" y="898" font-size="16" fill="#AAB6C8">Always read the negotiated revision. On 2026-11-30 our SDK servers negotiated 2026-07-28; Microsoft Learn MCP negotiated 2025-06-18.</text>
+</svg>

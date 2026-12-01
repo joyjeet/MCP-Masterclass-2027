@@ -20,3 +20,11 @@
 
 Original course code: everything under `src/`, `scripts/`, `exercises/`, `solutions/`, `contracts/`, except the items
 above. Original course text: `docs/`, `episodes/`, `workbook/`. Provenance details: `docs/planning/SOURCE_PROVENANCE.csv`.
+
+## Microsoft architecture icons (diagrams only)
+The diagrams in `docs/architecture/diagrams/` embed unmodified official icons from Microsoft's
+[Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/) (Azure Public Service Icons V25) and the
+Microsoft Entra architecture icons (October 2023). Microsoft permits their use in architectural diagrams, training materials
+and documentation; they are not licensed under this repository's MIT or CC BY 4.0 terms, are not redistributed here as a
+standalone icon set, and must not be cropped, flipped, rotated or distorted. Product names are trademarks of Microsoft.
+Other components are drawn with neutral generic symbols; no third-party logo is reproduced.

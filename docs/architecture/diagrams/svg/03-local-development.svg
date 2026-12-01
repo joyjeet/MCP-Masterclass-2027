@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 960" width="1600" height="960" role="img" aria-labelledby="t-03-local-development d-03-local-development" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t-03-local-development">Part 1: local development architecture</title><desc id="d-03-local-development">Three hosts run on your machine: VS Code with GitHub Copilot, the MCP Inspector, and the course&#x27;s Python client. Each host starts its own MCP client connection over stdio to the Python server or the C# server; no host connects through another host. The Python server uses the devops_core package, which reads synthetic Orders API telemetry and project documents. The C# server stores sandbox work items in SQLite, and a separate human approval command line tool, outside MCP, approves drafts in the same SQLite database. Both servers implement the same shared tool contract.</desc>
+<defs><marker id="a-request-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6FEB"/></marker><marker id="a-response-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5E6B80"/></marker><marker id="a-auth-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A4FFF"/></marker><marker id="a-data-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="a-approval-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D98E04"/></marker><marker id="a-blocked-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D64545"/></marker><marker id="a-control-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7C90"/></marker></defs>
+<rect width="1600" height="960" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="34" font-weight="700" fill="#0B2A4A">Part 1: local development architecture</text>
+<text x="40" y="89" font-size="19" fill="#4A5668">Everything runs on your machine; no Azure subscription needed (Episodes 1-5)</text>
+<rect x="1320" y="34" width="240" height="30" rx="15" fill="#0E9F6E"/><text x="1440" y="54.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">VERIFIED IMPLEMENTATION</text>
+<rect x="30" y="125" width="1540" height="700" rx="14" fill="#0F7C90" fill-opacity="0.05" stroke="#0F7C90" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="46" y="153" font-size="17" font-weight="700" fill="#0F7C90">your machine (no Azure)</text>
+<path d="M336.0 273.6 L569.0 296.9" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M336.0 426.5 L569.0 351.9" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M309.5 599.0 L590.5 391.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M309.5 341.0 L590.5 549.0" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M336.0 513.5 L569.0 588.1" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M336.0 666.4 L569.0 643.1" fill="none" stroke="#2F6FEB" stroke-width="3.2" marker-end="url(#a-request-light)"/>
+<path d="M831.0 290.4 L979.0 268.1" fill="none" stroke="#0E9F6E" stroke-width="3.2" marker-end="url(#a-data-light)"/>
+<path d="M1221.0 250.0 L1324.0 250.0" fill="none" stroke="#0E9F6E" stroke-width="3.2" marker-end="url(#a-data-light)"/>
+<path d="M831.0 362.4 L964.0 415.6" fill="none" stroke="#0F7C90" stroke-width="3.2" marker-end="url(#a-control-light)"/>
+<path d="M831.0 577.6 L964.0 524.4" fill="none" stroke="#0F7C90" stroke-width="3.2" marker-end="url(#a-control-light)"/>
+<path d="M831.0 649.6 L979.0 671.9" fill="none" stroke="#0E9F6E" stroke-width="3.2" marker-end="url(#a-data-light)"/>
+<path d="M1324.0 690.0 L1221.0 690.0" fill="none" stroke="#D98E04" stroke-width="3.2" marker-end="url(#a-approval-light)"/>
+<rect x="70.0" y="185.0" width="260" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(177.0,197.0) scale(0.9583)"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="#2F6FEB" stroke-width="3"/><path d="M5 15h38" stroke="#2F6FEB" stroke-width="3"/><path d="M19 23l-5 5 5 5M29 23l5 5-5 5" fill="none" stroke="#2F6FEB" stroke-width="3"/></g>
+<text x="200.0" y="272.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">VS Code + GitHub</text>
+<text x="200.0" y="297.2" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Copilot</text>
+<text x="200.0" y="324.4" font-size="16" fill="#4A5668" text-anchor="middle">host with a model (Ep1, Ep4)</text>
+<rect x="70.0" y="395.0" width="260" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(177.0,407.0) scale(0.9583)"><circle cx="20" cy="20" r="11" fill="none" stroke="#0F7C90" stroke-width="3"/><path d="M28 28l12 12" stroke="#0F7C90" stroke-width="4"/></g>
+<text x="200.0" y="482.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">MCP Inspector</text>
+<text x="200.0" y="509.2" font-size="16" fill="#4A5668" text-anchor="middle">host for testing (Ep2-5)</text>
+<rect x="70.0" y="605.0" width="260" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(177.0,617.0) scale(0.9583)"><rect x="6" y="10" width="20" height="28" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><path d="M26 24h10" stroke="#0F7C90" stroke-width="3"/><circle cx="40" cy="24" r="4" fill="none" stroke="#0F7C90" stroke-width="3"/></g>
+<text x="200.0" y="692.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Python client</text>
+<text x="200.0" y="719.2" font-size="16" fill="#4A5668" text-anchor="middle">your own host (Ep4)</text>
+<rect x="575.0" y="235.0" width="250" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(677.0,247.0) scale(0.9583)"><rect x="8" y="7" width="32" height="14" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><rect x="8" y="27" width="32" height="14" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><circle cx="15" cy="14" r="2.5" fill="#0F7C90"/><circle cx="15" cy="34" r="2.5" fill="#0F7C90"/></g>
+<text x="700.0" y="322.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Python MCP server</text>
+<text x="700.0" y="349.2" font-size="16" fill="#4A5668" text-anchor="middle">devops_server, mcp SDK</text>
+<rect x="575.0" y="555.0" width="250" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(677.0,567.0) scale(0.9583)"><rect x="8" y="7" width="32" height="14" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><rect x="8" y="27" width="32" height="14" rx="3" fill="none" stroke="#0F7C90" stroke-width="3"/><circle cx="15" cy="14" r="2.5" fill="#0F7C90"/><circle cx="15" cy="34" r="2.5" fill="#0F7C90"/></g>
+<text x="700.0" y="642.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">C# MCP server</text>
+<text x="700.0" y="669.2" font-size="16" fill="#4A5668" text-anchor="middle">DevOpsMcp.Server, .NET 10</text>
+<rect x="985.0" y="175.0" width="230" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(1077.0,187.0) scale(0.9583)"><path d="M17 14l-10 10 10 10M31 14l10 10-10 10M27 9l-6 30" fill="none" stroke="#2F6FEB" stroke-width="3"/></g>
+<text x="1100.0" y="262.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">devops_core</text>
+<text x="1100.0" y="289.2" font-size="16" fill="#4A5668" text-anchor="middle">business logic without MCP</text>
+<rect x="970.0" y="395.0" width="260" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(1077.0,407.0) scale(0.9583)"><path d="M12 5h24v38H12z" fill="none" stroke="#0E9F6E" stroke-width="3"/><path d="M18 14h12M18 21h12M18 28h7" stroke="#0E9F6E" stroke-width="2.5"/><path d="M27 34l3 3 6-7" fill="none" stroke="#0E9F6E" stroke-width="3"/></g>
+<text x="1100.0" y="482.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Shared tool contract</text>
+<text x="1100.0" y="509.2" font-size="16" fill="#4A5668" text-anchor="middle">same tool names + schemas in</text>
+<text x="1100.0" y="529.2" font-size="16" fill="#4A5668" text-anchor="middle">both languages</text>
+<rect x="1330.0" y="175.0" width="220" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(1417.0,187.0) scale(0.9583)"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="#5E6B80" stroke-width="3"/><path d="M29 5v9h9M18 24h14M18 31h14" fill="none" stroke="#5E6B80" stroke-width="2.5"/></g>
+<text x="1440.0" y="262.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Synthetic data</text>
+<text x="1440.0" y="289.2" font-size="16" fill="#4A5668" text-anchor="middle">fictional Orders API</text>
+<text x="1440.0" y="309.2" font-size="16" fill="#4A5668" text-anchor="middle">telemetry + docs</text>
+<rect x="985.0" y="615.0" width="230" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(1077.0,627.0) scale(0.9583)"><ellipse cx="24" cy="11" rx="15" ry="5" fill="none" stroke="#0E9F6E" stroke-width="3"/><path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11M9 24c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#0E9F6E" stroke-width="3"/></g>
+<text x="1100.0" y="702.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">SQLite sandbox</text>
+<text x="1100.0" y="729.2" font-size="16" fill="#4A5668" text-anchor="middle">work items (shared schema)</text>
+<rect x="1330.0" y="615.0" width="220" height="150" rx="12" fill="#F4F7FB" stroke="#B9C7DA" stroke-width="2"/>
+<g transform="translate(1417.0,627.0) scale(0.9583)"><path d="M10 26l9 9 19-21" fill="none" stroke="#D98E04" stroke-width="4"/><rect x="5" y="5" width="38" height="38" rx="6" fill="none" stroke="#D98E04" stroke-width="2.5"/></g>
+<text x="1440.0" y="702.0" font-size="21" font-weight="700" fill="#16202E" text-anchor="middle">Approval CLI</text>
+<text x="1440.0" y="729.2" font-size="16" fill="#4A5668" text-anchor="middle">a human approves, outside</text>
+<text x="1440.0" y="749.2" font-size="16" fill="#4A5668" text-anchor="middle">MCP</text>
+<rect x="429.0" y="271.9" width="47.0" height="26.8" rx="7" fill="#FFFFFF" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="452.5" y="290.9" font-size="15" fill="#16202E" text-anchor="middle">stdio</text>
+<rect x="457.0" y="638.6" width="47.0" height="26.8" rx="7" fill="#FFFFFF" stroke="#2F6FEB" stroke-width="1.6"/>
+<text x="480.5" y="657.6" font-size="15" fill="#16202E" text-anchor="middle">stdio</text>
+<rect x="868.9" y="267.0" width="57.4" height="26.8" rx="7" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="897.6" y="286.0" font-size="15" fill="#16202E" text-anchor="middle">import</text>
+<rect x="1249.9" y="236.6" width="45.2" height="26.8" rx="7" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1272.5" y="255.6" font-size="15" fill="#16202E" text-anchor="middle">read</text>
+<rect x="843.5" y="646.3" width="108.1" height="26.8" rx="7" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="897.6" y="665.3" font-size="15" fill="#16202E" text-anchor="middle">drafts + items</text>
+<rect x="1237.3" y="676.6" width="70.4" height="26.8" rx="7" fill="#FFFFFF" stroke="#D98E04" stroke-width="1.6"/>
+<text x="1272.5" y="695.6" font-size="15" fill="#16202E" text-anchor="middle">approve</text>
+<rect x="0" y="914" width="1600" height="46" fill="#F1F4F8"/>
+<path d="M40 938.0h30" stroke="#2F6FEB" stroke-width="3.2"/><text x="78" y="943.0" font-size="15" fill="#16202E">request / call</text>
+<path d="M192.465 938.0h30" stroke="#0E9F6E" stroke-width="3.2"/><text x="230.465" y="943.0" font-size="15" fill="#16202E">data access</text>
+<path d="M339.73 938.0h30" stroke="#D98E04" stroke-width="3.2"/><text x="377.73" y="943.0" font-size="15" fill="#16202E">human approval</text>
+<path d="M515.6275 938.0h30" stroke="#0F7C90" stroke-width="3.2"/><text x="553.6275" y="943.0" font-size="15" fill="#16202E">deployment / control</text>
+<rect x="720.1412500000001" y="929.0" width="30" height="18" rx="4" fill="none" stroke="#0F7C90" stroke-width="2.2" stroke-dasharray="6 4"/><text x="758.1412500000001" y="943.0" font-size="15" fill="#16202E">your machine</text>
+<text x="1560" y="943.0" font-size="14" fill="#4A5668" text-anchor="end">src/python-server · src/dotnet-server · contracts/</text>
+<text x="40" y="898" font-size="16" fill="#4A5668">Each host creates one MCP client per server. Hosts do not connect through each other.</text>
+</svg>

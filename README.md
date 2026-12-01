@@ -50,13 +50,16 @@ macOS / Linux / Windows (with which ones were actually tested), expected vs actu
 a tested solution.
 
 ## Architecture
-```
- Host (VS Code + Copilot, Inspector, your client) ──MCP──► Python server (devops_server)  ─┐
-                                                   └─MCP──► C# server (DevOpsMcp.Server)  ─┤─► devops_core / shared contract
-                                                                                            └─► SQLite sandbox work items
- Part 2:  Foundry agent ──► API Management ──► Azure Functions (native MCP extension) ──► devops_core ──► Table Storage
-```
-Details: [docs/architecture](docs/architecture/), contract: [contracts/tool-contracts.v1.json](contracts/tool-contracts.v1.json).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/diagrams/png/00-course-overview.dark.png">
+  <img src="docs/architecture/diagrams/png/00-course-overview.png" width="560" alt="Course overview. Part 1, on your machine with no Azure: hosts such as VS Code with GitHub Copilot, MCP Inspector and the course's Python client connect over stdio to a Python and a C# MCP server that share one tool contract; the Python server uses devops_core with synthetic data, the C# server keeps sandbox work items in SQLite. Part 2, in one Azure resource group: a Microsoft Foundry model calls the tools through API Management, which validates Microsoft Entra ID tokens and forwards to Azure Functions; work items reach Table Storage only after a human approval.">
+</picture>
+
+- **Part 1 (local):** hosts connect over stdio to a Python and a C# server that share
+  [one tool contract](contracts/tool-contracts.v1.json); writes go to a SQLite sandbox after a human approval.
+- **Part 2 (Azure):** Foundry → API Management → Azure Functions → MCP tools → Table Storage, run and verified on 2026-11-30.
+
+Thirteen diagrams with numbered flows, security boundaries and limitations: **[docs/architecture](docs/architecture/)**.
 
 ## Repository map
 | Path | Content |

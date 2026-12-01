@@ -1,0 +1,36 @@
+id: 01-mcp-fundamentals
+title: 'MCP fundamentals: who does what'
+subtitle: Host, model, client and server are four different things (Episode 1)
+status: conceptual
+alt: A user asks a question in an AI host such as VS Code with GitHub Copilot. Inside the host, the language model decides which tool
+  would help, and an MCP client, one per server connection, sends the tool call to an MCP server. The MCP server is a separate program
+  that reads an external application or data source and returns a structured result, which the client hands back to the model to write
+  the answer.
+groups:
+- id: host
+  label: AI host (VS Code + Copilot, Foundry, or your own program)
+  kind: local
+  x: 300
+  y: 140
+  w: 640
+  h: 580
+  members: [model, client]
+  legend: the host process
+nodes:
+- {id: user, label: User, sub: 'asks a question, approves tool calls', icon: 'generic:user', x: 140, y: 300, w: 200, h: 160}
+- {id: model, label: Language model, sub: decides when a tool would help; writes the answer, icon: 'generic:model', x: 560, y: 300,
+  w: 250, h: 140}
+- {id: client, label: MCP client, sub: one per server connection; speaks the protocol, icon: 'generic:client', x: 790, y: 580, w: 220,
+  h: 140}
+- {id: server, label: MCP server, sub: 'separate program; publishes tools, resources, prompts', icon: 'generic:server', x: 1150, y: 580,
+  w: 230, h: 140}
+- {id: app, label: Application or data, sub: 'API, database, files, docs', icon: 'generic:database', x: 1475, y: 580, w: 210, h: 150}
+edges:
+- {from: user, to: model, label: question, step: 1, kind: request, step_at: 0.2, label_at: 0.62}
+- {from: model, to: client, label: call tool X with arguments, step: 2, kind: request, label_dx: 40}
+- {from: client, to: server, label: JSON-RPC tools/call, step: 3, kind: request, to_dy: -30, from_dy: -30, label_dy: -62}
+- {from: server, to: app, label: read, step: 4, kind: data, label_dy: -34, step_at: 0.3}
+- {from: server, to: client, label: structured result, kind: response, from_dy: 35, to_dy: 35, label_dy: 66}
+notes: ['MCP does not include a model. The model never talks to the server directly: the client does.']
+source_note: github.com/joyjeet/MCP-Masterclass-2027 · docs/architecture
+canvas: [1600, 960]

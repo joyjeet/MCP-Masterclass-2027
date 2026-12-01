@@ -1,0 +1,44 @@
+id: 09b-apim-governed-proxy
+title: 'API Management: govern an existing MCP server'
+subtitle: 'What the course run verified: a governed HTTP proxy; the native MCP passthrough did not forward'
+status: verified
+node_h: 150
+alt: 'The capstone client, holding a token for the agent identity, calls the API Management HTTP API devops-mcp-http. Its policies validate
+  the Microsoft Entra token''s audience and client application, rate-limit per caller, overwrite the X-Course-User header with claims
+  from the validated token, and obtain a fresh backend token as the gateway''s managed identity. The Function App''s App Service Authentication
+  admits only the gateway identity, so direct calls that bypass the gateway are refused. A second configuration, the native MCP passthrough
+  server devops-mcp, was accepted by Azure but answered initialize itself and returned an empty tool list: it never forwarded to the
+  Function App in the tested configuration and is not part of the working architecture.'
+groups:
+- id: rg
+  label: course resource group
+  kind: rg
+  x: 480
+  y: 120
+  w: 1090
+  h: 700
+  members: [proxy, native, func]
+nodes:
+- {id: client, label: Capstone client, sub: agent identity token, icon: 'generic:client', x: 230, y: 330, w: 260}
+- {id: bypass, label: Direct caller, sub: any token except the gateway's, icon: 'generic:user', x: 230, y: 780, w: 260, h: 130}
+- {id: proxy, label: devops-mcp-http, sub: validate token · rate limit · overwrite X-Course-User · managed identity, icon: api-management,
+  x: 760, y: 330, w: 340, h: 180}
+- {id: native, label: devops-mcp (native passthrough), sub: answered initialize itself; empty tool list, icon: api-management, x: 760,
+  y: 640, w: 340, h: 160, status: unsupported}
+- {id: func, label: Function App /runtime/webhooks/mcp, sub: Easy Auth admits only the gateway identity, icon: function-app, x: 1330,
+  y: 330, w: 330, h: 180}
+edges:
+- {from: client, to: proxy, label: MCP over HTTP, step: 1, kind: request, label_dy: -46, step_at: 0.14}
+- {from: proxy, to: func, label: gateway token, step: 2, kind: auth, label_dy: -46, step_at: 0.18}
+- {from: native, to: func, label: never forwarded, kind: blocked, status: failed, label_dx: 60, label_dy: 40}
+- from: bypass
+  to: func
+  label: 401 / 403 (S8)
+  kind: blocked
+  via:
+  - [1330, 780]
+  label_at: 0.55
+  label_dy: -26
+notes: [Preview API 2025-09-01-preview; re-test the native passthrough before relying on it. Ep9 called 3 of 7 tools through the proxy.]
+source_note: infrastructure/apim/policies/devops-mcp.xml
+canvas: [1600, 960]

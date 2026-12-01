@@ -1,0 +1,64 @@
+id: 11-azure-capstone
+title: 'Capstone: the verified Azure architecture'
+subtitle: Foundry → API Management → Azure Functions → MCP tools → Table Storage, with a human approval (run 2026-11-30)
+status: verified
+node_h: 150
+icon_size: 42
+alt: The capstone client on your machine uses a certificate-based agent identity from Microsoft Entra ID and asks a gpt-5-nano model
+  in Microsoft Foundry for help. The model's MCP tool calls go to API Management, which validates the agent's token, rate-limits per
+  caller, overwrites the user header from validated claims, and calls the Function App as its own managed identity. The Function App
+  admits only the gateway identity, so direct calls are refused. Its MCP tools read synthetic diagnostics and write sandbox work items
+  to Table Storage. A human approver uses a separate approvals API through the gateway. Application Insights records gateway requests
+  and audit lines. API Center is a catalog entry for discovery only and is not in the request path. Microsoft Entra ID is a tenant service
+  outside the resource group.
+groups:
+- id: me
+  label: your machine
+  kind: local
+  x: 20
+  y: 120
+  w: 250
+  h: 720
+  members: [client, human]
+- id: rg
+  label: dedicated resource group (deleted after the run)
+  kind: rg
+  x: 385
+  y: 120
+  w: 1195
+  h: 560
+  members: [foundry, apim, func, table, appi, apic]
+nodes:
+- {id: client, label: Capstone client, sub: agent identity (certificate), icon: 'generic:terminal', x: 145, y: 290, w: 230}
+- {id: human, label: Human approver, sub: DevOps.Approver, icon: 'generic:user', x: 145, y: 680, w: 230}
+- {id: foundry, label: Foundry model, sub: 'gpt-5-nano, Responses API', icon: foundry, x: 525, y: 290, w: 230}
+- {id: apim, label: API Management, sub: 'token check, rate limit, header overwrite', icon: api-management, x: 920, y: 290, w: 260}
+- {id: func, label: Azure Functions, sub: MCP tools; admits only the gateway, icon: function-app, x: 1320, y: 290, w: 240}
+- {id: table, label: Table Storage, sub: REQ · APPROVAL · WI · IDEM, icon: table, x: 1460, y: 560, w: 200, h: 170}
+- {id: appi, label: Application Insights, sub: requests + audit lines, icon: application-insights, x: 1080, y: 560, w: 240, h: 170}
+- {id: apic, label: API Center, sub: 'catalog only, not in the path', icon: api-center, x: 525, y: 520, w: 250, h: 170, status: optional}
+- {id: entra, label: Microsoft Entra ID, sub: 'tenant service: agent, approver, gateway identities', icon: entra-id, x: 1000, y: 790,
+  w: 420, h: 130}
+edges:
+- {from: client, to: foundry, label: ask, step: 1, kind: request, label_dy: -40, step_at: 0.22}
+- {from: foundry, to: apim, label: MCP tool call, step: 2, kind: request, label_dy: -40, step_at: 0.18}
+- {from: apim, to: func, label: gateway token, step: 3, kind: auth, label_dy: -40, step_at: 0.18}
+- {from: func, to: table, label: write, step: 4, kind: data, label_dx: 34, step_at: 0.3}
+- from: human
+  to: apim
+  label: approve (separate API)
+  kind: approval
+  label_at: 0.45
+  label_w: 180
+  via:
+  - [760, 700]
+- {from: func, to: appi, kind: control}
+- from: client
+  to: entra
+  label: tokens
+  kind: auth
+  via:
+  - [350, 500]
+  - [350, 790]
+  label_at: 0.72
+source_note: episodes/10-table-storage/CAPSTONE.md

@@ -1,7 +1,12 @@
 # Architecture — DevOps AI Assistant with MCP
 
-Status: **DESIGNED** (2026-11-30). Only Episode 1 components exist. Every Azure element below is planned and unverified
-until its episode's live test passes. Data is entirely fictional.
+> **Historical design document.** This was the plan written before the episodes were built. All ten episodes now exist
+> and the Azure path was run and verified on 2026-11-30; some choices changed (for example API Management **Basic v2**
+> instead of Developer tier, a separate certificate-based agent identity instead of the Foundry project identity, and a
+> governed HTTP proxy because the native MCP passthrough did not forward). For the current, verified architecture see
+> **[docs/architecture](../architecture/)**. Data is entirely fictional.
+
+Original status line: DESIGNED (2026-11-30), before the episodes were built.
 
 ## 1. Scenario
 A fictional company runs a sample **Orders API** that has a synthetic database-connection fault. A developer asks:

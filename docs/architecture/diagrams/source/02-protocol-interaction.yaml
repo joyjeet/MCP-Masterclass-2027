@@ -1,0 +1,46 @@
+id: 02-protocol-interaction
+title: One MCP session, message by message
+subtitle: Discovery, schema, call, validation, structured result and error (Episode 2, observed with MCP Inspector)
+status: verified
+node_h: 150
+alt: The MCP client sends initialize with its protocol revision and capabilities; the server answers with the negotiated revision and
+  its capabilities. The client asks tools/list and receives each tool's name and JSON input schema. It then sends tools/call with a
+  name and arguments. Inside the server, the SDK validates the arguments against the input schema before the tool function runs; valid
+  calls reach the tool function, which reads synthetic data and returns a structured result with structuredContent and the same JSON
+  as text. Invalid arguments are rejected with isError true and the tool function never runs.
+groups:
+- id: srv
+  label: MCP server process
+  kind: local
+  x: 680
+  y: 150
+  w: 860
+  h: 675
+  members: [server, sdk, tool, data]
+  legend: server process
+nodes:
+- {id: client, label: MCP client, sub: 'Inspector, VS Code, or the Python SDK client', icon: 'generic:client', x: 170, y: 470, w: 230,
+  h: 560}
+- {id: server, label: Protocol layer, sub: 'MCP SDK: JSON-RPC over stdio or HTTP', icon: 'generic:protocol', x: 820, y: 470, w: 250,
+  h: 560}
+- {id: sdk, label: Input validation, sub: arguments checked against inputSchema, icon: 'generic:shield', x: 1180, y: 260, w: 240}
+- {id: tool, label: Your tool function, sub: typed Python / C# method, icon: 'generic:code', x: 1180, y: 515, w: 240, h: 140}
+- {id: data, label: Synthetic data, sub: fictional telemetry, icon: 'generic:database', x: 1180, y: 752, w: 240, h: 120}
+edges:
+- {from: client, to: server, label: 'initialize: revision + capabilities', step: 1, from_dy: -200, to_dy: -200, label_at: 0.55, step_at: 0.06,
+  label_w: 300}
+- {from: server, to: client, label: negotiated revision + server capabilities, kind: response, from_dy: -140, to_dy: -140, label_at: 0.55,
+  label_w: 300}
+- {from: client, to: server, label: tools/list, step: 2, from_dy: -80, to_dy: -80, label_at: 0.55, step_at: 0.06}
+- {from: server, to: client, label: names + JSON inputSchema, kind: response, from_dy: -20, to_dy: -20, label_at: 0.55, label_w: 300}
+- {from: client, to: server, label: tools/call name + arguments, step: 3, from_dy: 40, to_dy: 40, label_at: 0.55, step_at: 0.06, label_w: 300}
+- {from: server, to: client, label: structuredContent + same JSON as text, kind: response, from_dy: 100, to_dy: 100, label_at: 0.55,
+  label_w: 300}
+- {from: server, to: client, label: 'invalid argument: isError true, tool never ran', kind: blocked, from_dy: 160, to_dy: 160, label_at: 0.55,
+  label_w: 300}
+- {from: server, to: sdk, label: validate, kind: control, from_dy: -170, label_at: 0.55}
+- {from: sdk, to: tool, label: valid → run, kind: request, label_dx: 70}
+- {from: tool, to: data, label: read, kind: data, label_dx: 50}
+notes: [Always read the negotiated revision. On 2026-11-30 our SDK servers negotiated 2026-07-28; Microsoft Learn MCP negotiated 2025-06-18.]
+source_note: 'evidence: episodes/02-mcp-inspector/evidence/captures'
+canvas: [1600, 960]
