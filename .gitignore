@@ -14,3 +14,6 @@ local.settings.json
 *.db
 evidence/raw/
 dist/
+
+# macOS Finder metadata
+.DS_Store
