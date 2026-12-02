@@ -30,6 +30,10 @@ tools, then take it to **Azure**.
 · playlist [MCP Masterclass 2027](https://www.youtube.com/playlist?list=PLXhsy3riXwyw). Chapters in the video description
 jump to each episode and lab step. Part 2 (Episodes 6–10, Azure) links are added here once it is public.
 
+**Prefer shorter lessons?** The same Part 1 as five standalone modules, one per episode, in the YouTube course
+[MCP Masterclass 2027 — Python, C# & Azure](https://www.youtube.com/playlist?list=PLVMOw9kx_Hjk) (released 1–4 December 2026;
+Part 2 modules 6–10 join the same course).
+
 ## What you will learn
 Connect an existing MCP server (Microsoft Learn) · inspect the protocol with MCP Inspector · build a Python MCP server
 with tools, resources and prompts · write a capability-aware client · build the same contract in C# · prove Python ↔ C#
