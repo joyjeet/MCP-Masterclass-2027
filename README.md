@@ -26,7 +26,9 @@ tools, then take it to **Azure**.
 | 9 | Govern MCP Tools with Azure API Management and API Center | [episodes/09-api-management](episodes/09-api-management/) | `ep09-start` / `ep09-end` |
 | 10 | Capstone: approval-gated DevOps assistant (Foundry → API Management → Functions → Table Storage) | [episodes/10-table-storage](episodes/10-table-storage/) ([CAPSTONE.md](episodes/10-table-storage/CAPSTONE.md)) | `ep10-start` / `ep10-end` |
 
-Video links are added here once each video is public.
+**Watch Part 1 (Episodes 1–5, 2 h 2 min):** [MCP Full Course 2027 — Build MCP Servers with Python & C#](https://youtu.be/CGLqgLtRvOI)
+· playlist [MCP Masterclass 2027](https://www.youtube.com/playlist?list=PLXhsy3riXwyw). Chapters in the video description
+jump to each episode and lab step. Part 2 (Episodes 6–10, Azure) links are added here once it is public.
 
 ## What you will learn
 Connect an existing MCP server (Microsoft Learn) · inspect the protocol with MCP Inspector · build a Python MCP server

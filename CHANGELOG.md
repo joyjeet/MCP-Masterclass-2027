@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02 — Part 1 video published (on `main`; tags not moved)
+- README: link to the published Part 1 video (Episodes 1–5) and the course playlist. No code change.
+
 ## 2026-12-01 — Episode 1 host-path step matches the recorded session (on `main`; tags not moved)
 - Chapter 1 lab step 2 objective is now "Inspect one MCP tool call and approve it if the host requests approval."
   (was "…approve one tool call…"). In the course's recorded VS Code + GitHub Copilot session, Copilot called the
