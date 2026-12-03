@@ -46,6 +46,8 @@ def main() -> int:
     ap.add_argument("--stdin", help="file whose contents are sent to stdin")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
+    # CAPTURE_ID_SUFFIX (e.g. "-r3"): a recapture run records NEW ids beside the earlier evidence, never over it
+    a.id += os.environ.get("CAPTURE_ID_SUFFIX", "")
     cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
     # CAPTURE_REQUIRE_CLEAN=1 (recapture runs, review finding F-07): refuse BEFORE running anything if source files are
     # uncommitted, and never overwrite an existing capture (earlier evidence stays as it was recorded).

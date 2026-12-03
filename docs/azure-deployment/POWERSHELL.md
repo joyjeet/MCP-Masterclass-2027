@@ -78,7 +78,7 @@ uv run python -m mcp_course_client.devops_client url "$GW/diagnostics-mcp/mcp" -
 cd ../..
 az deployment group create -g $RG -f infrastructure/apicenter/main.bicep --mode Incremental `
   -p suffix=$SUFFIX tags=$TAGS apimResourceId=(az apim show -g $RG -n "apim-mcpcourse$SUFFIX" --query id -o tsv) `
-     mcpRuntimeUrl="$GW/devops-mcp/mcp"
+     mcpRuntimeUrl="$GW/devops-mcp-http/mcp"   # the governed endpoint (Episode 9, Step 6)
 ```
 
 ## Episode 10: Table Storage and the capstone

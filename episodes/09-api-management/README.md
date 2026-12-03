@@ -19,6 +19,7 @@
    API Center is a **registry/catalog**: it does not proxy, authenticate or rate-limit any call.
 
 ## Prerequisites
+- `git checkout ep09-start` (= `ep08-end`).
 - Episodes 6 and 7 deployed in **your own dedicated** resource group (Function App + course API app registration).
 - Episode 10's agent app registration if you will also do the capstone (see `episodes/10-table-storage/CAPSTONE.md`).
 - The resource providers `Microsoft.ApiManagement` and `Microsoft.ApiCenter` registered on your subscription
