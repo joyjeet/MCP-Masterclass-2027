@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-pytest-identity-r3",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "uv run pytest -q tests/test_identity.py tests/test_function_app.py -v",
+ "cwd": "src/azure-functions",
+ "exit_status": 0,
+ "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0\nrootdir: <repo>/src/azure-functions\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 20 items\n\ntests/test_identity.py .............                                     [ 65%]\ntests/test_function_app.py .......                                       [100%]\n\n============================== 20 passed in 2.03s ==============================\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:08:09Z",
+ "duration_s": 3.23,
+ "output_sha256": "620646aef55b365061b0079c62f6e621ab6e49b27fd60a3dedaba3b04678b052",
+ "changed_files": [],
+ "sanitisation": "PATHS_NORMALISED",
+ "machine": "Darwin x86_64"
+}

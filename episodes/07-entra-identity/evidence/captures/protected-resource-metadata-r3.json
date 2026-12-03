@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-protected-resource-metadata-r3",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "curl -s https://$FUNC_APP.azurewebsites.net/.well-known/oauth-protected-resource",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\"resource\":\"https://func-mcpcourse12030855.azurewebsites.net\",\"authorization_servers\":[\"https://login.microsoftonline.com/<tenant-id>/v2.0\"],\"scopes_supported\":[\"api://6ec2bebd-4b53-444c-ab0b-090999eab02f/user_impersonation\"]}",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:08:47Z",
+ "duration_s": 8.24,
+ "output_sha256": "bd56aa20c4a454c7debb7ea0e90d9b4d2744d4ac0068c6cc2bbf9508708acf4a",
+ "changed_files": [],
+ "sanitisation": "IDS_MASKED",
+ "machine": "Darwin x86_64"
+}

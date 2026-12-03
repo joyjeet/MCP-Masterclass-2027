@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apic-deployment-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIC_ID/workspaces/default/apis/contoso-devops-mcp/deployments?api-version=2024-03-01\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"environment\": \"/workspaces/default/environments/apim-lab\",\n    \"name\": \"apim-lab\",\n    \"runtimeUri\": [\n      \"https://apim-mcpcourse12030855.azure-api.net/devops-mcp-http/mcp\"\n    ]\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:23:43Z",
+ "duration_s": 1.13,
+ "output_sha256": "877c3aa7e90e510c68a346d98a6aebd29b895e2ab4e4e8b17cbe10cc81a7b17c",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

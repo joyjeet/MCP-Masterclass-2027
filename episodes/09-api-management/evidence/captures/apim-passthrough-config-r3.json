@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apim-passthrough-config-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIM_ID/apis/devops-mcp?api-version=2025-09-01-preview\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"mcp\": {\n    \"endpoints\": {\n      \"message\": {\n        \"uriTemplate\": \"/runtime/webhooks/mcp\"\n      }\n    },\n    \"federation\": null,\n    \"isFederationRouter\": false\n  },\n  \"path\": \"devops-mcp\",\n  \"serviceUrl\": \"https://func-mcpcourse12030855.azurewebsites.net\",\n  \"type\": \"mcp\"\n}\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:19:48Z",
+ "duration_s": 1.01,
+ "output_sha256": "579ebebfed70bf5ea73a4271705ad78285aca6333e13c1f02242213f549d5a97",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

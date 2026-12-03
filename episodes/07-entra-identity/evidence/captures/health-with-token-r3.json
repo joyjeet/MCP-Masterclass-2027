@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-health-with-token-r3",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "npx --prefix scripts/inspector mcp-inspector --cli \"https://$FUNC_APP.azurewebsites.net/runtime/webhooks/mcp\" --transport http --header \"Authorization: Bearer $MCP_TOKEN\" --method tools/call --tool-name get_application_health --tool-arg service=inventory-api",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"service\\\":\\\"inventory-api\\\",\\\"status\\\":\\\"healthy\\\",\\\"checks\\\":[{\\\"name\\\":\\\"http-availability\\\",\\\"status\\\":\\\"pass\\\",\\\"detail\\\":\\\"99.98% success\\\"},{\\\"name\\\":\\\"latency\\\",\\\"status\\\":\\\"pass\\\",\\\"detail\\\":\\\"p95 120 ms\\\"}],\\\"observed_at\\\":\\\"2027-01-12T09:40:00Z\\\",\\\"data_source\\\":\\\"synthetic\\\"}\"\n    }\n  ],\n  \"structuredContent\": {\n    \"service\": \"inventory-api\",\n    \"status\": \"healthy\",\n    \"checks\": [\n      {\n        \"name\": \"http-availability\",\n        \"status\": \"pass\",\n        \"detail\": \"99.98% success\"\n      },\n      {\n        \"name\": \"latency\",\n        \"status\": \"pass\",\n        \"detail\": \"p95 120 ms\"\n      }\n    ],\n    \"observed_at\": \"2027-01-12T09:40:00Z\",\n    \"data_source\": \"synthetic\"\n  },\n  \"isError\": false\n}\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:09:28Z",
+ "duration_s": 31.6,
+ "output_sha256": "cb6135a640de0df99072c028b07373fa31de58743efebede3dbc231aeaf80260",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-passthrough-native-client-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "uv run python -m mcp_course_client.devops_client url \"$APIM_GATEWAY/devops-mcp/mcp\" --header-env Authorization=AGENT_AUTH",
+ "cwd": "src/python-client",
+ "exit_status": 0,
+ "stdout": "{\n  \"discovery\": {\n    \"protocol_version\": \"2025-06-18\",\n    \"capabilities\": {\n      \"tools\": true,\n      \"resources\": false,\n      \"prompts\": false\n    },\n    \"tools\": []\n  },\n  \"steps\": []\n}\n",
+ "stderr": "INFO httpx2: HTTP Request: POST https://apim-mcpcourse12030855.azure-api.net/devops-mcp/mcp \"HTTP/1.1 400 Bad Request\"\nINFO httpx2: HTTP Request: POST https://apim-mcpcourse12030855.azure-api.net/devops-mcp/mcp \"HTTP/1.1 200 OK\"\nINFO httpx2: HTTP Request: POST https://apim-mcpcourse12030855.azure-api.net/devops-mcp/mcp \"HTTP/1.1 202 OK\"\nINFO httpx2: HTTP Request: POST https://apim-mcpcourse12030855.azure-api.net/devops-mcp/mcp \"HTTP/1.1 200 OK\"\n",
+ "started_utc": "2026-12-03T09:22:20Z",
+ "duration_s": 7.56,
+ "output_sha256": "94db51213e3b93cc4c7e40745429034f1cf57d1ad0267430eb9173fccc1a472d",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

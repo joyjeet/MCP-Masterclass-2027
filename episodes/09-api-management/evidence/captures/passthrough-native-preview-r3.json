@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-passthrough-native-preview-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIM_ID/apis/devops-mcp?api-version=2025-09-01-preview\"   # native passthrough as stored",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "{\n  \"mcpProperties\": {\n    \"endpoints\": {\n      \"message\": {\n        \"uriTemplate\": \"/runtime/webhooks/mcp\"\n      }\n    },\n    \"federation\": null,\n    \"isFederationRouter\": false\n  },\n  \"serviceUrl\": \"https://func-mcpcourse12030855.azurewebsites.net\",\n  \"type\": \"mcp\"\n}\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:22:18Z",
+ "duration_s": 2.23,
+ "output_sha256": "35c6e5397390294884b7a8f4883d6f96f2c1f98ecfeda103a138fa15c38f1fdb",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

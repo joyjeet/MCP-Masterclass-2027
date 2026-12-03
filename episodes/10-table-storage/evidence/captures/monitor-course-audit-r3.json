@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep10-monitor-course-audit-r3",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az monitor app-insights query -a appi-mcpcourse12030855 -g $RG --analytics-query \"traces | where message has 'course.audit' ...\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  [\n    \"2026-12-03T09:20:02.5094109Z\",\n    \"rest_health\",\n    \"OK\",\n    \"\",\n    \"entra:ccae2458e943da75\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:20:02.6850655Z\",\n    \"rest_errors\",\n    \"OK\",\n    \"\",\n    \"entra:ccae2458e943da75\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:23:00.732098Z\",\n    \"propose_work_item\",\n    \"FORBIDDEN\",\n    \"\",\n    \"entra:0ca69241ff322cdc\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:13.5193533Z\",\n    \"propose_work_item\",\n    \"OK\",\n    \"\",\n    \"entra:d052cdd9baf4b331\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:17.1209379Z\",\n    \"create_work_item\",\n    \"APPROVAL_INVALID\",\n    \"\",\n    \"entra:d052cdd9baf4b331\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:18.3949167Z\",\n    \"approve\",\n    \"OK\",\n    \"\",\n    \"entra:0ca69241ff322cdc\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:25.0227745Z\",\n    \"create_work_item\",\n    \"OK\",\n    \"\",\n    \"entra:d052cdd9baf4b331\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:26.8077852Z\",\n    \"create_work_item\",\n    \"OK\",\n    \"\",\n    \"entra:d052cdd9baf4b331\",\n    \"api-management-validated-token\"\n  ],\n  [\n    \"2026-12-03T09:24:26.9733398Z\",\n    \"create_work_item\",\n    \"APPROVAL_INVALID\",\n    \"\",\n    \"entra:d052cdd9baf4b331\",\n    \"api-management-validated-token\"\n  ]\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:26:35Z",
+ "duration_s": 11.91,
+ "output_sha256": "4ad2ef76570fd9fe37c6684e031b217d1fd63a00c777e96037e0e7593fdcd578",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

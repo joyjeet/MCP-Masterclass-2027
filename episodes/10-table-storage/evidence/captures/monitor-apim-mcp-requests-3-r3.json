@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep10-monitor-apim-mcp-requests-3-r3",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az monitor app-insights query -a appi-mcpcourse12030855 -g $RG --analytics-query \"requests | where customDimensions['api.type'] == 'Mcp' ...\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  [\n    \"\",\n    \"\",\n    \"tools/list\",\n    \"200\",\n    6\n  ],\n  [\n    \"\",\n    \"\",\n    \"initialize\",\n    \"200\",\n    4\n  ],\n  [\n    \"\",\n    \"\",\n    \"notifications/initialized\",\n    \"202\",\n    4\n  ],\n  [\n    \"\",\n    \"\",\n    \"tools/list\",\n    \"429\",\n    3\n  ],\n  [\n    \"\",\n    \"\",\n    \"server/discover\",\n    \"400\",\n    2\n  ],\n  [\n    \"\",\n    \"get-health\",\n    \"tools/call\",\n    \"200\",\n    1\n  ],\n  [\n    \"\",\n    \"get-errors\",\n    \"tools/call\",\n    \"200\",\n    1\n  ]\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:26:31Z",
+ "duration_s": 4.4,
+ "output_sha256": "f71ebe01d0d50be796b8b7ed228f0be37cfe2a6cb3ca8f07385edfc7f5809a78",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

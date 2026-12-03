@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apim-generated-tools-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIM_ID/apis/diagnostics-mcp/tools?api-version=2025-09-01-preview\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"description\": \"Top error codes for one fictional Contoso service in a look-back window (synthetic data)\",\n    \"name\": \"get-errors\",\n    \"operationId\": \"/subscriptions/<subscription-id>/resourceGroups/rg-mcp-masterclass-2027-lab-202612030855/providers/Microsoft.ApiManagement/service/apim-mcpcourse12030855/apis/diagnostics-api/operations/get-errors\"\n  },\n  {\n    \"description\": \"Current health checks for one fictional Contoso service (synthetic data)\",\n    \"name\": \"get-health\",\n    \"operationId\": \"/subscriptions/<subscription-id>/resourceGroups/rg-mcp-masterclass-2027-lab-202612030855/providers/Microsoft.ApiManagement/service/apim-mcpcourse12030855/apis/diagnostics-api/operations/get-health\"\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:19:46Z",
+ "duration_s": 1.16,
+ "output_sha256": "e75767a8353f27557cecf57d2f84f1a510dd5e1fe1dc4a06dfd81d279dbad065",
+ "changed_files": [],
+ "sanitisation": "IDS_MASKED",
+ "machine": "Darwin x86_64"
+}

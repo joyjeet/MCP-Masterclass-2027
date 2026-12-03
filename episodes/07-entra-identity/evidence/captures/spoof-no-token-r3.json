@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep07-spoof-no-token-r3",
+ "episode": "07",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "curl -X POST $MCP_URL (tools/list, no Authorization header)",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "HTTP/1.1 401 Unauthorized\nWWW-Authenticate: Bearer realm=\"func-mcpcourse12030855.azurewebsites.net\", scope=\"api://6ec2bebd-4b53-444c-ab0b-090999eab02f/user_impersonation\", resource_metadata=\"https://func-mcpcourse12030855.azurewebsites.net/.well-known/oauth-protected-resource/runtime/webhooks/mcp\"\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:08:13Z",
+ "duration_s": 9.47,
+ "output_sha256": "7925cc54a9d7be44530e72507f272036e020b96197f7fd4f1de426c81f11c92e",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-rate-limit-bounded-2-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "uv run python capstone_e2e.py ratelimit",
+ "cwd": "src/foundry-client",
+ "exit_status": 1,
+ "stdout": "{\n \"phase\": \"ratelimit\",\n \"executed_at_utc\": \"2026-12-03T09:22:15Z\",\n \"passed\": 1,\n \"total\": 2,\n \"results\": [\n  {\n   \"id\": \"R1\",\n   \"check\": \"9 MCP HTTP requests within 60 s against a 5-per-60-s limit\",\n   \"expected\": \"exactly 5 accepted (2xx), the other 4 return 429\",\n   \"actual\": [\n    \"initialize:200\",\n    \"notifications/initialized:202\",\n    \"tools/list:200\",\n    \"tools/list:200\",\n    \"tools/list:200\",\n    \"tools/list:200\",\n    \"tools/list:429\",\n    \"tools/list:429\",\n    \"tools/list:429\"\n   ],\n   \"pass\": false\n  },\n  {\n   \"id\": \"R2\",\n   \"check\": \"after the 60 s window\",\n   \"expected\": \"200 again\",\n   \"actual\": 200,\n   \"pass\": true\n  }\n ]\n}\n",
+ "stderr": "R1 FAIL 9 MCP HTTP requests within 60 s against a 5-per-60-s limit: [\"initialize:200\", \"notifications/initialized:202\", \"tools/list:200\", \"tools/list:200\", \"tools/list:200\", \"tools/list:200\", \"tools/list:429\", \"tools/list:429\", \"tools/list:429\"]\nR2 PASS after the 60 s window: 200\n",
+ "started_utc": "2026-12-03T09:21:08Z",
+ "duration_s": 67.74,
+ "output_sha256": "031925705a166cb6b277e2e0beabaf63dcca96fad84603822807596629ec49a3",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

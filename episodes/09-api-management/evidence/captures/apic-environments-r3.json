@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apic-environments-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIC_ID/workspaces/default/environments?api-version=2024-03-01\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"kind\": \"development\",\n    \"name\": \"apim-lab\",\n    \"server\": {\n      \"managementPortalUri\": [\n        \"https://portal.azure.com/#resource/subscriptions/<subscription-id>/resourceGroups/rg-mcp-masterclass-2027-lab-202612030855/providers/Microsoft.ApiManagement/service/apim-mcpcourse12030855\"\n      ],\n      \"type\": \"Azure API Management\"\n    }\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:23:45Z",
+ "duration_s": 1.0,
+ "output_sha256": "e363f061d8c7ea9c8f46e672c9379b993d9079badc074512402c747682fcce4b",
+ "changed_files": [],
+ "sanitisation": "IDS_MASKED",
+ "machine": "Darwin x86_64"
+}

@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apim-apis-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIM_ID/apis?api-version=2025-09-01-preview\" --query \"value[].{name:name,type:properties.type,path:properties.path}\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"name\": \"approvals-api\",\n    \"path\": \"approvals\",\n    \"subscriptionRequired\": false,\n    \"type\": null\n  },\n  {\n    \"name\": \"devops-mcp\",\n    \"path\": \"devops-mcp\",\n    \"subscriptionRequired\": false,\n    \"type\": \"mcp\"\n  },\n  {\n    \"name\": \"devops-mcp-http\",\n    \"path\": \"devops-mcp-http\",\n    \"subscriptionRequired\": false,\n    \"type\": null\n  },\n  {\n    \"name\": \"diagnostics-mcp\",\n    \"path\": \"diagnostics-mcp\",\n    \"subscriptionRequired\": true,\n    \"type\": \"mcp\"\n  },\n  {\n    \"name\": \"diagnostics-api\",\n    \"path\": \"diag\",\n    \"subscriptionRequired\": true,\n    \"type\": null\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:19:45Z",
+ "duration_s": 1.01,
+ "output_sha256": "d2b8ee52dedee70e4168d40279b89cbfb52011f0c4d5cd339a130ce6f0970b03",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

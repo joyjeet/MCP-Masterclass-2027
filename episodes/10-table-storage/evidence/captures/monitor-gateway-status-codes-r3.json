@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep10-monitor-gateway-status-codes-r3",
+ "episode": "10",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az monitor app-insights query -a appi-mcpcourse12030855 -g $RG --analytics-query \"requests | where cloud_RoleName has 'apim' | summarize by resultCode\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"200\",\n    36\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"202\",\n    11\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"200\",\n    10\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"GET /devops-mcp-http/mcp\",\n    \"405\",\n    4\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"202\",\n    3\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"429\",\n    3\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"200\",\n    2\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"401\",\n    2\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /diagnostics-mcp/mcp\",\n    \"400\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"GET /diag/health/orders-api\",\n    \"200\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"GET /diag/errors/orders-api\",\n    \"200\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"400\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp/mcp\",\n    \"202\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"DELETE /devops-mcp-http/mcp\",\n    \"405\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /approvals/req-000000000000\",\n    \"401\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /devops-mcp-http/mcp\",\n    \"200 [not sent in full (see exception telemetries)]\",\n    1\n  ],\n  [\n    \"apim-mcpcourse12030855 East US\",\n    \"POST /approvals/req-bee10869fc22\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"get_caller_identity\",\n    \"200\",\n    7\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"create_work_item\",\n    \"200\",\n    4\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"get_application_health\",\n    \"200\",\n    3\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"propose_work_item\",\n    \"200\",\n    2\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"rest_health\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"rest_errors\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"get_error_summary\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"search_project_docs\",\n    \"200\",\n    1\n  ],\n  [\n    \"func-mcpcourse12030855\",\n    \"approve_request\",\n    \"200\",\n    1\n  ]\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:26:48Z",
+ "duration_s": 2.09,
+ "output_sha256": "51e96570019bc726386cbfedbd2f3ef62bc2a39dcdecaca28b08e286f1ab9639",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}

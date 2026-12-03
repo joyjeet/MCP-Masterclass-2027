@@ -1,0 +1,18 @@
+{
+ "capture_id": "ep09-apic-apis-r3",
+ "episode": "09",
+ "kind": "ACTUAL_EXECUTION",
+ "git_commit": "8b532b9",
+ "git_describe": "part1-v1.0-2-g8b532b9",
+ "command": "az rest --method get --url \"$APIC_ID/workspaces/default/apis?api-version=2024-03-01\"",
+ "cwd": ".",
+ "exit_status": 0,
+ "stdout": "[\n  {\n    \"kind\": \"mcp\",\n    \"lifecycle\": \"development\",\n    \"name\": \"contoso-devops-mcp\",\n    \"title\": \"Contoso DevOps MCP server\"\n  },\n  {\n    \"kind\": \"rest\",\n    \"lifecycle\": \"testing\",\n    \"name\": \"swagger-petstore\",\n    \"title\": \"Swagger Petstore\"\n  }\n]\n",
+ "stderr": "",
+ "started_utc": "2026-12-03T09:23:42Z",
+ "duration_s": 1.0,
+ "output_sha256": "7fc893196567c56e6489d2682e54c46dfe1c4841d240b98873020175ddc3d4e9",
+ "changed_files": [],
+ "sanitisation": "CLEAN_NO_CHANGES",
+ "machine": "Darwin x86_64"
+}
